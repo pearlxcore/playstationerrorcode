@@ -91,7 +91,7 @@ Facilities: System/application 3,476 · Network stack 232 · Web service 111 · 
 - Coverage is reported against the snapshots captured on 2026-12-10, not "all PS4 errors worldwide".
 - Legacy remedies with destructive steps are archived in the record trace, presented only where an official page confirms them.
 - WiKi GFDL 1.2 redistribution: identifiers are factual data; prose summarised; attribution retained (About page + CHANGELOG).
-- Deployment awaits owner approval (branch not pushed).
+- Published to `master` (`83cb738`) and GitHub Pages on 2026-12-11; live at https://pearlxcore.github.io/ps4errorcode/.
 
 ## 7. v2.1 addendum - advanced filtering & classification
 

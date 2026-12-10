@@ -41,14 +41,14 @@ Branch: `modernize-v2` @ base commit `0d6e69f`
 - [x] Payload: 3.5 MB raw / 119 KB gzip; search input→render median 117 ms incl. 100 ms debounce
 - [x] GitHub Actions CI (`.github/workflows/ci.yml`): unit + build + browser jobs
 
-## Phase 5 - Delivery  ✅ (pending owner approval to push)
+## Phase 5 - Delivery  ✅ (published 2026-12-11)
 - [x] CHANGELOG + README (setup, data refresh, attribution, deployment)
 - [x] Final before/after audit: `reports/final-audit.md`
 - [x] Legacy stack archived (`archive/legacy-site/`, `archive/Error_Code.original.csv`)
-- [x] Commit on `modernize-v2`; **not pushed / not published**
+- [x] Published to `master` (`83cb738`) and GitHub Pages on 2026-12-11; live at https://pearlxcore.github.io/ps4errorcode/
 - Remaining/known: 13 legacy-unverified codes kept + labelled; region gaps documented; field LCP/CLS/INP not measured (lab only)
 
-## Phase 7 - PS4 + PS5 platform expansion  ✅ (pending owner approval to push)
+## Phase 7 - PS4 + PS5 platform expansion  ✅ (published 2026-12-11)
 - [x] Re-audit of the live PS4 build: 4,139 unique codes, 4,534 mappings, 451 aliases, 259 sources, compat CSV `7586f388…`; defects reproduced (missing seed silently dropped `CD-30774-1`, whole-database facet counts, CI serving the wrong base path, gitignored snapshots)
 - [x] Integrity: in-repo verified seed, hard failure on missing inputs, staged build with record-level validation and byte-identical idempotency
 - [x] Reproducibility: research snapshots committed so a clean checkout rebuilds the full database
@@ -68,7 +68,7 @@ Branch: `modernize-v2` @ base commit `0d6e69f`
 - [x] Full regression of the PS4 contract: 4,139 records and compat CSV unchanged, all PS4 browser tests pass
 - Remaining/known: PS5 is documented but mostly without consumer descriptions (169 of 21,176); 66 `WB-` codes have no documented family and stay family-less; PS4 "Rebuild Database" still uses the older conservative risk label (PS5 uses the documented "Caution"); PS4 JSON export format intentionally unchanged
 
-## Phase 6 - Advanced filtering & classification  ✅ (pending owner approval to push)
+## Phase 6 - Advanced filtering & classification  ✅ (published 2026-12-11)
 - [x] Confidence classification removed from the public UI (no badges, filter, copy or styling); sources shown as human names
 - [x] About page copy replaced with owner-provided text
 - [x] Pipeline classification pass: families, types, symptoms, components, methods, risks, technical/description flags, genuine dates, improved topics

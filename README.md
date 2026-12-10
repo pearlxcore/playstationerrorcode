@@ -148,6 +148,9 @@ the CSV exports are committed build artifacts. The repository and Pages path
 stay `ps4errorcode` for link stability; the site name is PlayStation Error Code
 Database.
 
-1. Merge the `modernize-v2` branch (after owner approval).
-2. Pages settings stay as-is (branch `/root`). The public URLs
-   `/ps4errorcode/` and `/ps4errorcode/Error_Code.csv` keep working.
+Status: published on 2026-12-11 from `master` (`83cb738`), live at
+https://pearlxcore.github.io/ps4errorcode/.
+
+Future changes: merge the `modernize-v2` branch into `master` after owner
+approval. Pages settings stay as-is (branch `/root`), so the public URLs
+`/ps4errorcode/` and `/ps4errorcode/Error_Code.csv` keep working.
