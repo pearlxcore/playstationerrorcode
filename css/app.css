@@ -1169,9 +1169,11 @@ kbd.hint {
   .label-long { display: none; }
   .label-short { display: inline; }
 
-  /* Header: one line, compact nav, short About label. */
+  /* Header: one line, compact nav, short About label. The wordmark keeps the
+     full site name on desktop and drops the "PlayStation" prefix on mobile. */
   .site-header .inner { padding: 8px 12px; gap: 6px; }
   .wordmark .site-title { font-size: 0.95rem; white-space: nowrap; }
+  .title-prefix { display: none; }
   .header-nav { gap: 0; }
   .header-nav a { padding: 0 6px; font-size: 0.86rem; }
   .nav-long { display: none; }
