@@ -95,8 +95,7 @@ mark {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--bg-raised);
   border-bottom: 1px solid var(--border);
 }
 
@@ -120,7 +119,7 @@ mark {
   letter-spacing: 0.01em;
 }
 
-.wordmark .ps4-badge {
+.wordmark .ps-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -190,6 +189,46 @@ main {
   margin: 0 0 20px;
   color: var(--text-dim);
   max-width: none;
+}
+
+/* Segmented console switcher: the same control pattern as the filter bar. */
+.platform-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.platform-btn {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.platform-btn:hover { color: var(--text); }
+
+.platform-btn[aria-pressed="true"] {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.platform-btn:disabled { opacity: 0.6; cursor: progress; }
+
+.platform-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
 }
 
 .search-row {
@@ -273,6 +312,12 @@ kbd.hint {
 }
 
 .meta-line strong { color: var(--text-dim); font-weight: 600; }
+
+/* Reserve the width of values that arrive with the database so the line does
+   not reflow (and shift the page) after loading. */
+.meta-line strong { display: inline-block; }
+#code-count { min-width: 6ch; }
+#snapshot-date { min-width: 10ch; }
 
 .chip {
   display: inline-flex;
@@ -680,7 +725,7 @@ kbd.hint {
   border-radius: var(--radius-sm);
 }
 
-.results { display: flex; flex-direction: column; gap: 10px; }
+.results { display: flex; flex-direction: column; gap: 10px; min-height: 60vh; }
 
 .state-card {
   padding: 28px 20px;
@@ -768,6 +813,13 @@ kbd.hint {
   border: 1px solid var(--border);
   color: var(--text-dim);
   white-space: nowrap;
+}
+
+.badge.platform {
+  font-family: var(--mono-stack);
+  color: var(--accent-strong);
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
 }
 
 #load-more {
@@ -1024,6 +1076,11 @@ kbd.hint {
     grid-template-columns: 1fr;
     gap: 8px;
   }
+  /* One item per row: the number of rows no longer depends on how long the
+     count and date happen to be, so loading data cannot reflow the page. */
+  .meta-line { flex-direction: column; gap: 4px; }
+  .platform-switch { display: flex; width: 100%; }
+  .platform-btn { flex: 1; min-height: 44px; }
   .result-row .badges { justify-content: flex-start; }
   .detail-actions { margin-left: 0; width: 100%; }
   .filters > label:not(.check-control) { flex: 1 1 45%; }

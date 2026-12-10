@@ -1,0 +1,3396 @@
+{
+  "fetchedOn": "2026-12-11",
+  "sources": [
+    {
+      "id": "official-ps5-safe-mode",
+      "type": "official_doc",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/",
+      "url": "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/",
+      "ok": true,
+      "file": "official-ps5-safe-mode.html",
+      "bytes": 158655,
+      "sha256": "a1e78e57939402a6ad5426cdad874f2013876fb976dbcab70fd9e58de4d7a38b"
+    },
+    {
+      "id": "official-ps5-reinstall-system-software",
+      "type": "official_doc",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/hardware/reinstall-playstation-system-software-safe-mode/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/hardware/reinstall-playstation-system-software-safe-mode/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/hardware/reinstall-playstation-system-software-safe-mode/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/hardware/reinstall-playstation-system-software-safe-mode/",
+      "url": "https://www.playstation.com/en-us/support/hardware/reinstall-playstation-system-software-safe-mode/",
+      "ok": true,
+      "file": "official-ps5-reinstall-system-software.html",
+      "bytes": 151269,
+      "sha256": "feb912aebdd988c22a4a25120939458e591bf09406d564eb21856703f73adec5"
+    },
+    {
+      "id": "official-ps5-system-software",
+      "type": "official_doc",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/hardware/ps5/system-software/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/hardware/ps5/system-software/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/hardware/ps5/system-software/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/hardware/ps5/system-software/",
+      "url": "https://www.playstation.com/en-us/support/hardware/ps5/system-software/",
+      "ok": true,
+      "file": "official-ps5-system-software.html",
+      "bytes": 163076,
+      "sha256": "4df572ade4cfcaf5adc476401beec033ec0b791a70ad9098020ffdeb6153a405"
+    },
+    {
+      "id": "official-ps5-game-launch",
+      "type": "official_doc",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/games/game-launch-issues/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/games/game-launch-issues/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/games/game-launch-issues/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/games/game-launch-issues/",
+      "url": "https://www.playstation.com/en-us/support/games/game-launch-issues/",
+      "ok": true,
+      "file": "official-ps5-game-launch.html",
+      "bytes": 207466,
+      "sha256": "641fae35b12146b52773c50bb9f77eb21ac8f008155b66f9d858612afe522a83"
+    },
+    {
+      "id": "ps5-default.csv",
+      "type": "community_csv",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://raw.githubusercontent.com/apewalkers/PS5-Software-ErrorLookup/main/Default.csv",
+      "attempts": [
+        {
+          "url": "https://raw.githubusercontent.com/apewalkers/PS5-Software-ErrorLookup/main/Default.csv",
+          "status": 200,
+          "finalUrl": "https://raw.githubusercontent.com/apewalkers/PS5-Software-ErrorLookup/main/Default.csv"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/apewalkers/PS5-Software-ErrorLookup/main/Default.csv",
+      "url": "https://raw.githubusercontent.com/apewalkers/PS5-Software-ErrorLookup/main/Default.csv",
+      "ok": true,
+      "file": "ps5-default.csv",
+      "bytes": 816955,
+      "sha256": "d703a7e3bb9519596e5eaf7399240560e448ef61dc1df56094522b7120765ce3"
+    },
+    {
+      "id": "official-ps5-detail-ce-100002-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100002-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100002-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100002-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100002-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100002-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100002-3.html",
+      "bytes": 138695,
+      "sha256": "93a6c7cc517730be811f35a9b4c23690bdcddeb918d80da2a7ab93a0b413b48a"
+    },
+    {
+      "id": "official-ps5-detail-ce-100005-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100005-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100005-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100005-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100005-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100005-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100005-6.html",
+      "bytes": 143555,
+      "sha256": "c5c1edc5d734ced95e1ac28025a2b70aa338bcf1a4a976e784cfb2d3898a3244"
+    },
+    {
+      "id": "official-ps5-detail-ce-100006-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100006-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100006-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100006-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100006-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100006-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100006-7.html",
+      "bytes": 138686,
+      "sha256": "5129c893bee4a915f8917584d975f1ca38a2974944f3913a0a3af87460e353b0"
+    },
+    {
+      "id": "official-ps5-detail-ce-100008-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100008-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100008-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100008-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100008-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100008-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100008-9.html",
+      "bytes": 138288,
+      "sha256": "b31117b6c9d84ca72a2e9a5ffd6ba89e2d07da7d9c419715938236513e90967f"
+    },
+    {
+      "id": "official-ps5-detail-ce-100009-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100009-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100009-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100009-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100009-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100009-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100009-0.html",
+      "bytes": 138992,
+      "sha256": "14e7b6fd229c5ad280a6fba3822c7b54c9bc3cc57c73955efb8c35e3d1387bfe"
+    },
+    {
+      "id": "official-ps5-detail-ce-100022-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100022-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100022-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100022-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100022-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100022-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100022-5.html",
+      "bytes": 137228,
+      "sha256": "fed08962c90539330fbf12d66b4cb22c1f6df89d7720b5c5db10a9e149de1bc1"
+    },
+    {
+      "id": "official-ps5-detail-ce-100028-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100028-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100028-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100028-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100028-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100028-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100028-1.html",
+      "bytes": 137625,
+      "sha256": "b29ea709c0a415da5a15fc4ea0b553ced77d78894789255b256daac4eb2fdf98"
+    },
+    {
+      "id": "official-ps5-detail-ce-100095-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100095-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100095-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100095-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100095-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100095-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100095-5.html",
+      "bytes": 136274,
+      "sha256": "1582f9c280a062b492f9aa386932985ee6142c5cb2814b648d8c8c0c336d5e67"
+    },
+    {
+      "id": "official-ps5-detail-ce-100096-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100096-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100096-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100096-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100096-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-100096-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-100096-6.html",
+      "bytes": 137256,
+      "sha256": "ce2953d7bdfda55ff94b41f82fe2ba32168e07da5588747e3f8dbfde54912406"
+    },
+    {
+      "id": "official-ps5-detail-ce-102159-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-102159-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-102159-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-102159-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-102159-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-102159-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-102159-8.html",
+      "bytes": 137526,
+      "sha256": "4ccbcf9b3272a1b827c3a81d15faa843bb5074e631c131a4a55d901218567b6f"
+    },
+    {
+      "id": "official-ps5-detail-ce-105638-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105638-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105638-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105638-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105638-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105638-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-105638-3.html",
+      "bytes": 137750,
+      "sha256": "ee9cdec6ca4283bb72371ece2ae21a5bc8b8339edcde535924bc1b1fd2d5a766"
+    },
+    {
+      "id": "official-ps5-detail-ce-105771-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105771-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105771-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105771-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105771-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105771-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-105771-1.html",
+      "bytes": 138296,
+      "sha256": "b766c86dc33eb84771eb0ae6f4e22a2753b17756f398cf783582dfd20971dfd1"
+    },
+    {
+      "id": "official-ps5-detail-ce-105799-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105799-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105799-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105799-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105799-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105799-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-105799-1.html",
+      "bytes": 139326,
+      "sha256": "ae9e632da97ce1b6223920a47f55cc3ab7d64434898126d392351d739323b099"
+    },
+    {
+      "id": "official-ps5-detail-ce-105841-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105841-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105841-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105841-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105841-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-105841-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-105841-9.html",
+      "bytes": 138323,
+      "sha256": "32a11320796a4e31dfb2b02bff045a33d76e42493924347e9375cef71691c24a"
+    },
+    {
+      "id": "official-ps5-detail-ce-106439-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106439-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106439-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106439-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106439-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106439-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-106439-3.html",
+      "bytes": 138799,
+      "sha256": "4e6379f46c6c9e1b8aa70ae3fe157aabdb8a8cc17b8f882d69683c75051655cf"
+    },
+    {
+      "id": "official-ps5-detail-ce-106444-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106444-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106444-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106444-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106444-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106444-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-106444-9.html",
+      "bytes": 138949,
+      "sha256": "16e42ae1a2da30089d691dacc87b1dbfc3e6b0e3ba1e7c0ff1e6910bc06cbd63"
+    },
+    {
+      "id": "official-ps5-detail-ce-106449-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106449-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106449-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106449-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106449-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106449-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-106449-4.html",
+      "bytes": 138614,
+      "sha256": "a2755339e86e716d8a77dc41b0d0f8b6cbb59e605c75d2b1ed589cd85eb71ea2"
+    },
+    {
+      "id": "official-ps5-detail-ce-106485-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106485-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106485-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106485-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106485-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106485-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-106485-4.html",
+      "bytes": 137123,
+      "sha256": "0657346acb76ee123e778d222b8a667a979cd1b9aede5940ab8a265b4e26ae83"
+    },
+    {
+      "id": "official-ps5-detail-ce-106487-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106487-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106487-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106487-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106487-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-106487-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-106487-6.html",
+      "bytes": 140767,
+      "sha256": "b54a55ca107388038c54702c2e30207141b7329d46a3679e1422a06b58c4769c"
+    },
+    {
+      "id": "official-ps5-detail-ce-107255-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107255-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107255-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107255-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107255-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107255-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107255-0.html",
+      "bytes": 138772,
+      "sha256": "fd0271062f5370f15dcd083d76aadae89926e0f592ce8583d2b3100d57e1e236"
+    },
+    {
+      "id": "official-ps5-detail-ce-107520-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107520-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107520-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107520-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107520-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107520-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107520-5.html",
+      "bytes": 138192,
+      "sha256": "9afb30b1fbdf6183cfab2b8ee8f75d8706a46f7101ba9dd74de88cb6d5627801"
+    },
+    {
+      "id": "official-ps5-detail-ce-107527-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107527-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107527-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107527-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107527-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107527-2/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107527-2.html",
+      "bytes": 136719,
+      "sha256": "518616d29a36d2429111e1c2328db73023741431b0ddf3a5f0e3ebb9449b8a20"
+    },
+    {
+      "id": "official-ps5-detail-ce-107622-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107622-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107622-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107622-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107622-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107622-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107622-8.html",
+      "bytes": 137615,
+      "sha256": "90e45ac6cf0a94d4a772797de8b60d247fc779c5dca718f594e48505eb851469"
+    },
+    {
+      "id": "official-ps5-detail-ce-107649-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107649-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107649-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107649-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107649-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107649-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107649-7.html",
+      "bytes": 137468,
+      "sha256": "60f4d594860a1bb3549692b2acef4d9df531eb22159104eebca076ab2f9a9026"
+    },
+    {
+      "id": "official-ps5-detail-ce-107750-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107750-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107750-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107750-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107750-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107750-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107750-0.html",
+      "bytes": 145113,
+      "sha256": "8904ca5578ba12a0f79f3f7359143e1e553d6dd097352219082fcda0adb2bc41"
+    },
+    {
+      "id": "official-ps5-detail-ce-107857-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107857-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107857-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107857-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107857-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107857-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107857-8.html",
+      "bytes": 142392,
+      "sha256": "cc716db6e643f1e34883cdacd513a7bedd50c2ca9540e5f0ddf6d075f4b60ce2"
+    },
+    {
+      "id": "official-ps5-detail-ce-107863-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107863-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107863-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107863-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107863-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107863-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107863-5.html",
+      "bytes": 137848,
+      "sha256": "d9c6f4433ba1e2a1e02d2ffcbba04c5838ac52d91dae50b2a0e8025c719b9d09"
+    },
+    {
+      "id": "official-ps5-detail-ce-107872-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107872-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107872-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107872-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107872-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107872-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107872-5.html",
+      "bytes": 140226,
+      "sha256": "16b63eb876b23fb1cbd2fa2a8f09c55b517a9c5affb90f23d6ccf3683a231526"
+    },
+    {
+      "id": "official-ps5-detail-ce-107891-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107891-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107891-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107891-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107891-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107891-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107891-6.html",
+      "bytes": 140264,
+      "sha256": "758c4d25801cd13ae1e6debda12cce0d6547b0aa5a3ebcc1c1ec82606cdbcd1a"
+    },
+    {
+      "id": "official-ps5-detail-ce-107928-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107928-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107928-7/",
+          "status": 404,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107928-7/"
+        },
+        {
+          "url": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-107928-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-107928-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-107928-7/",
+      "url": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-107928-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107928-7.html",
+      "bytes": 135001,
+      "sha256": "fd44a16ecc076dfd0e662c23b2624f996d7bd26d3689c5171ec848bd89682f6f"
+    },
+    {
+      "id": "official-ps5-detail-ce-107938-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107938-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107938-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107938-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107938-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-107938-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-107938-8.html",
+      "bytes": 138766,
+      "sha256": "d45d1b1e17ebdcc9f85158413ed816423332914c4852d07ea28c582d555da03b"
+    },
+    {
+      "id": "official-ps5-detail-ce-108255-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108255-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108255-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108255-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108255-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108255-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-108255-1.html",
+      "bytes": 137687,
+      "sha256": "2218abe4423543d852beaf54f60a7e5772a4433dd3fc011b5d77c69179170054"
+    },
+    {
+      "id": "official-ps5-detail-ce-108262-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108262-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108262-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108262-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108262-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108262-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-108262-9.html",
+      "bytes": 142868,
+      "sha256": "cfc7effec6f963865135b05a29a7fd3962f092725a8f40bfe18c6f27508ab302"
+    },
+    {
+      "id": "official-ps5-detail-ce-108360-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108360-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108360-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108360-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108360-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108360-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-108360-8.html",
+      "bytes": 136758,
+      "sha256": "51cae2e2b450b348612d7d4d5697180e0916537c40a1d751e9193c9d3acacb5a"
+    },
+    {
+      "id": "official-ps5-detail-ce-108862-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108862-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108862-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108862-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108862-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108862-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-108862-5.html",
+      "bytes": 138734,
+      "sha256": "e074cbfc8a12c7594bc806e56b416516dc78679ac66d95ba69a838a589c80d24"
+    },
+    {
+      "id": "official-ps5-detail-ce-108863-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108863-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108863-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108863-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108863-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108863-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-108863-6.html",
+      "bytes": 137738,
+      "sha256": "7a1574e5e2ecdfdc66061b4f69346b0890b27e878256a602d24880be8536fcbe"
+    },
+    {
+      "id": "official-ps5-detail-ce-108877-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108877-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108877-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108877-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108877-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108877-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-108877-1.html",
+      "bytes": 137177,
+      "sha256": "f6c9dbf1e9f45998346bf48dded664ad33d20ca929e2bfb960816e6b55e05c2b"
+    },
+    {
+      "id": "official-ps5-detail-ce-108889-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108889-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108889-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108889-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108889-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-108889-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-108889-4.html",
+      "bytes": 138189,
+      "sha256": "8cee79e47950792ce4ea169c87e904b864980e15de7864ccf005c8665832f9ba"
+    },
+    {
+      "id": "official-ps5-detail-ce-109245-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109245-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109245-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109245-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109245-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109245-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-109245-1.html",
+      "bytes": 137656,
+      "sha256": "d48f6fb9645ee0e4a34ebc18251fc3fa0eb2ce1034b00a0f664a738bc697f155"
+    },
+    {
+      "id": "official-ps5-detail-ce-109258-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109258-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109258-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109258-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109258-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109258-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-109258-5.html",
+      "bytes": 139429,
+      "sha256": "38ad773ddfb094be9007c33b94fef83fa1037648656213c840a3f5883c1ae23d"
+    },
+    {
+      "id": "official-ps5-detail-ce-109503-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109503-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109503-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109503-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109503-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109503-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-109503-8.html",
+      "bytes": 139338,
+      "sha256": "8247d57073ceb60b791df6050fdeed40052301b78139c0c0c11264e6ef21d7fc"
+    },
+    {
+      "id": "official-ps5-detail-ce-109506-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109506-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109506-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109506-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109506-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109506-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-109506-1.html",
+      "bytes": 138982,
+      "sha256": "c167d2f7b2beb24aab7b097ae8f36800e1a0f0e01f4c55cf2544398f01c81ec9"
+    },
+    {
+      "id": "official-ps5-detail-ce-109531-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109531-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109531-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109531-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109531-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109531-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-109531-9.html",
+      "bytes": 138840,
+      "sha256": "cca2164224ae424a872c28e0a8fe794c7b9b523ecf59903c4295daffddef43f4"
+    },
+    {
+      "id": "official-ps5-detail-ce-109573-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109573-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109573-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109573-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109573-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109573-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-109573-5.html",
+      "bytes": 140450,
+      "sha256": "04f98c82ce66d5c23b6eae748b2c0c3520370c479104e3810fda8e1442c3a85c"
+    },
+    {
+      "id": "official-ps5-detail-ce-109737-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109737-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109737-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109737-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109737-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-109737-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-109737-7.html",
+      "bytes": 136276,
+      "sha256": "5804f0b55eae868f02dcb034029d76ceca5b5d62a64b26b4d8e5869b507d11be"
+    },
+    {
+      "id": "official-ps5-detail-ce-110032-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110032-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110032-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110032-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110032-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110032-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-110032-7.html",
+      "bytes": 138276,
+      "sha256": "3e4c90f5510dda23f21978c75caccbc4472e018d39697e7e17a4b8b8cabe66cd"
+    },
+    {
+      "id": "official-ps5-detail-ce-110538-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110538-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110538-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110538-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110538-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110538-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-110538-8.html",
+      "bytes": 138293,
+      "sha256": "ed7e940f7412290ca9320a95e450c615bc7ae3a94326636a80d374f47378177a"
+    },
+    {
+      "id": "official-ps5-detail-ce-110551-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110551-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110551-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110551-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110551-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110551-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-110551-3.html",
+      "bytes": 136064,
+      "sha256": "0472807bfdca9777e81aed7a2e199689e04e9887ab462f3582560e518700af67"
+    },
+    {
+      "id": "official-ps5-detail-ce-110552-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110552-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110552-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110552-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110552-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110552-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-110552-4.html",
+      "bytes": 136765,
+      "sha256": "ef85484e36e9d85a3c93212705712e36f55b6f3bf5c8029d43cdd95d9ddb7cc5"
+    },
+    {
+      "id": "official-ps5-detail-ce-110555-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110555-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110555-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110555-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110555-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-110555-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-110555-7.html",
+      "bytes": 135981,
+      "sha256": "1b2bde3568b4c27a1906f9ce65adb43731e68b974457527b0b431e832ae00c86"
+    },
+    {
+      "id": "official-ps5-detail-ce-111161-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-111161-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-111161-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-111161-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-111161-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-111161-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-111161-1.html",
+      "bytes": 136743,
+      "sha256": "ef2ded754720e9d06e7d81033ec19255136516144f6fcd7b9988c671055d8bc0"
+    },
+    {
+      "id": "official-ps5-detail-ce-112069-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112069-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112069-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112069-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112069-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112069-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-112069-9.html",
+      "bytes": 137125,
+      "sha256": "2e56cc16da4c20e7be6d3bcc8a949f15d3e191eb1c14c66fe4c851d6327c0ba7"
+    },
+    {
+      "id": "official-ps5-detail-ce-112839-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112839-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112839-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112839-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112839-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112839-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-112839-4.html",
+      "bytes": 138089,
+      "sha256": "fe2d87bb4504c66b07b0659b523bedf1d5e0f523f165ad9e9da49cf968acae51"
+    },
+    {
+      "id": "official-ps5-detail-ce-112840-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112840-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112840-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112840-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112840-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112840-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-112840-6.html",
+      "bytes": 137163,
+      "sha256": "266bac3ba2ec7684ff3850d3c247dd555584443b6db1eb0ad5454a69526f5423"
+    },
+    {
+      "id": "official-ps5-detail-ce-112841-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112841-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112841-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112841-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112841-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112841-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-112841-7.html",
+      "bytes": 137101,
+      "sha256": "c870475abdf763ac93ad2c884161f94f78d583f79837e2ed58527ce651986e7b"
+    },
+    {
+      "id": "official-ps5-detail-ce-112987-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112987-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112987-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112987-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112987-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112987-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-112987-8.html",
+      "bytes": 145714,
+      "sha256": "dcc354bc6111512c832e8e716a59c0d31935285ff0df702f9bdb0bbd5651e3d4"
+    },
+    {
+      "id": "official-ps5-detail-ce-112988-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112988-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112988-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112988-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112988-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-112988-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-112988-9.html",
+      "bytes": 136341,
+      "sha256": "1c8fdb387dd9226865a866b8598d5c55054fc9a57a581e20dbb1c11c93fd8f2e"
+    },
+    {
+      "id": "official-ps5-detail-ce-113212-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113212-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113212-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113212-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113212-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113212-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-113212-0.html",
+      "bytes": 139081,
+      "sha256": "a34d0a006b4ae812855ac61033ac33f2449ff68b6eba916e7a0af005d9decaae"
+    },
+    {
+      "id": "official-ps5-detail-ce-113227-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113227-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113227-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113227-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113227-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113227-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-113227-6.html",
+      "bytes": 137118,
+      "sha256": "63111701fa966a6cc3088dc0cc69cacd917c1f0b79e630beff9d01bab3f2d8c3"
+    },
+    {
+      "id": "official-ps5-detail-ce-113338-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113338-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113338-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113338-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113338-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113338-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-113338-9.html",
+      "bytes": 137495,
+      "sha256": "b864451a7f4dab44d063c19684d87264447646b5ebf21fd7511d330007256626"
+    },
+    {
+      "id": "official-ps5-detail-ce-113511-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113511-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113511-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113511-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113511-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113511-2/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-113511-2.html",
+      "bytes": 137126,
+      "sha256": "84270d9c73818695eb2e9e67c864ebbe2b7633f405c95009992d410b7883e07e"
+    },
+    {
+      "id": "official-ps5-detail-ce-113524-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113524-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113524-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113524-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113524-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-113524-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-113524-6.html",
+      "bytes": 140772,
+      "sha256": "1969e85e3190ead6e1238321fcf7c4aaa9eab8c56660dde648b7a7e48fec755b"
+    },
+    {
+      "id": "official-ps5-detail-ce-116799-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-116799-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-116799-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-116799-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-116799-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-116799-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-116799-3.html",
+      "bytes": 138776,
+      "sha256": "81e480d6f1d55c874e702377e3299a4e50d9bf936b8b872aa6176c08098e2d0f"
+    },
+    {
+      "id": "official-ps5-detail-ce-117722-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117722-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117722-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117722-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117722-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117722-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-117722-0.html",
+      "bytes": 139117,
+      "sha256": "9b28f3cb7ef1f8ad587d0e3f7759c6206d98435387b4c467b7005193dd9964d8"
+    },
+    {
+      "id": "official-ps5-detail-ce-117740-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117740-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117740-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117740-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117740-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117740-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-117740-0.html",
+      "bytes": 143506,
+      "sha256": "01db937376b1aa1700720fea843d2e711676ae23edff0be322bd68663082fa50"
+    },
+    {
+      "id": "official-ps5-detail-ce-117773-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117773-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117773-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117773-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117773-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-117773-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-117773-6.html",
+      "bytes": 140965,
+      "sha256": "1a02abe4621eda5f884c0cb3874505f44b75975a6bca57143780b0f5c2876a69"
+    },
+    {
+      "id": "official-ps5-detail-ce-118415-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118415-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118415-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118415-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118415-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118415-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-118415-0.html",
+      "bytes": 138310,
+      "sha256": "c7b8a711d5c1dbfd339248c6ad463c7e41dc89b49c3bcc97f680a1d4f259c478"
+    },
+    {
+      "id": "official-ps5-detail-ce-118446-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118446-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118446-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118446-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118446-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118446-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-118446-4.html",
+      "bytes": 138927,
+      "sha256": "aea167cc86de39f75daaab84a0f4414256e640aec888c60d6eee09c464def7a5"
+    },
+    {
+      "id": "official-ps5-detail-ce-118527-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118527-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118527-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118527-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118527-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118527-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-118527-4.html",
+      "bytes": 138935,
+      "sha256": "aab70eac2e22171e382e4885640ea30b7d66245f2d97431a25d09c7e43878701"
+    },
+    {
+      "id": "official-ps5-detail-ce-118851-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118851-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118851-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118851-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118851-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118851-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-118851-4.html",
+      "bytes": 137418,
+      "sha256": "4288ef309d6be3db33848ca1c74cf440f9e74ca178dddc9503b7b45de965ed0e"
+    },
+    {
+      "id": "official-ps5-detail-ce-118866-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118866-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118866-0/",
+          "status": 404,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-118866-0/"
+        },
+        {
+          "url": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-118866-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-118866-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-118866-0/",
+      "url": "https://www.playstation.com/en-gb/support/error-codes/ps5/ce-118866-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-118866-0.html",
+      "bytes": 140114,
+      "sha256": "37a0f5b9438a28da40b50317340bbeb0318e6f5d58e57e46c6c7c72ba0cd0a1f"
+    },
+    {
+      "id": "official-ps5-detail-ce-119224-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-119224-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-119224-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-119224-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-119224-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-119224-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-119224-9.html",
+      "bytes": 137651,
+      "sha256": "2d048732e188b5afb300c356b74cc130c8f936561fbb7a68507adc7a269478e4"
+    },
+    {
+      "id": "official-ps5-detail-ce-120706-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-120706-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-120706-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-120706-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-120706-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-120706-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-120706-6.html",
+      "bytes": 143093,
+      "sha256": "91971a2554e6ece91cb7028e441f6be96d8a245081208ac70978a707d3495e9c"
+    },
+    {
+      "id": "official-ps5-detail-ce-122154-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-122154-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-122154-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-122154-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-122154-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ce-122154-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ce-122154-5.html",
+      "bytes": 136541,
+      "sha256": "3416ae17b5999615aa66f3efa8755ed80c9cf62065e4ff0475e68d1f02b80c90"
+    },
+    {
+      "id": "official-ps5-detail-e2-817b122b",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-817b122b/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-817b122b/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-817b122b/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-817b122b/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-817b122b/",
+      "ok": true,
+      "file": "official-ps5-detail-e2-817b122b.html",
+      "bytes": 138024,
+      "sha256": "b7e0d518795660333b4a072dca777300a7bd0f384703e2e4d919c7f40dd15ee1"
+    },
+    {
+      "id": "official-ps5-detail-e2-8223b089",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b089/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b089/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b089/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b089/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b089/",
+      "ok": true,
+      "file": "official-ps5-detail-e2-8223b089.html",
+      "bytes": 138345,
+      "sha256": "7dac0f6c6e5d231758961890524c971159067e035365fc3499fa44daeec211aa"
+    },
+    {
+      "id": "official-ps5-detail-e2-8223b400",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b400/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b400/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b400/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b400/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/e2-8223b400/",
+      "ok": true,
+      "file": "official-ps5-detail-e2-8223b400.html",
+      "bytes": 137543,
+      "sha256": "ad0c2a9dcad4390c1d90bd972fb0dbf78ca7da9c822c318b04267a0d147eee2d"
+    },
+    {
+      "id": "official-ps5-detail-np-102937-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102937-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102937-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102937-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102937-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102937-2/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102937-2.html",
+      "bytes": 137911,
+      "sha256": "f6439b5afb8fb925cab0b0dc79312a9c91ff6592319479caa35a2f180cd0ab2d"
+    },
+    {
+      "id": "official-ps5-detail-np-102942-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102942-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102942-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102942-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102942-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102942-8/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102942-8.html",
+      "bytes": 138059,
+      "sha256": "7c83d9d80fd52b8a3739f2fd4a815ac0dc5018ae9ff189997526b9ae0fb08d67"
+    },
+    {
+      "id": "official-ps5-detail-np-102943-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102943-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102943-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102943-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102943-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102943-9/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102943-9.html",
+      "bytes": 136194,
+      "sha256": "ff3ff624e27c172646f425a6b84d062bb40a012ab3d54b44b1fb58b497f48c4d"
+    },
+    {
+      "id": "official-ps5-detail-np-102944-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102944-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102944-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102944-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102944-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102944-0/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102944-0.html",
+      "bytes": 138398,
+      "sha256": "af49a980e47dbe0754683ad8d39ba4ae9c4d1c9e5228d824040cccc89331d5bd"
+    },
+    {
+      "id": "official-ps5-detail-np-102945-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102945-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102945-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102945-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102945-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102945-1/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102945-1.html",
+      "bytes": 138435,
+      "sha256": "f5cab1e3cb201db64142b21ef43d968041c6854c30c038b9ed8918c2da3b76a0"
+    },
+    {
+      "id": "official-ps5-detail-np-102946-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102946-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102946-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102946-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102946-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102946-2/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102946-2.html",
+      "bytes": 140187,
+      "sha256": "946ef8907525b15497ba49b0ff000579988570d5a54774989342c4fc3519ac94"
+    },
+    {
+      "id": "official-ps5-detail-np-102947-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102947-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102947-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102947-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102947-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102947-3/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102947-3.html",
+      "bytes": 140074,
+      "sha256": "6c21294f2ee84e262e9d8beb41c423bc6b6f229e1a95c33b6db3eeb30ea51951"
+    },
+    {
+      "id": "official-ps5-detail-np-102955-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102955-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102955-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102955-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102955-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-102955-2/",
+      "ok": true,
+      "file": "official-ps5-detail-np-102955-2.html",
+      "bytes": 136377,
+      "sha256": "228ef96258b6039e6178e40e8307e8c5f2ffdcb323d2fbca0d8ec6ded5433872"
+    },
+    {
+      "id": "official-ps5-detail-np-103019-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103019-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103019-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103019-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103019-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103019-4/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103019-4.html",
+      "bytes": 137202,
+      "sha256": "df48c752d19385fd25e9e00cac44b53e449dee9f9a9c4e1bd5590ed03f6cd561"
+    },
+    {
+      "id": "official-ps5-detail-np-103028-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103028-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103028-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103028-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103028-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103028-4/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103028-4.html",
+      "bytes": 136154,
+      "sha256": "aeb1c217cc2160a5eb38e3f0146d43996e7734a3547c7e54495c81aedbc085c7"
+    },
+    {
+      "id": "official-ps5-detail-np-103047-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103047-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103047-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103047-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103047-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103047-5/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103047-5.html",
+      "bytes": 138365,
+      "sha256": "3318e4b4a3b79f95560456d3f79b79802cc4ab4657228c3b3b9b35b972c7a542"
+    },
+    {
+      "id": "official-ps5-detail-np-103105-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103105-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103105-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103105-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103105-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103105-0/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103105-0.html",
+      "bytes": 136726,
+      "sha256": "5769da161abf854ae3792fd05a5f13b138cb6e084f6ef4515393b7e0bed3cada"
+    },
+    {
+      "id": "official-ps5-detail-np-103107-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103107-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103107-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103107-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103107-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103107-2/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103107-2.html",
+      "bytes": 140018,
+      "sha256": "767ad73ac313b466899a2112a961fecc759deddebc59e3793d1540ecb1032de1"
+    },
+    {
+      "id": "official-ps5-detail-np-103109-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103109-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103109-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103109-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103109-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103109-4/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103109-4.html",
+      "bytes": 136726,
+      "sha256": "f23576b940dd79269438452e6e3fadbbf0c6a6e5819390252ffba720055211fa"
+    },
+    {
+      "id": "official-ps5-detail-np-103111-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103111-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103111-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103111-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103111-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103111-7/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103111-7.html",
+      "bytes": 136726,
+      "sha256": "18c619b1a8bcc0d40d7fc0601a63d6768a2706d994e58e6661c82bc930834328"
+    },
+    {
+      "id": "official-ps5-detail-np-103117-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103117-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103117-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103117-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103117-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103117-3/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103117-3.html",
+      "bytes": 136717,
+      "sha256": "5deaf0695a4dfc1bb0cf5fbbff0730cc5e1b4f6c60087cb6da4f57d7c2844689"
+    },
+    {
+      "id": "official-ps5-detail-np-103148-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103148-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103148-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103148-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103148-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103148-7/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103148-7.html",
+      "bytes": 136714,
+      "sha256": "d5f58437b73fd1377c799ec94ce2452e81bc445d2d5583b8039c25e2e6983a87"
+    },
+    {
+      "id": "official-ps5-detail-np-103172-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103172-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103172-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103172-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103172-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103172-4/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103172-4.html",
+      "bytes": 136985,
+      "sha256": "a56b11561d5dbbc52eea20455fc1b81f54ef4352d980692a3023929553d0048f"
+    },
+    {
+      "id": "official-ps5-detail-np-103191-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103191-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103191-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103191-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103191-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103191-5/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103191-5.html",
+      "bytes": 136413,
+      "sha256": "859cbb6a0d2d4fea0b05a4c7cc709503dbb49341f3dd08b236e5c45b5dd6c01a"
+    },
+    {
+      "id": "official-ps5-detail-np-103539-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103539-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103539-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103539-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103539-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-103539-1/",
+      "ok": true,
+      "file": "official-ps5-detail-np-103539-1.html",
+      "bytes": 138516,
+      "sha256": "fcf48ac532a0ed63e95bba46fdd11b382a9ba08c58da6d143041218775017ebc"
+    },
+    {
+      "id": "official-ps5-detail-np-104291-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104291-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104291-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104291-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104291-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104291-7/",
+      "ok": true,
+      "file": "official-ps5-detail-np-104291-7.html",
+      "bytes": 136398,
+      "sha256": "600a8781b072c1223d7e80c19036cccda086b7662516d54d8501a23aea90900d"
+    },
+    {
+      "id": "official-ps5-detail-np-104303-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104303-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104303-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104303-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104303-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104303-1/",
+      "ok": true,
+      "file": "official-ps5-detail-np-104303-1.html",
+      "bytes": 138305,
+      "sha256": "3ad9c9c1690b7579663b3615ad4d891ffa06e0d9637401d0e47ab70f9833bbbd"
+    },
+    {
+      "id": "official-ps5-detail-np-104433-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104433-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104433-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104433-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104433-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104433-5/",
+      "ok": true,
+      "file": "official-ps5-detail-np-104433-5.html",
+      "bytes": 136179,
+      "sha256": "afb7d8088a171b052bc70662e82310a74c8366c598d8e384f27e947bd5e71d5d"
+    },
+    {
+      "id": "official-ps5-detail-np-104627-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104627-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104627-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104627-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104627-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/np-104627-0/",
+      "ok": true,
+      "file": "official-ps5-detail-np-104627-0.html",
+      "bytes": 136935,
+      "sha256": "1f2c06c271bc958a6352f32a7b0ce3197b3bebe185ea1f8c49222e65dff19525"
+    },
+    {
+      "id": "official-ps5-detail-nw-102216-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102216-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102216-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102216-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102216-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102216-2/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102216-2.html",
+      "bytes": 137291,
+      "sha256": "39f0c2226d98575b2a556a93eb186657168e7dac2ae07e5c2c15db1c316bbc4f"
+    },
+    {
+      "id": "official-ps5-detail-nw-102254-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102254-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102254-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102254-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102254-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102254-4/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102254-4.html",
+      "bytes": 141108,
+      "sha256": "8c1f83799d30402089eeb6ee0049ff9fa25d368dfc73e53da06e0062cf947f26"
+    },
+    {
+      "id": "official-ps5-detail-nw-102261-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102261-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102261-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102261-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102261-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102261-2/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102261-2.html",
+      "bytes": 139095,
+      "sha256": "1c596c72046974fc9614a7a81ed801a680ae0252f3e3d09fdf4f3a8cc0b73dac"
+    },
+    {
+      "id": "official-ps5-detail-nw-102265-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102265-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102265-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102265-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102265-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102265-6/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102265-6.html",
+      "bytes": 138032,
+      "sha256": "0ef1e021844461caff6aac609e7a4a133c1792456132af95c7467f11b9dabd9a"
+    },
+    {
+      "id": "official-ps5-detail-nw-102307-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102307-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102307-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102307-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102307-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102307-3/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102307-3.html",
+      "bytes": 141012,
+      "sha256": "6844f8d65b373aae2e8f4b012d019f2a01b567a7b35fc5e56130f67f9ebe1729"
+    },
+    {
+      "id": "official-ps5-detail-nw-102308-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102308-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102308-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102308-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102308-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102308-4/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102308-4.html",
+      "bytes": 139067,
+      "sha256": "00502858d6428d475992d5fbd3240a48ba7da6650877c774cf52e008b804ef83"
+    },
+    {
+      "id": "official-ps5-detail-nw-102311-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102311-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102311-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102311-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102311-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102311-8/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102311-8.html",
+      "bytes": 141104,
+      "sha256": "2acc971c22c720cf782107e1f8875d8378a5128f11b82231034193445208cb01"
+    },
+    {
+      "id": "official-ps5-detail-nw-102314-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102314-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102314-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102314-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102314-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102314-1/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102314-1.html",
+      "bytes": 140954,
+      "sha256": "4f70196460ff79e36d1810b086e8dd3c125d95e9a98227b9fcdfd3859dec6399"
+    },
+    {
+      "id": "official-ps5-detail-nw-102315-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102315-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102315-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102315-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102315-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102315-2/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102315-2.html",
+      "bytes": 138415,
+      "sha256": "3c9936eacab034c87d32d81ccd4032ff3ff872c4ddc178210b3d4034dfad461f"
+    },
+    {
+      "id": "official-ps5-detail-nw-102379-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102379-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102379-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102379-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102379-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102379-2/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102379-2.html",
+      "bytes": 139342,
+      "sha256": "c54ac68aab690cb981708d3073d7282c13b13984c2d1409f7df68ace9538050b"
+    },
+    {
+      "id": "official-ps5-detail-nw-102417-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102417-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102417-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102417-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102417-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102417-5/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102417-5.html",
+      "bytes": 139120,
+      "sha256": "39bf7c5cc78aaf384f115b248270d6d5888362502e046c5674ac7bb016e3faf2"
+    },
+    {
+      "id": "official-ps5-detail-nw-102468-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102468-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102468-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102468-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102468-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102468-1/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102468-1.html",
+      "bytes": 138050,
+      "sha256": "6a191fa96e891dad05ac98065f14b10a818cd63c2697e0b8b0b7fcd5c0758f1d"
+    },
+    {
+      "id": "official-ps5-detail-nw-102633-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102633-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102633-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102633-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102633-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102633-5/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102633-5.html",
+      "bytes": 141108,
+      "sha256": "b88b7af3c2067e4cb780e3ff4ef51b97bd6be943a06f8779ee953ab8706e740c"
+    },
+    {
+      "id": "official-ps5-detail-nw-102636-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102636-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102636-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102636-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102636-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102636-8/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102636-8.html",
+      "bytes": 138087,
+      "sha256": "9c9cb34aa0c022896416855bb59e2ec1ba68261be35506c7a428baf3ddbf72c0"
+    },
+    {
+      "id": "official-ps5-detail-nw-102650-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102650-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102650-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102650-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102650-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102650-4/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102650-4.html",
+      "bytes": 138410,
+      "sha256": "8a1557db4d7fc702eb9e6da6ae337c751f2735ee5483a6e37117275612ad2d8f"
+    },
+    {
+      "id": "official-ps5-detail-nw-102655-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102655-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102655-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102655-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102655-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/nw-102655-9/",
+      "ok": true,
+      "file": "official-ps5-detail-nw-102655-9.html",
+      "bytes": 138623,
+      "sha256": "50b9d53d7fad264e9679d370f649177b3e6c82e2b3c202862d4bef128fd9fe0f"
+    },
+    {
+      "id": "official-ps5-detail-su-101193-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101193-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101193-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101193-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101193-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101193-5/",
+      "ok": true,
+      "file": "official-ps5-detail-su-101193-5.html",
+      "bytes": 137180,
+      "sha256": "a75d0d2c2bcc98dfbbd5c197fdceb0a022356067f024674df71e49147962c13b"
+    },
+    {
+      "id": "official-ps5-detail-su-101312-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101312-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101312-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101312-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101312-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101312-8/",
+      "ok": true,
+      "file": "official-ps5-detail-su-101312-8.html",
+      "bytes": 143191,
+      "sha256": "2c5741c0621dcf54e56c8c4acb6d9ac1aefd743b11bb9971ee2cbfe190be393d"
+    },
+    {
+      "id": "official-ps5-detail-su-101337-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101337-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101337-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101337-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101337-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101337-5/",
+      "ok": true,
+      "file": "official-ps5-detail-su-101337-5.html",
+      "bytes": 138573,
+      "sha256": "b1325d02496ae80cae7613db52cd7b17ad940273278771af9810b58366c67212"
+    },
+    {
+      "id": "official-ps5-detail-su-101495-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101495-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101495-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101495-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101495-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/su-101495-0/",
+      "ok": true,
+      "file": "official-ps5-detail-su-101495-0.html",
+      "bytes": 135902,
+      "sha256": "fa7a1ee4bce454e9a73da27bbc67cbdb39efd3f98421b6e8de49e6ee5f72a202"
+    },
+    {
+      "id": "official-ps5-detail-ws-113947-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-113947-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-113947-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-113947-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-113947-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-113947-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-113947-5.html",
+      "bytes": 139528,
+      "sha256": "3d68d902241af2ac7d7cf7a307f41952228a839c6459649828ffa8b3a3acb080"
+    },
+    {
+      "id": "official-ps5-detail-ws-114241-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114241-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114241-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114241-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114241-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114241-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-114241-3.html",
+      "bytes": 137255,
+      "sha256": "86115e77426f58f079eb3fa74d85e26f8d16b19fb4d5965ffe79e4bd0d2325a3"
+    },
+    {
+      "id": "official-ps5-detail-ws-114298-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114298-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114298-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114298-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114298-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-114298-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-114298-5.html",
+      "bytes": 137273,
+      "sha256": "9c26f591fab85d4d97a77703e51263b79631c6ac81b1411edfaf1d2dba979f11"
+    },
+    {
+      "id": "official-ps5-detail-ws-115019-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115019-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115019-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115019-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115019-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115019-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-115019-7.html",
+      "bytes": 136693,
+      "sha256": "53ffadaa77a897ccd87980a9f27e9a278180c3000522820aae8d398471321fed"
+    },
+    {
+      "id": "official-ps5-detail-ws-115195-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115195-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115195-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115195-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115195-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115195-2/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-115195-2.html",
+      "bytes": 136992,
+      "sha256": "424646437535eca914cfea4a4417f4330ea6c6c91c2aaf2d91a81fc939e91e5a"
+    },
+    {
+      "id": "official-ps5-detail-ws-115338-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115338-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115338-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115338-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115338-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-115338-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-115338-1.html",
+      "bytes": 140249,
+      "sha256": "c38073003a6a1e0214f527824a859b0742bab1120d02fcc68bf714367d13bdd3"
+    },
+    {
+      "id": "official-ps5-detail-ws-116129-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116129-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116129-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116129-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116129-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116129-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116129-0.html",
+      "bytes": 142053,
+      "sha256": "b35709397adbea8c0adcb46f723fab060cdf1c92097be9b133d32283fdb0f397"
+    },
+    {
+      "id": "official-ps5-detail-ws-116328-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116328-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116328-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116328-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116328-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116328-1/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116328-1.html",
+      "bytes": 138189,
+      "sha256": "f0b8c8d13b94834da93e7e5dab6dd091d519bee34e59fcd5be1fc8969b70fcac"
+    },
+    {
+      "id": "official-ps5-detail-ws-116329-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116329-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116329-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116329-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116329-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116329-2/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116329-2.html",
+      "bytes": 137021,
+      "sha256": "3ff2027ad8c44e7e83d4e9718f30071f502673002e586aeddb466b3b7e70a695"
+    },
+    {
+      "id": "official-ps5-detail-ws-116330-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116330-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116330-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116330-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116330-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116330-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116330-4.html",
+      "bytes": 139365,
+      "sha256": "4467377690729b77b2c3391ac630e209ee75515c807a233e3109d5771eded697"
+    },
+    {
+      "id": "official-ps5-detail-ws-116331-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116331-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116331-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116331-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116331-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116331-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116331-5.html",
+      "bytes": 139373,
+      "sha256": "2d82a89741a8f96bbbe108df8fb0ec6bc4f709fd93eb52e7db9b0903b1f662c6"
+    },
+    {
+      "id": "official-ps5-detail-ws-116332-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116332-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116332-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116332-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116332-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116332-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116332-6.html",
+      "bytes": 138975,
+      "sha256": "9dc2b7a73a405c594ff5537b81f99d21481743ce4fdb9009fb51198154ce0eef"
+    },
+    {
+      "id": "official-ps5-detail-ws-116334-8",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116334-8/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116334-8/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116334-8/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116334-8/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116334-8/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116334-8.html",
+      "bytes": 139604,
+      "sha256": "449353221243efb479364d389aacadc2a11321e85a075dbb873f91e221bcd814"
+    },
+    {
+      "id": "official-ps5-detail-ws-116367-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116367-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116367-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116367-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116367-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116367-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116367-4.html",
+      "bytes": 139295,
+      "sha256": "f95aa761147bef646b5a2e0e1ca9df35ffb857eaa43ff6f9e592b02d2cf8e5db"
+    },
+    {
+      "id": "official-ps5-detail-ws-116414-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116414-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116414-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116414-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116414-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116414-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116414-7.html",
+      "bytes": 137594,
+      "sha256": "c232a9af11360cfbdb63c285dbc76248ef2d99c0181a30d216737dee8ba2bb09"
+    },
+    {
+      "id": "official-ps5-detail-ws-116417-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116417-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116417-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116417-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116417-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116417-0/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116417-0.html",
+      "bytes": 140998,
+      "sha256": "f74c1eb43cd7ffd2719f502d35f6720f1b9cdda49d970fb04bdc79253d931f32"
+    },
+    {
+      "id": "official-ps5-detail-ws-116420-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116420-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116420-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116420-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116420-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116420-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116420-4.html",
+      "bytes": 138394,
+      "sha256": "3e7be4941791eebcd2d0545eb8bda1eb475026cb1450729d7d2d7679fda996b7"
+    },
+    {
+      "id": "official-ps5-detail-ws-116439-4",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116439-4/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116439-4/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116439-4/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116439-4/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116439-4/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116439-4.html",
+      "bytes": 136702,
+      "sha256": "0a3d754a00ece959be3d17cf231da7c73f7c0e614c488d2fa1a531e03dc150ae"
+    },
+    {
+      "id": "official-ps5-detail-ws-116449-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116449-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116449-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116449-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116449-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116449-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116449-5.html",
+      "bytes": 135639,
+      "sha256": "cdb34007c516be7993cab1155ce22690b8a28d2a84c3a71747979fb333c1b135"
+    },
+    {
+      "id": "official-ps5-detail-ws-116483-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116483-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116483-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116483-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116483-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116483-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116483-3.html",
+      "bytes": 137151,
+      "sha256": "d14b481b4c53670997a6abdedf81cbe5d1a8277a0e019f3b681f352ab750ede2"
+    },
+    {
+      "id": "official-ps5-detail-ws-116486-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116486-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116486-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116486-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116486-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116486-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116486-6.html",
+      "bytes": 137121,
+      "sha256": "7325ca80b09127a9ecf4cf947062b85cc8c0686eee03cbd7b05a63ceb4fd9f04"
+    },
+    {
+      "id": "official-ps5-detail-ws-116489-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116489-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116489-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116489-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116489-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116489-9/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116489-9.html",
+      "bytes": 137688,
+      "sha256": "dcdef1178e20d468e7b73f0439d828553d67ef3bd85bb428655328fbb58625ef"
+    },
+    {
+      "id": "official-ps5-detail-ws-116518-2",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116518-2/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116518-2/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116518-2/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116518-2/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116518-2/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116518-2.html",
+      "bytes": 138056,
+      "sha256": "854d2c054e266415f1e9ed09956c0d2c3ebb5ca0b3522a50c5da5a065fc90ddf"
+    },
+    {
+      "id": "official-ps5-detail-ws-116520-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116520-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116520-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116520-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116520-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116520-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116520-5.html",
+      "bytes": 138354,
+      "sha256": "37ddf153063ee90a8ca035c20db406153f9827902db83618d4805560bcd829d5"
+    },
+    {
+      "id": "official-ps5-detail-ws-116521-6",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116521-6/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116521-6/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116521-6/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116521-6/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116521-6/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116521-6.html",
+      "bytes": 136702,
+      "sha256": "dadaafb0d4e5a9e53f334236be34c770bf6335cd242b9fd6454d47f62e724acd"
+    },
+    {
+      "id": "official-ps5-detail-ws-116522-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116522-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116522-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116522-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116522-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-116522-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-116522-7.html",
+      "bytes": 138599,
+      "sha256": "23f3eff5e4abfe2285408d4c33b84063d4ceb396b2cb1ffe51a7b713627afb16"
+    },
+    {
+      "id": "official-ps5-detail-ws-117176-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117176-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117176-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117176-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117176-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117176-3/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-117176-3.html",
+      "bytes": 137860,
+      "sha256": "1ee5fb9bc8d4a4a4705189513a25f723b5f2b3a968dd0ff74a7c2500ed259bbb"
+    },
+    {
+      "id": "official-ps5-detail-ws-117224-7",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117224-7/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117224-7/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117224-7/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117224-7/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-117224-7/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-117224-7.html",
+      "bytes": 137402,
+      "sha256": "cf02735975021a57ce7a3f4c541160fbd0ef5f4df5c8f5f4b798d867436ccc87"
+    },
+    {
+      "id": "official-ps5-detail-ws-119699-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-119699-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-119699-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-119699-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-119699-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/ws-119699-5/",
+      "ok": true,
+      "file": "official-ps5-detail-ws-119699-5.html",
+      "bytes": 138020,
+      "sha256": "5fb7b4e60df3ccad9148546e8c598d12d1c7cd089e42fa0019670140fa6b69b2"
+    },
+    {
+      "id": "official-ps5-detail-wv-109144-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109144-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109144-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109144-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109144-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109144-9/",
+      "ok": true,
+      "file": "official-ps5-detail-wv-109144-9.html",
+      "bytes": 139304,
+      "sha256": "ca49b53f3bc3601b393580f838fa13f43f3435499906226a9f8e599db1c96749"
+    },
+    {
+      "id": "official-ps5-detail-wv-109145-0",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109145-0/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109145-0/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109145-0/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109145-0/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109145-0/",
+      "ok": true,
+      "file": "official-ps5-detail-wv-109145-0.html",
+      "bytes": 139084,
+      "sha256": "8c05d8079d0e82268eee23ee8cd11db9c680c9c873578f42b74be3d850fd9cff"
+    },
+    {
+      "id": "official-ps5-detail-wv-109146-1",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109146-1/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109146-1/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109146-1/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109146-1/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109146-1/",
+      "ok": true,
+      "file": "official-ps5-detail-wv-109146-1.html",
+      "bytes": 138410,
+      "sha256": "0c5611aceaa31f63216313ed8c8893df56c60796622a1ace692a9ce210f32dd0"
+    },
+    {
+      "id": "official-ps5-detail-wv-109153-9",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109153-9/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109153-9/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109153-9/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109153-9/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109153-9/",
+      "ok": true,
+      "file": "official-ps5-detail-wv-109153-9.html",
+      "bytes": 139119,
+      "sha256": "2ade5800b8ed187723e2d966ff97af1e3d8962b1aa094f1635655db397e15d6b"
+    },
+    {
+      "id": "official-ps5-detail-wv-109166-3",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109166-3/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109166-3/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109166-3/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109166-3/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109166-3/",
+      "ok": true,
+      "file": "official-ps5-detail-wv-109166-3.html",
+      "bytes": 139084,
+      "sha256": "f2aa402fb1d3bf37d2ae850d85582ddf12758f84160d37218e3a4dd98496832f"
+    },
+    {
+      "id": "official-ps5-detail-wv-109168-5",
+      "type": "official_detail",
+      "platform": "ps5",
+      "retrieved": "2026-12-11",
+      "requestedUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109168-5/",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109168-5/",
+          "status": 200,
+          "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109168-5/"
+        }
+      ],
+      "status": 200,
+      "finalUrl": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109168-5/",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps5/wv-109168-5/",
+      "ok": true,
+      "file": "official-ps5-detail-wv-109168-5.html",
+      "bytes": 141098,
+      "sha256": "92358988595259c39a261bb8bc7a80d134a292a0e6db4d7ec56d0017853cd934"
+    }
+  ]
+}

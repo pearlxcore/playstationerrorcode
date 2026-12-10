@@ -1,58 +1,115 @@
 # CHANGELOG
 
-## v2 (modernize-v2 branch, 2026-12)
+## v3 (PS4 + PS5 platform, 2026-12)
 
 ### Data
-- Added `tools/prepare_db.py`: deterministic legacy-CSV parser with verified tail
-  repair (`SU-30746-0` remark carried a dangling `NP-36006-5;;`; split into two
-  logical rows only on exact context match).
-- Merged the verified 30-code research seed; every new entry carries source provenance.
-- Added cached source snapshots: 9 official PlayStation regional PS4 error-code
-  indexes, 243 official en-us detail pages, Safe Mode + system software guides,
-  and psdevwiki `Error_Codes` (current + oldid 296511) / `Category:Errorcodes`
-  captured through Cloudflare. Manifest with URLs, dates, hashes and failures.
-- Canonical JSON (`data/errors.json`) with platform/displayCode/facility/aliases/
-  mappings (macro+hex, per-source)/consumerSummary/technicalSummary/
-  troubleshooting (risk levels)/sourceIds/status/lastVerified/notes, plus
-  `provenance.json` and before/after `audit` artifacts.
-- Backwards-compatible `Error_Code.csv` regenerated at the repository root:
-  legacy rows preserved verbatim (order included), new codes appended.
-  Pristine legacy CSV archived at `archive/Error_Code.original.csv`.
-- Legacy unconfirmed entries kept and labelled; conflicts flagged, never silently merged.
+- Added a second dataset: **PS5**, built by `tools/prepare_ps5.py` from seven
+  PlayStation Support regional indexes, 156 official detail pages, the PS5
+  Developer Wiki `Error_Codes` tables, its firmware 9.60 deobfuscation table
+  (21,250 hex-to-code rows), the MIT-licensed PS5 Software ErrorLookup CSV and
+  two community guides.
+- 21,176 PS5 records, 21,159 unique hex mappings, 10,944 macro names. 156
+  records are official; the rest are community-documented. Every record carries
+  `platform` and `namespace`, so record identity is platform + namespace +
+  normalized display code (the same code on two platforms is two records).
+- PS5 data quality rules enforced by the pipeline and tests:
+  - Display codes are never derived from hex values. `E2-xxxxxxxx` codes are
+    accepted only where a source documents them as display codes.
+  - Five-digit PS4 codes (and the 5-digit `CE-10028-1` typo in one guide) are
+    quarantined, never guessed into PS5 records.
+  - Symptoms and components come from recorded prose only. Macro identifiers
+    can no longer create false symptoms: `change` no longer matches "hang",
+    `boottype` no longer matches "boot", `discard` no longer matches "disc".
+  - Types and topics may use an exact macro subsystem token from a curated map
+    (NP, NET, SSL, UPDATER, KERNEL, ...); unmapped tokens contribute nothing.
+  - Troubleshooting steps are Sony's ordered lists, verbatim. Pages without a
+    list contribute only paragraphs that contain an instruction. Navigation
+    labels ("Account & Security", "Subscriptions", ...) are excluded
+    structurally by slicing the article between its heading and the feedback
+    widget; a test asserts no page publishes them.
+  - Community (wiki) guidance is used only where the official page lists no
+    steps, and only when the text reads as an instruction.
+  - Risk labels follow Sony's documented wording: Reset PS5 / Reset Your Console
+    / Reinstall System Software are "Potential data loss"; Rebuild Database is
+    "Caution" (Sony documents a scan, not data loss); negated sentences such as
+    "this option does not erase data" are never destructive.
+- PS5 retrieval metadata: every source id resolves to an entry with URL,
+  retrieval date, HTTP status, byte count and SHA-256 (168 sources). Source
+  conflicts (10 hex pairings that disagree with the deobfuscation table) are
+  preserved with per-mapping attribution and listed in `audit.json`.
+- PS5 output is serialized compactly with empty values omitted: 11.1 MB raw /
+  442 KB gzip instead of 18 MB, with no information loss.
+- New exports: `data/ps5/Error_Code.csv` and `data/Error_Code.combined.csv`
+  (25,315 rows). The root `Error_Code.csv` remains the PS4-only 3-column compat
+  export and is byte-identical (`7586f388…`).
+- `data/manifest.json` registers both platforms (paths, counts, build dates,
+  combined export) and is the loader's source of truth.
+- Integrity: `tools/build.py` now stages, validates and promotes both
+  databases, then rebuilds into a second staging directory to prove
+  byte-identical idempotency. `tools/verify_outputs.py` checks counts, spot
+  codes, identities, source references, exports and step hygiene.
+- Reproducibility: research snapshots are committed, the verified seed lives in
+  `research/seed/`, and a missing seed or scan directory is a hard build error.
 
 ### Site
-- Replaced Bootstrap 3 / jQuery / DataTables stack with a dependency-free
-  vanilla ES-module app (`index.html`, `about.html`, `css/app.css`, `js/app.js`).
-- Results are an accordion: clicking a row expands the detail **in place**
-  (no page jump), with a Collapse button back to a single row; user-initiated
-  expansion pushes a history entry so Back returns to the collapsed list.
-- Owner polish pass: em/en dashes removed from all site copy and generated
-  notes; hero retitled "PS4 error codes"; popular chips removed; added an
-  "Add it on GitHub" link (prefilled new-issue URL) for submitting new codes.
-- Dark graphite default + light theme (system preference, persisted toggle).
-- Instant search over exact codes, hyphen-less/lowercase/Unicode-dash variants,
-  partial prefixes, macro names, hex values (± `0x`) and description keywords;
-  exact-match-first tiering, safe highlighting, `/` and Escape shortcuts.
-- Filters (facility, topic, confidence, has-troubleshooting), sort, batched
-  rendering (40 rows), live result count, error/retry states.
-- Detail views via `?code=` deep links (refresh/back safe under the Pages base
-  path): copy code/hex/link, mappings table, risk-marked troubleshooting,
-  sources with retrieval dates, related codes, correction link.
-- About & Sources page: methodology, GFDL 1.2 / legacy attribution, no
-  affiliation disclaimer, scope limits.
+- Platform switcher (PS4 / PS5 / Both) with the platform remembered for the bare
+  URL. PS5 loads on demand and stays cached; switching back is instant.
+- Legacy links stay deterministic: any old parameter (`?code=`, `?q=`, filters)
+  without `platform=` resolves to the PS4 dataset, even if the visitor last used
+  PS5. PS5 links carry `platform=ps5`; Both links carry `platform=all`.
+- Unified search in the Both view, with platform badges on mixed results.
+  Cross-platform hex collisions are real: 3,915 hex values appear in both
+  datasets (for example `0x80020001` is PS4 `CE-30001-4` and PS5
+  `CE-100001-2`), and both records are returned.
+- Search indexes aliases in addition to mapping macros, so a record whose alias
+  is not a mapping is still findable.
+- Facet counts are now genuinely cascading: they reflect the current search and
+  the other active filters (previously they counted the whole database). Options
+  that would return nothing are hidden when a panel opens but never disappear
+  while the user is interacting with the panel.
+- Empty results for a code from the other platform offer a one-click switch
+  ("Search PS5 for CE-108255-1").
+- Platform-aware header (title, document title, code count, export links) and a
+  source list that shows PS5 retrieval dates and regions.
+- Both-view detail pages show the platform badge; "Copy link" includes the
+  platform only when needed, so PS4 links stay short and legacy-compatible.
+- Layout stability: reserved widths for the count/date, one meta line item per
+  row on mobile, and filter controls built before the data loads. CLS went from
+  0.121 to 0 in the in-page measurement (Lighthouse 0.023).
 
-### Engineering
-- `tools/build.py` orchestrates the deterministic build; verified idempotent.
-- Unit tests (`tools/test_prepare_db.py`): CSV quoting/BOM/newlines, tail repair
-  guards, malformed rows, normalization, hex collisions, alias retention,
-  idempotency, legacy preservation, JSON↔CSV consistency, real snapshots.
-- Browser acceptance tests (`tests/site.test.js`, Playwright): exact/partial/
-  macro/hex/keyword search, aliases, deep links, reload/back, keyboard,
-  filters, theme persistence, XSS-as-text, batching, mobile 375 overflow,
-  reduced motion, fetch-failure retry, console-error watch.
-- GitHub Actions CI: unit tests + deterministic build + browser tests.
-- Baseline audit of the old site preserved in `reports/` (screenshots, row
-  counts, SHA-256 `DCDA240C…`).
+### Performance
+- The datasets are now fetched, parsed, indexed and queried in a Web Worker
+  (`js/db-worker.js`) with shared model code (`js/model.js`). The main thread
+  never parses the multi-megabyte JSON, so the page stays interactive while the
+  database loads.
+- Lighthouse mobile (gzip server, simulated throttling): Performance **100**,
+  Accessibility **100**, Best Practices **100**, SEO **100**, TBT **0 ms**,
+  CLS **0.023**, LCP 1.4 s. Before the worker: Performance 69-70 with 1.9-2.1 s
+  TBT.
+- In-page measurements: search work after the 100 ms debounce median 9 ms (PS4)
+  and 10 ms (PS5); filters median 33 ms including the ~30 ms frame floor; cached
+  platform switch max 18 ms net; first PS5 load 250 ms; main-thread JS heap
+  ~10 MB (the database lives in the worker).
+- Removed `backdrop-filter` from the sticky header (solid background instead) to
+  avoid continuous blur work while scrolling.
+
+### Tests
+- `tools/test_prepare_db.py`: 34 unit tests (new: in-repo seed requirement, hard
+  failure on missing inputs, validation catches removed codes and lost fields).
+- `tools/test_prepare_ps5.py`: 29 unit tests (code formats, instruction filter,
+  risk labels incl. negations, official page parsing, navigation exclusion, CSV
+  line count vs unique codes, community typo quarantine, wiki cause parsing,
+  published-data identity/sources/steps, slim serialization, manifest
+  consistency).
+- `tests/platform.test.js`: 40 browser tests (platform loading, PS5 search and
+  detail, cached switching without duplicate requests, Both view and
+  cross-platform hex, legacy link determinism, remembered platform, PS5 deep
+  links, platform hint, exports, mobile switcher, one database request per
+  platform, About page).
+- `tests/site.test.js`: 68 browser tests (unchanged PS4 contract; one
+  coordinate cache fixed to re-measure after the list re-renders, plus waits for
+  asynchronous facets/related codes).
+- Total: 63 Python tests and 108 browser tests, zero console errors.
 
 ## v2.1 (advanced filtering + database classification, 2026-12)
 

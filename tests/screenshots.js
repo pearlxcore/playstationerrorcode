@@ -1,4 +1,4 @@
-// Final screenshots: desktop 1440 + mobile 375, list and detail views.
+﻿// Final screenshots: desktop 1440 + mobile 375, list and detail views.
 const path = require("path");
 const { chromium } = require(path.join(__dirname, "node_modules", "playwright"));
 
@@ -9,7 +9,7 @@ const OUT = path.join(__dirname, "..", "reports");
   const browser = await chromium.launch();
 
   // desktop, dark, search results
-  const d = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const d = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "dark" });
   const p = await d.newPage();
   await p.goto(BASE, { waitUntil: "networkidle" });
   await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
@@ -37,13 +37,37 @@ const OUT = path.join(__dirname, "..", "reports");
   await p.waitForTimeout(400);
   await p.screenshot({ path: path.join(OUT, "final-desktop-filters.png") });
 
-  // desktop: light theme detail
+  // desktop: light theme (filters state), then back to dark for the platform views
   await p.click("#theme-toggle");
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(OUT, "final-desktop-detail-light.png") });
+  await p.click("#theme-toggle");
+  await p.waitForTimeout(300);
+
+  // desktop: PS5 dataset and the combined view
+  await p.goto(BASE, { waitUntil: "networkidle" });
+  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
+  await p.click('.platform-btn[data-platform="ps5"]');
+  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "21176", null, { timeout: 30000 });
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: path.join(OUT, "final-desktop-ps5.png") });
+
+  await p.fill("#search-input", "CE-108255-1");
+  await p.waitForTimeout(500);
+  await p.evaluate(() => document.querySelector(".result-row-head")?.click());
+  await p.waitForSelector(".result-row.expanded");
+  await p.waitForSelector(".result-row.expanded .related .chip", { timeout: 5000 }).catch(() => {});
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: path.join(OUT, "final-desktop-ps5-detail.png") });
+
+  await p.click('.platform-btn[data-platform="all"]');
+  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "25315", null, { timeout: 30000 });
+  await p.fill("#search-input", "0x80020001");
+  await p.waitForTimeout(500);
+  await p.screenshot({ path: path.join(OUT, "final-desktop-both.png") });
 
   // mobile 375, dark
-  const m = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const m = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, colorScheme: "dark" });
   const mp = await m.newPage();
   await mp.goto(BASE, { waitUntil: "networkidle" });
   await mp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
@@ -64,11 +88,20 @@ const OUT = path.join(__dirname, "..", "reports");
   await mp.click("#more-filters");
   await mp.waitForTimeout(300);
   await mp.click("#multi-toggle-component");
-  await mp.waitForTimeout(400);
+  await mp.waitForTimeout(500);
   await mp.screenshot({ path: path.join(OUT, "final-mobile-filters.png") });
 
+  // mobile: PS5 dataset
+  await mp.goto(BASE, { waitUntil: "networkidle" });
+  await mp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
+  await mp.click('.platform-btn[data-platform="ps5"]');
+  await mp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "21176", null, { timeout: 30000 });
+  await mp.fill("#search-input", "CE-108255-1");
+  await mp.waitForTimeout(500);
+  await mp.screenshot({ path: path.join(OUT, "final-mobile-ps5.png") });
+
   // 768 tablet check
-  const t = await browser.newContext({ viewport: { width: 768, height: 1024 } });
+  const t = await browser.newContext({ viewport: { width: 768, height: 1024 }, colorScheme: "dark" });
   const tp = await t.newPage();
   await tp.goto(BASE, { waitUntil: "networkidle" });
   await tp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
@@ -79,3 +112,4 @@ const OUT = path.join(__dirname, "..", "reports");
   await browser.close();
   console.log("screenshots written to", OUT);
 })();
+

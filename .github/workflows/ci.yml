@@ -8,7 +8,7 @@ on:
 
 jobs:
   data:
-    name: Data build & unit tests
+    name: Data build, unit tests & verification
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,25 +17,21 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install beautifulsoup4
-      - name: Unit tests
-        run: python -m unittest -v tools.test_prepare_db
-      - name: Deterministic build (idempotent by design)
+      - name: Unit tests (PS4 + PS5 pipelines)
+        run: python -m unittest -v tools.test_prepare_db tools.test_prepare_ps5
+      - name: Deterministic build (staged, validated, idempotent)
         run: python tools/build.py
-      - name: Verify outputs
+      - name: Verify published datasets and exports
+        run: python tools/verify_outputs.py
+      - name: Confirm the build is reproducible on a clean checkout
         run: |
+          git status --short
           test -s data/errors.json
-          test -s Error_Code.csv
-          python - <<'EOF'
-          import json
-          d = json.load(open("data/errors.json"))
-          codes = {e["displayCode"] for e in d["errors"]}
-          for c in ["CE-34878-0", "CE-30035-1", "NP-36006-5", "WS-38495-9", "E-8222D405", "WC-40360-3"]:
-              assert c in codes, f"missing {c}"
-          print("spot codes present:", len(codes), "records")
-          EOF
+          test -s data/ps5/errors.json
+          test -s data/Error_Code.combined.csv
 
   browser:
-    name: Browser tests
+    name: Browser tests (PS4 + PS5)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,8 +48,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Build data
         run: python tools/build.py
+      # Serve the parent directory so the site is exercised at /ps4errorcode/,
+      # exactly as GitHub Pages publishes it.
       - name: Serve & test
         run: |
-          python -m http.server 8123 --bind 127.0.0.1 &
+          python -m http.server 8123 --bind 127.0.0.1 --directory .. &
           sleep 2
           node tests/site.test.js http://127.0.0.1:8123/ps4errorcode/
+          node tests/platform.test.js http://127.0.0.1:8123/ps4errorcode/

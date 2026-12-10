@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About &amp; Sources: PS4 Error Code Database</title>
-  <meta name="description" content="Methodology, sources, licenses and scope limitations of the PS4 Error Code Database." />
+  <title>About &amp; Sources: PlayStation Error Code Database</title>
+  <meta name="description" content="Methodology, sources, licenses and scope limitations of the PlayStation Error Code Database, covering PS4 and PS5 error codes." />
   <link rel="canonical" href="https://pearlxcore.github.io/ps4errorcode/about.html" />
   <link rel="icon" href="images/favicon.ico" />
   <link rel="stylesheet" href="css/app.css" />
@@ -21,8 +21,8 @@
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="wordmark" href="./" aria-label="PS4 Error Code Database home">
-        <span class="ps4-badge" aria-hidden="true">PS4</span>
+      <a class="wordmark" href="./" aria-label="PlayStation Error Code Database home">
+        <span class="ps-badge" aria-hidden="true">PS</span>
         <span class="site-title">Error Code Database</span>
       </a>
       <nav class="header-nav" aria-label="Primary">
@@ -39,80 +39,137 @@
     <article class="prose">
       <h1>About this database</h1>
       <p>
-        The PS4 Error Code Database is an independent, community-driven reference designed to
-        help PlayStation&nbsp;4 users, developers and repair technicians identify, understand
-        and troubleshoot error codes.
+        The PlayStation Error Code Database is an independent, community-driven reference designed to
+        help PlayStation&nbsp;4 and PlayStation&nbsp;5 users, developers and repair technicians identify,
+        understand and troubleshoot error codes.
       </p>
       <p>
         The project brings together error descriptions, troubleshooting guidance, technical
-        identifiers and hexadecimal mappings in a single, searchable platform.
+        identifiers and hexadecimal mappings in a single, searchable platform. PS4 and PS5 are
+        separate datasets with separate records: the same display code on two platforms is two
+        different records, and the same hexadecimal value may appear on both.
       </p>
 
       <h2>Data sources</h2>
       <p>The database combines information from multiple PlayStation resources:</p>
       <ul>
         <li>
-          <strong>PlayStation Support:</strong> error-code documentation, troubleshooting
-          instructions, system software information and console support guides.
+          <strong>PlayStation Support:</strong> PS4 and PS5 error-code indexes and detail pages,
+          troubleshooting instructions, system software information and Safe Mode guides.
         </li>
         <li>
-          <strong>PS4 Developer Wiki:</strong> technical documentation, system and kernel
-          errors, SDK macro names and hexadecimal return codes.
+          <strong>PS4 Developer Wiki and PS5 Developer Wiki:</strong> technical documentation,
+          system and kernel errors, SDK macro names, hexadecimal return codes, and the PS5
+          firmware 9.60 deobfuscation table.
         </li>
         <li>
-          <strong>Community Database:</strong> error-code information collected and maintained
+          <strong>Community Database:</strong> PS4 error-code information collected and maintained
           through the original project and its subsequent updates.
         </li>
+        <li>
+          <strong>PS5 Software ErrorLookup:</strong> a community dataset published by
+          <a href="https://github.com/apewalkers/PS5-Software-ErrorLookup" rel="noopener">apewalkers</a>
+          under the MIT license, itself derived from the PS5 Developer Wiki.
+        </li>
+        <li>
+          <strong>Community guides:</strong> PC Guide and GamingIntel error-code lists, used to
+          identify codes and to credit the community coverage. Their wording is not copied.
+        </li>
       </ul>
       <p>
-        Information from these sources is consolidated into a unified database, with source
-        references provided where available.
+        Information from these sources is consolidated into unified datasets, with per-record and
+        per-mapping source references provided where available.
       </p>
 
-      <h2>Database and methodology</h2>
-      <p>The database is structured to support both general troubleshooting and advanced technical investigation.</p>
-      <p>Entries may include:</p>
+      <h2>How records are built</h2>
       <ul>
-        <li>Error codes and descriptions.</li>
-        <li>Error families and functional categories.</li>
-        <li>Technical explanations.</li>
-        <li>SDK macro names and aliases.</li>
-        <li>Hexadecimal return codes.</li>
-        <li>Troubleshooting instructions.</li>
-        <li>Related error codes.</li>
-        <li>Source references.</li>
+        <li>
+          A record is identified by platform, namespace and normalized display code. Hex values are
+          never used as record identity.
+        </li>
+        <li>
+          Display codes are never derived from hex values. Hexadecimal-format codes such as
+          <code>E-8222D405</code> and <code>E2-8223B400</code> are only included when a source
+          documents them as display codes.
+        </li>
+        <li>
+          Internal SDK identifiers that have no documented display code are not published as
+          consumer error codes.
+        </li>
+        <li>
+          Malformed rows are quarantined and counted in the build audit instead of being guessed
+          into valid codes. For example, a guide that prints a five-digit PS5 serial is recorded as
+          a malformed mention, not as a record.
+        </li>
+        <li>
+          Descriptions and troubleshooting steps are quoted from recorded sources. Symptoms and
+          components are classified from recorded prose only; error types and topics may also use
+          exact macro subsystem names. Unsupported associations stay empty.
+        </li>
+        <li>
+          Official troubleshooting lists are used verbatim. Pages without a list contribute only
+          paragraphs that contain an instruction. Community guidance is added only where the
+          official page lists no steps, and only when it reads as an instruction rather than a note.
+        </li>
+        <li>
+          A step is marked as potential data loss only when a source documents that it deletes user
+          data. Negated statements are respected, and steps that advise a backup are marked as
+          caution.
+        </li>
+        <li>
+          Where sources disagree about a hex-to-code pairing, the association is preserved with
+          per-mapping source attribution and listed in the build audit.
+        </li>
+        <li>
+          Source line counts are never reported as unique error counts. The PS5 source file has
+          12,237 lines; the database counts unique display codes.
+        </li>
       </ul>
       <p>
-        Some error codes may have multiple technical mappings or descriptions depending on their
-        context. These associations are preserved to provide a more comprehensive reference.
-      </p>
-      <p>
-        The database is maintained through automated data processing and validation tools to
-        improve consistency, accuracy and coverage.
+        The database is maintained through automated data processing and validation tools. A build
+        validates the staged dataset against the previously published one and publishes nothing if
+        records, mappings, aliases, descriptions, steps or source references would be lost.
       </p>
 
       <h2>Troubleshooting guidance</h2>
       <p>
         Troubleshooting instructions are intended to help users identify possible causes and
-        resolve common PlayStation&nbsp;4 issues.
+        resolve common PlayStation issues. An error code may have multiple causes and does not
+        necessarily indicate a specific hardware failure.
       </p>
-      <p>An error code may have multiple causes and does not necessarily indicate a specific hardware failure.</p>
       <p>
         Where applicable, troubleshooting steps are arranged from basic checks to more advanced
         procedures. Users should back up important data before performing operations that may
-        result in data loss.
+        result in data loss. Safe Mode menu names differ between consoles: PS4 uses
+        <code>Initialize PS4</code> and <code>Rebuild Database</code>, while PS5 uses
+        <code>Reset PS5</code>, <code>Repair Console Storage</code>,
+        <code>Clear System Software Cache</code> and <code>Rebuild Database</code>.
+      </p>
+
+      <h2>Exports</h2>
+      <ul>
+        <li><a href="data/errors.json" download>PS4 JSON</a> and <a href="data/Error_Code.csv" download>PS4 CSV</a></li>
+        <li><a href="data/ps5/errors.json" download>PS5 JSON</a> and <a href="data/ps5/Error_Code.csv" download>PS5 CSV</a></li>
+        <li><a href="data/Error_Code.combined.csv" download>Combined CSV</a> for both platforms</li>
+        <li><a href="data/manifest.json" download>Dataset manifest</a> with paths, record counts and build dates</li>
+      </ul>
+      <p>
+        The root <code>Error_Code.csv</code> is the original three-column PS4 compatibility export
+        and stays PS4-only.
       </p>
 
       <h2>Attribution and licensing</h2>
       <p>
-        This project acknowledges the documentation and contributions of PlayStation Support,
-        PS4 Developer Wiki and the wider PlayStation development and repair community.
+        This project acknowledges the documentation and contributions of PlayStation Support, the
+        PS4 and PS5 Developer Wikis and the wider PlayStation development and repair community.
       </p>
       <p>
         Content derived from third-party resources remains subject to its respective licensing
-        terms. The PS4 Developer Wiki publishes its content under the
+        terms. The PS5 Software ErrorLookup dataset is used under the MIT license. The Developer
+        Wikis publish their content under the
         <a href="https://www.gnu.org/licenses/fdl-1.2.html" rel="noopener">GNU Free Documentation
-        License 1.2</a> unless otherwise specified.
+        License 1.2</a> unless otherwise specified. PlayStation Support pages are quoted as
+        reference material for the errors they document.
       </p>
       <p>
         PlayStation and associated trademarks belong to their respective owners. This project is

@@ -1,0 +1,670 @@
+PS5 Error Codes Explained: How to Fix Them and What They Mean
+Categories PlayStation
+By Author Maxwell Jeffery
+Published: 17 November 2020, 09:00
+Updated: 17 November 2020, 09:10
+
+There’s a new console on the block as the PlayStation 5 is finally here. But if your PS5 is displaying error codes, here’s how to fix them and what they mean.
+
+As is the case with every technology, the PS5 isn’t perfect right from the get-go. In fact, many players are reporting issues with their PlayStation 5 right out of the box.
+
+Thankfully, there’s a way to fix most of the errors that players are experiencing. If you’ve encountered PS5 error codes, here’s how to fix them and what they mean:
+
+How to Fix PS5 Errors and What They Mean
+Common Errors
+CE-105799-1
+CE-107520-5
+CE-108360-8
+CE-108862-5
+CE-108889-4
+CE-111161-1
+CE-113212-0
+CE-117722-0
+PlayStation Network Errors
+NP-102942-8
+NP-102944-0
+NP-102945-1
+NP-102946-2
+NP-102947-3
+NP-102955-2
+NP-103105-0
+NP-103107-2
+NP-103109-4
+NP-103111-7
+NP-103117-3
+Network Error Codes
+NW-102261-2
+NW-102307-3
+NW-102308-4
+NW-102315-2
+NW-102417-5
+NW-102650-4
+Web Server Errors
+WS-116420-4
+WS-116522-7
+WS-115195-2
+WS-116439-4
+WV-109144-9
+WV-109145-0
+WV-109146-1
+WV-109153-9
+WV-109166-3
+Other PS5 Issues
+How to Fix PS5 Errors and What They Mean
+Common Errors
+(Source: Sony)
+CE-105799-1
+
+Description:
+
+Unable to connect to the server.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+CE-107520-5
+
+Description:
+
+Please install the latest system software.
+
+Solution:
+
+Please connect PlayStation®5 to the Internet and update it to the latest version of the system software. If an error occurs during the update, restart your network equipment and PS5, then try to update again.
+If possible, try another update method other than via the Internet.
+You can also download PS5 system software to a USB drive via a computer that can connect to the Internet. If you cannot connect your system to the internet, you can also update it by a game disc.
+When you start a disc that contains a more recent version of the system software, a screen will be displayed to guide you through the update process. Follow the on-screen instructions to perform the update.
+CE-108360-8
+
+Description:
+
+Please check the connection status of HD camera and PlayStation®Camera.
+
+Solution:
+
+If you are using PS Camera, you need a dedicated adapter to use it with PS5. Please check the connection method according to the device you have.
+Use it in a bright room as much as possible.
+Check the position by adjusting the distance to the camera or the camera’s angle.
+Review the settings of the camera on your PS5.
+CE-108862-5
+
+Description:
+
+Unable to connect to the server.
+
+Solution:
+
+Check the game server at the developer’s game website and PlayStation™Network status page.
+There is a possibility of temporary network congestion, so please try again later.
+CE-108889-4
+
+Description:
+
+Please install the latest system software.
+
+Solution:
+
+Please connect PlayStation®5 to the Internet and update it to the latest version of the system software. If an error occurs during the update, restart your network equipment and PS5, then try to update again.
+If possible, try another update method other than via the Internet.
+You can also download PS5 system software to a USB drive via a computer that can connect to the Internet. If you cannot connect your system to the internet, you can also update it by a game disc.
+When you start a disc that contains a more recent version of the system software, a screen will be displayed to guide you through the update process. Follow the on-screen instructions to perform the update.
+CE-111161-1
+
+Description:
+
+Please check the connection status of HD camera and PlayStation®Camera.
+
+Solution:
+
+If you are using PS Camera, you need a dedicated adapter to use it with PS5. Please check the connection method according to the device you have.
+Use it in a bright room as much as possible.
+Check the position by adjusting the distance to the camera or the camera’s angle.
+Review the settings of the camera on your PS5.
+CE-113212-0
+
+Description:
+
+Unable to connect to the server.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+CE-117722-0
+
+Description:
+
+An error has occurred on PlayStation™Now streaming connection.
+
+Solution:
+
+Perform the Internet connection test on PS Now and see if the connection environment is suitable for streaming games.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible and configure the network settings again.
+When using wireless connection, review the installation location bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If the game is downloadable to play, please try to download it and play. Check if there is enough free space on the PS5.
+
+If the above won’t solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+PlayStation Network Errors
+(Source: Sony)
+NP-102942-8
+
+Description:
+
+This feature is not available due to age restrictions. You cannot use this feature because your account does not meet the age requirement in the application.
+
+Solution:
+
+Make sure if the age that is registered on your account meets the age requirement for the application. Check the parental control settings.
+
+NP-102944-0
+
+Description:
+
+Please install the latest system software
+
+Solution:
+
+Please connect PlayStation®5 to the Internet and update it to the latest version of the system software.
+If an error occurs during the update, restart your network equipment and PS5, then try to update again.
+If possible, try another update method other than via the Internet.
+You can also download PS5 system software to a USB drive via a computer that can connect to the Internet. If you cannot connect your system to the internet, you can also update it by a game disc.
+When you start a disc that contains a more recent version of the system software, a screen will be displayed to guide you through the update process. Follow the on-screen instructions to perform the update.
+NP-102945-1
+
+Description:
+
+Please install the latest system software
+
+Solution:
+
+Please connect PlayStation®5 to the Internet and update it to the latest version of the system software.
+If an error occurs during the update, restart your network equipment and PS5, then try to update again.
+If possible, try another update method other than via the Internet.
+You can also download PS5 system software to a USB drive via a computer that can connect to the Internet. If you cannot connect your system to the internet, you can also update it by a game disc.
+When you start a disc that contains a more recent version of the system software, a screen will be displayed to guide you through the update process. Follow the on-screen instructions to perform the update.
+NP-102946-2
+
+Description:
+
+Please install the latest update file.
+
+Solution:
+
+When this error is displayed, you may need to install the latest update data:
+Please connect PlayStation®5 to the internet and install the latest update file.
+If an error occurs during the update, please check if there is enough free space on the main unit storage and if the update is currently in progress.
+If the update is in progress, please wait for it to complete.
+
+And, if there isn’t enough free space, delete unnecessary data and try the update again.
+
+NP-102947-3
+
+Description:
+
+The Internet connection may be unstable, and the latest update file for the application cannot be found.
+
+Solution:
+
+Please try the following steps in order to see if there is any improvement.
+・Restart your PlayStation®5 and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+・When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+・Turn off your router and modem, and wait at least 5 minutes, then restart it.
+・Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+Please connect PS5 to the internet and install the latest update file.
+If the above won’t solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+NP-102955-2
+
+Description:
+
+The account information is incorrect.
+
+Solution:
+
+There is a possibility that you are entering information that is different from the account you registered in the console. Please double-check Sign-In ID and Password of the account you want to sign in.
+
+NP-103105-0
+
+Description:
+
+This service is currently under maintenance.
+
+Solution:
+
+This service may be undergoing maintenance.
+Check the server status for failure and maintenance information.
+
+If it is not impacted by server failure or maintenance, try the following in order:
+
+Reset the Internet connection settings on PlayStation®5 and try an Internet connection test.
+Turn off your router and modem, and wait at least 5 minutes before turning it back on.
+If the above won’t work, try again later as the line may be temporarily congested.
+NP-103107-2
+
+Description:
+
+This service is currently under maintenance.
+
+Solution:
+
+This service may be undergoing maintenance.
+Check the server status for failure and maintenance information.
+
+If it is not impacted by server failure or maintenance, try the following in order:
+
+Reset the Internet connection settings on PlayStation®5 and try an Internet connection test.
+Turn off your router and modem, and wait at least 5 minutes before turning it back on.
+If the above won’t work, try again later as the line may be temporarily congested.
+NP-103109-4
+
+Description:
+
+This service is currently under maintenance.
+
+Solution:
+
+This service may be undergoing maintenance.
+Check the server status for failure and maintenance information.
+
+If it is not impacted by server failure or maintenance, try the following in order:
+
+Reset the Internet connection settings on PlayStation®5 and try an Internet connection test.
+Turn off your router and modem, and wait at least 5 minutes before turning it back on.
+If the above won’t work, try again later as the line may be temporarily congested.
+NP-103111-7
+
+Description:
+
+This service is currently under maintenance.
+
+Solution:
+
+This service may be undergoing maintenance.
+Check the server status for failure and maintenance information.
+
+If it is not impacted by server failure or maintenance, try the following in order:
+
+Reset the Internet connection settings on PlayStation®5 and try an Internet connection test.
+Turn off your router and modem, and wait at least 5 minutes before turning it back on.
+If the above won’t work, try again later as the line may be temporarily congested.
+NP-103117-3
+
+Description:
+
+This service is currently under maintenance.
+
+Solution:
+
+This service may be undergoing maintenance.
+Check the server status for failure and maintenance information.
+
+If it is not impacted by server failure or maintenance, try the following in order:
+
+Reset the Internet connection settings on PlayStation®5 and try an Internet connection test.
+Turn off your router and modem, and wait at least 5 minutes before turning it back on.
+If the above won’t work, try again later as the line may be temporarily congested.
+Network Error Codes
+(Source: Sony)
+NW-102261-2
+
+Description:
+
+Unable to connect to the server.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+NW-102307-3
+
+Description:
+
+A communication error has occurred.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+NW-102308-4
+
+Description:
+
+A communication error has occurred.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+NW-102315-2
+
+Description:
+
+A communication error has occurred.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+NW-102417-5
+
+Description:
+
+The connection to the network has timed out.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+NW-102650-4
+
+Description:
+
+Unable to connect to the server.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+Web Server Errors
+(Source: Sony)
+WS-116420-4
+
+Description:
+
+Unable to connect to the server.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+WS-116522-7
+
+Description:
+
+The latest version of system software is not recognized and the update failed.
+
+Solution:
+Please try the following according to the update method you are using:
+
+To update via the Internet:
+
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible, and configure the network settings again.
+When using a wireless connection, review the installation location bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+
+To update via a USB storage device
+
+Please download the latest version of the system software.
+Please make sure the file name and save location are correct.
+
+To update with a game disc
+
+Ensure there are no fingerprints, smudges, or scratches.
+If there are any dirt or prints, clean the disc with a soft clean cloth such as glasses cleaning cloth and wipe it from the center to the edges.
+
+If the above won’t work, try other update methods if possible.
+
+WS-115195-2
+
+Description:
+
+Unable to connect to the server.
+
+Solution:
+
+This service may be undergoing maintenance.
+Check the server status for failure and maintenance information.
+
+If it is not impacted by server failure or maintenance, try the following in order:
+
+Reset the Internet connection settings on PlayStation®5 and try an Internet connection test.
+Turn off your router and modem, and wait at least 5 minutes before turning it back on.
+If the above won’t work, try again later as the line may be temporarily congested.
+WS-116439-4
+
+Description:
+
+Unable to connect to the server.
+
+Solution:
+
+This service may be undergoing maintenance.
+Check the server status for failure and maintenance information.
+
+If it is not impacted by server failure or maintenance, try the following in order:
+
+Reset the Internet connection settings on PlayStation®5 and try an Internet connection test.
+Turn off your router and modem, and wait at least 5 minutes before turning it back on.
+If the above won’t work, try again later as the line may be temporarily congested.
+WV-109144-9
+
+Description:
+
+Unable to connect to the server.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+WV-109145-0
+
+Description:
+
+Unable to connect to the Internet.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+WV-109146-1
+
+Description:
+
+Unable to connect to the server.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+WV-109153-9
+
+Description:
+
+The connection to the network has timed out.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+WV-109166-3
+
+Description:
+
+Unable to connect to the Internet.
+
+An error has occurred while connecting to the PlayStation™Network.
+
+Solution:
+
+Check the PSN status page if there is any server failure or maintenance going on.
+Restart your PlayStation®5, and connect to the Internet using a wired connection as much as possible. And configure the network settings again.
+When using a wireless connection, review the installation location such as bringing your PS5 closer to your router or removing anything interrupting the connection between the devices.
+Turn off your router and modem, and wait at least 5 minutes, then restart it.
+Update the firmware of your router. (For details on how to update, please contact the router vendor.)
+If possible, try opening these ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479,49152～65535.
+For help with port opening and router settings, please contact your ISP (Internet service provider).
+In the network settings, set up a static IP address manually to improve it.
+It could be improved by changing DNS settings temporarily. Go to DNS settings in the Network Settings, and configure your network settings with the number of the public DNS that is free and open to the public by companies or organizations.
+
+If the above does not solve the problem, the line is likely to be temporarily busy. Please leave it for a while and try again later.
+
+Other PS5 Issues
+(Source: Sony)
+
+If your issue isn’t listed above, don’t worry. The community over at the PlayStation subreddit has put together a constantly updating spreadsheet with all known issues.
+
+A few days ago, we also prepared an article on how to solve all known PS5 issues. If you’re having problems, be sure to check it out.
+
+As for missing PS5 features, we’re certain that more will be added soon. But we’ll have to wait to find out exactly when.
+
+Tags
+
+Tags
+
+PS5
+Share your thoughts, or ask a question:
+COMMENTS
+1

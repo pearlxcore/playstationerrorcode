@@ -1,6 +1,19 @@
-/* PS4 Error Code Database v2. Vanilla ES module app.
+/* PlayStation Error Code Database. Vanilla ES module app.
    No dependencies. All database text rendered via textContent / safe DOM ops.
-   Results are an accordion: clicking a row expands detail in place. */
+   Results are an accordion: clicking a row expands detail in place.
+
+   Platforms: data/manifest.json lists the available datasets. PS4 loads by
+   default; PS5 loads on demand and stays cached, so switching back is instant.
+   Record identity is platform + namespace + normalized display code, so the
+   same display code on two platforms is two different records.
+
+   The datasets are fetched, parsed and queried in js/db-worker.js so that a
+   multi-megabyte JSON file never blocks the page. This module renders the
+   answers and owns the UI state. */
+
+import {
+  FILTER_GROUPS, GROUP_BY_KEY, RECENT_DAYS, normCode, recKey, hasSteps,
+} from "./model.js";
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -8,7 +21,11 @@ const els = {
   search: $("#search-input"),
   clearSearch: $("#clear-search"),
   codeCount: $("#code-count"),
+  codeScope: $("#code-scope"),
   snapshotDate: $("#snapshot-date"),
+  exportLinks: $("#export-links"),
+  heroTitle: $("#hero-title"),
+  platformButtons: [...document.querySelectorAll(".platform-btn")],
 
   filterPrimary: $("#filter-primary"),
   advancedFilters: $("#advanced-filters"),
@@ -28,30 +45,46 @@ const els = {
 
 const BATCH = 40;
 
-let DB = null;            // { meta, sources, errors }
-let INDEX = [];           // per-record search index entries
-let BY_CODE = new Map();  // normalized code -> record
+const DEFAULT_PLATFORM = "ps4";
+const ALL = "all";
+const PLATFORM_IDS = ["ps4", "ps5"];
+
+/* The default dataset path is known before the manifest arrives so the first
+   database request can start in parallel with the manifest request. A build
+   test asserts it matches data/manifest.json. */
+const DEFAULT_DATA_PATH = "data/errors.json";
+
+/* Every parameter the site has ever written. A link carrying any of these but
+   no explicit platform is a pre-PS5 link and resolves to the PS4 dataset. */
+const LEGACY_PARAMS = ["q", "code", "family", "type", "symptom", "component", "method",
+  "risk", "tech", "description", "topic", "recent", "trouble", "sort"];
+
+const PS4_NUM_RE = /^[A-Z]{1,2}-\d{5}-\d$/;
+const PS5_NUM_RE = /^[A-Z]{2}-\d{6}-\d$/;
+const PS4_HEX_RE = /^E-[0-9A-F]{8}$/;
+const PS5_HEX_RE = /^E\d-[0-9A-F]{8}$/;
+
+let MANIFEST = null;
+const PLATFORM_CACHE = new Map(); // id -> { id, loaded, meta, sources, possible, promise }
+let VIEW = { id: DEFAULT_PLATFORM, meta: null, sources: [], sourcesById: new Map(), possible: {} };
+let SOURCE_MAP = new Map();
 let state = {
+  platform: DEFAULT_PLATFORM,
   query: "",
-  code: null,
+  code: null,             // normalized display code
+  codePlatform: null,     // "ps4" | "ps5" | null (resolve in either)
   trouble: false,
   sort: "relevance",
   sel: {},                // filter group key -> array of selected values
 };
-let matches = [];
-let shown = 0;
+
+let querySeq = 0;
+let relatedSeq = 0;
+let shownMatched = 0;
+let pageState = { total: 0, pinned: false };
+let lastQuery = null;
 
 /* ---------------------------------------------------------------- utils */
-
-const DASHES = /[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g;
-
-function normCode(code) {
-  return code.trim().toUpperCase().replace(DASHES, "-");
-}
-
-function stripSep(text) {
-  return text.replace(DASHES, "-").replace(/[-\s]/g, "");
-}
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -102,7 +135,7 @@ function appendHighlighted(parent, text, query) {
   const q = query.trim();
   if (!q) { parent.textContent = text; return; }
   const hay = text.toLowerCase();
-  const needle = q.toLowerCase().replace(DASHES, "-");
+  const needle = q.toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-");
   let i = 0;
   while (i < text.length) {
     const hit = hay.indexOf(needle, i);
@@ -112,6 +145,39 @@ function appendHighlighted(parent, text, query) {
     parent.appendChild(mark);
     i = hit + needle.length;
   }
+}
+
+function mark(name) {
+  try { performance.mark(name); } catch { /* unsupported */ }
+}
+
+/* ---------------------------------------------------------------- worker */
+
+const worker = new Worker(new URL("./db-worker.js", import.meta.url), { type: "module" });
+const pending = new Map();
+let rpcSeq = 0;
+
+worker.addEventListener("message", (event) => {
+  const data = event.data || {};
+  const slot = pending.get(data.id);
+  if (!slot) return;
+  pending.delete(data.id);
+  if (data.error) slot.reject(new Error(data.error));
+  else slot.resolve(data);
+});
+
+worker.addEventListener("error", (event) => {
+  const err = new Error(event.message || "Database worker failed");
+  for (const slot of pending.values()) slot.reject(err);
+  pending.clear();
+});
+
+function rpc(msg) {
+  const id = ++rpcSeq;
+  return new Promise((resolve, reject) => {
+    pending.set(id, { resolve, reject });
+    worker.postMessage({ ...msg, id });
+  });
 }
 
 /* ---------------------------------------------------------------- theme */
@@ -126,6 +192,90 @@ els.themeToggle.addEventListener("click", () => {
   try { localStorage.setItem("ps4ec-theme", next); } catch { /* ignore */ }
 });
 
+/* ---------------------------------------------------------------- platforms */
+
+function platformInfo(id) {
+  if (id === ALL) {
+    return { platform: ALL, displayName: "PlayStation", namespace: "software", dataPath: null, exportPath: null, recordCount: 0 };
+  }
+  const found = (MANIFEST?.platforms || []).find((p) => p.platform === id);
+  if (found) return found;
+  return {
+    platform: id,
+    displayName: id === "ps4" ? "PlayStation 4" : "PlayStation 5",
+    namespace: "software",
+    dataPath: id === DEFAULT_PLATFORM ? DEFAULT_DATA_PATH : `data/${id}/errors.json`,
+    exportPath: `data/${id}/Error_Code.csv`,
+    recordCount: 0,
+  };
+}
+
+function rememberedPlatform() {
+  try {
+    const saved = localStorage.getItem("ps4ec-platform");
+    if (saved === "ps4" || saved === "ps5" || saved === ALL) return saved;
+  } catch { /* private mode */ }
+  return DEFAULT_PLATFORM;
+}
+
+function rememberPlatform(id) {
+  try { localStorage.setItem("ps4ec-platform", id); } catch { /* ignore */ }
+}
+
+async function loadManifest() {
+  try {
+    const res = await fetch("data/manifest.json", { cache: "default" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data && Array.isArray(data.platforms) && data.platforms.length) MANIFEST = data;
+  } catch { /* fall back to the documented default paths */ }
+  return MANIFEST;
+}
+
+/* Load one platform once. Concurrent callers share the same request. */
+function loadPlatform(id) {
+  const cached = PLATFORM_CACHE.get(id);
+  if (cached?.loaded) return Promise.resolve(cached);
+  let entry = cached;
+  if (!entry) {
+    entry = { id, loaded: false, promise: null };
+    PLATFORM_CACHE.set(id, entry);
+  }
+  if (!entry.promise) {
+    const info = platformInfo(id);
+    const url = new URL(info.dataPath, document.baseURI).href;
+    mark(`db-${id}-start`);
+    entry.promise = rpc({ type: "load", platform: id, url }).then((res) => {
+      mark(`db-${id}-loaded`);
+      Object.assign(entry, {
+        loaded: true, meta: res.meta, sources: res.sources || [],
+        possible: res.possible || {}, promise: null,
+      });
+      return entry;
+    }).catch((err) => {
+      PLATFORM_CACHE.delete(id);
+      throw err;
+    });
+  }
+  return entry.promise;
+}
+
+async function setView(id) {
+  const info = await rpc({ type: "meta", platform: id });
+  VIEW = {
+    id,
+    meta: info.meta,
+    sources: info.sources || [],
+    sourcesById: new Map((info.sources || []).map((s) => [s.id, s])),
+    possible: info.possible || {},
+  };
+  SOURCE_MAP = VIEW.sourcesById;
+}
+
+function viewScopeLabel() {
+  return state.platform === ALL ? "PS4 or PS5" : platformInfo(state.platform).displayName;
+}
+
 /* ---------------------------------------------------------------- sources */
 
 const SOURCE_URL_FALLBACK = {
@@ -135,41 +285,62 @@ const SOURCE_URL_FALLBACK = {
   "wiki-Category-Errorcodes": "https://www.psdevwiki.com/ps4/Category:Errorcodes",
 };
 
+/* Human-readable source names for the public interface. Internal ids stay in
+   the database for provenance; only display names differ. */
+const SOURCE_NAME_BY_ID = {
+  "legacy-csv": "Community Database",
+  "verified-seed": "Verified community seed",
+  "wiki-Error_Codes": "PS4 Developer Wiki",
+  "wiki-Error_Codes-oldid-296511": "PS4 Developer Wiki (earlier revision)",
+  "wiki-Category-Errorcodes": "PS4 Developer Wiki",
+  "ps5-errorlookup-csv": "PS5 Software ErrorLookup (community)",
+  "wiki-ps5-error-codes": "PS5 Developer Wiki",
+  "wiki-ps5-deobfuscation-9-60": "PS5 Developer Wiki (deobfuscation table)",
+  "community-pcguide": "PC Guide",
+  "community-gamingintel": "GamingIntel (archived)",
+};
+
 function sourceById(id) {
-  return (DB?.sources || []).find((s) => s.id === id) || { id };
+  return SOURCE_MAP.get(id) || { id };
 }
 
 function sourceUrl(id) {
   const s = sourceById(id);
   if (s.url) return s.url;
   if (SOURCE_URL_FALLBACK[id]) return SOURCE_URL_FALLBACK[id];
-  const detail = /^official-detail-([a-z0-9-]+)$/.exec(id);
-  if (detail) return `https://www.playstation.com/en-us/support/error-codes/ps4/${detail[1]}/`;
-  const region = /^official-([a-z]{2}-[a-z]{2})$/.exec(id);
-  if (region) return `https://www.playstation.com/${region[1]}/support/error-codes/ps4/`;
+  const detail = /^official-(ps[45])?-?detail-(.+)$/.exec(id);
+  if (detail) {
+    const platform = detail[1] || "ps4";
+    return `https://www.playstation.com/en-us/support/error-codes/${platform}/${detail[2]}/`;
+  }
+  const region = /^official-(ps5-)?([a-z]{2}-[a-z]{2})$/.exec(id);
+  if (region) {
+    return `https://www.playstation.com/${region[2]}/support/error-codes/${region[1] ? "ps5" : "ps4"}/`;
+  }
   return null;
 }
 
-/* Human-readable source names for the public interface. Internal ids stay in
-   the database for provenance; only display names differ. */
-const SOURCE_NAME_FALLBACK = {
-  "legacy-csv": "Community Database",
-  "verified-seed": "Verified community seed",
-  "wiki-Error_Codes": "PS4 Developer Wiki",
-  "wiki-Error_Codes-oldid-296511": "PS4 Developer Wiki (earlier revision)",
-  "wiki-Category-Errorcodes": "PS4 Developer Wiki",
-};
-
 function sourceName(id) {
-  if (SOURCE_NAME_FALLBACK[id]) return SOURCE_NAME_FALLBACK[id];
-  const detail = /^official-detail-([a-z0-9-]+)$/.exec(id);
+  if (SOURCE_NAME_BY_ID[id]) return SOURCE_NAME_BY_ID[id];
+  const s = sourceById(id);
+  if (s.type === "official_detail") return "PlayStation Support";
+  if (s.type === "official_index") {
+    return s.region ? `PlayStation Support (${s.region.toUpperCase()})` : "PlayStation Support";
+  }
+  if (s.type === "community_wiki" || s.type === "community_wiki_extract"
+      || s.type === "community_wiki_revision" || s.type === "community_wiki_category") {
+    return "Developer Wiki";
+  }
+  if (s.type === "community_csv") return "Community dataset";
+  if (s.type === "community_guide") return "Community guide";
+  const detail = /^official-(ps[45])?-?detail-(.+)$/.exec(id);
   if (detail) return "PlayStation Support";
-  const region = /^official-([a-z]{2}-[a-z]{2})$/.exec(id);
-  if (region) return `PlayStation Support (${region[1].toUpperCase()})`;
+  const region = /^official-(ps5-)?([a-z]{2}-[a-z]{2})$/.exec(id);
+  if (region) return `PlayStation Support (${region[2].toUpperCase()})`;
   return id;
 }
 
-/* ---------------------------------------------------------------- filter model */
+/* ---------------------------------------------------------------- filter labels */
 
 const TOPIC_LABELS = {
   updates: "Updates",
@@ -204,106 +375,19 @@ const RECENT_LABELS = {
   "updated-90": "Updated in the last 90 days",
 };
 
-const RECENT_DAYS = { "added-7": 7, "added-30": 30, "added-90": 90, "updated-7": 7, "updated-30": 30, "updated-90": 90 };
-
-/* Filter groups. `primary` groups sit in the main bar; the rest live in the
-   advanced panel. `field` reads a record array, `flags` reads a flag list,
-   `recent` is derived from genuine addedOn/updatedOn dates. */
-const FILTER_GROUPS = [
-  { key: "family", label: "Error Family", primary: true, field: "families", vocab: "families" },
-  { key: "type", label: "Error Type", primary: true, field: "types", vocab: "types" },
-  { key: "symptom", label: "Symptom", primary: true, field: "symptoms", vocab: "symptoms" },
-  { key: "component", label: "Component", field: "components", vocab: "components" },
-  { key: "method", label: "Troubleshooting method", field: "methods", vocab: "methods" },
-  { key: "risk", label: "Troubleshooting risk", field: "risks", vocab: "risks" },
-  { key: "tech", label: "Technical information", flags: "techFlags" },
-  { key: "description", label: "Description availability", flags: "descriptionFlags" },
-  { key: "topic", label: "Topic", field: "topics", labels: TOPIC_LABELS },
-  { key: "recent", label: "Recency", recent: true },
-];
-
-const GROUP_BY_KEY = Object.fromEntries(FILTER_GROUPS.map((g) => [g.key, g]));
+const TOPIC_GROUP = { labels: TOPIC_LABELS };
 
 function groupLabel(key, value) {
   const g = GROUP_BY_KEY[key];
   if (!g) return value;
   if (g.recent) return RECENT_LABELS[value] || value;
   if (g.flags) return FLAG_LABELS[value] || value;
-  if (g.labels && g.labels[value]) return g.labels[value];
+  if (key === "topic" && TOPIC_GROUP.labels[value]) return TOPIC_GROUP.labels[value];
   if (g.vocab === "families") {
-    const fam = (DB?.meta?.vocabularies?.families || []).find((f) => f.id === value);
+    const fam = (VIEW.meta?.vocabularies?.families || []).find((f) => f.id === value);
     if (fam) return `${fam.id} (${fam.label})`;
   }
   return value;
-}
-
-/* Build the option list for a group from data that actually exists. */
-function groupOptions(key) {
-  const g = GROUP_BY_KEY[key];
-  const counts = new Map();
-  for (const rec of DB.errors) {
-    for (const v of recordTags(rec, key)) counts.set(v, (counts.get(v) || 0) + 1);
-  }
-  let values;
-  if (g.recent) values = Object.keys(RECENT_LABELS);
-  else if (g.flags) values = DB.meta?.vocabularies?.[g.flags] || Object.keys(FLAG_LABELS);
-  else if (g.vocab === "families") {
-    // Families present in the database, in vocabulary order.
-    const vocab = DB.meta?.vocabularies?.families || [];
-    values = vocab.map((f) => f.id).filter((id) => counts.has(id));
-  } else {
-    const vocab = DB.meta?.vocabularies?.[g.vocab] || [];
-    values = vocab.filter((v) => counts.has(v));
-    // Anything present in data but missing from the vocabulary is still offered.
-    for (const v of counts.keys()) if (!values.includes(v)) values.push(v);
-  }
-  return values
-    .filter((v) => counts.has(v))
-    .map((v) => ({ value: v, label: groupLabel(key, v), count: counts.get(v) }));
-}
-
-/* Per-record tags for a filter group (recent uses genuine dates only). */
-function recordTags(rec, key) {
-  const g = GROUP_BY_KEY[key];
-  if (!g) return [];
-  if (g.recent) {
-    const snapshot = DB.meta?.generatedOn;
-    const out = [];
-    for (const [flag, days] of Object.entries(RECENT_DAYS)) {
-      const stamp = flag.startsWith("added") ? rec.addedOn : rec.updatedOn;
-      if (!stamp || !snapshot) continue;
-      const age = (Date.parse(snapshot) - Date.parse(stamp)) / 86400000;
-      if (age >= 0 && age <= days) out.push(flag);
-    }
-    return out;
-  }
-  if (g.flags) return rec[g.flags] || [];
-  return rec[g.field] || [];
-}
-
-const TAG_CACHE = new WeakMap();
-
-function tagsFor(rec) {
-  let cache = TAG_CACHE.get(rec);
-  if (!cache) {
-    cache = {};
-    for (const g of FILTER_GROUPS) cache[g.key] = recordTags(rec, g.key);
-    TAG_CACHE.set(rec, cache);
-  }
-  return cache;
-}
-
-/* OR inside a group, AND across groups. `except` skips one group (used for
-   cascading counts and relax suggestions). */
-function matchesSelection(rec, except) {
-  const tags = tagsFor(rec);
-  for (const g of FILTER_GROUPS) {
-    if (g.key === except) continue;
-    const sel = state.sel[g.key];
-    if (!sel || !sel.length) continue;
-    if (!sel.some((v) => tags[g.key].includes(v))) return false;
-  }
-  return true;
 }
 
 function activeFilterCount() {
@@ -312,6 +396,15 @@ function activeFilterCount() {
 
 function hasActiveFilters() {
   return activeFilterCount() > 0;
+}
+
+/* Drop selections that do not exist in the current view (platform switch). */
+function pruneSelection() {
+  const possible = VIEW.possible || {};
+  for (const g of FILTER_GROUPS) {
+    const allowed = new Set(possible[g.key] || []);
+    state.sel[g.key] = (state.sel[g.key] || []).filter((v) => allowed.has(v));
+  }
 }
 
 /* ---------------------------------------------------------------- multi-select control */
@@ -371,7 +464,7 @@ function buildMultiSelect(group) {
   actions.appendChild(done);
   panel.appendChild(actions);
 
-  const entry = { wrap, toggle, panel, list, value, group };
+  const entry = { wrap, toggle, panel, list, value, group, facetSeq: 0 };
   multiRegistry[group.key] = entry;
 
   toggle.addEventListener("click", () => {
@@ -388,35 +481,98 @@ function buildMultiSelect(group) {
   return wrap;
 }
 
-function renderOptions(entry) {
+function optionRow(entry, opt) {
+  const row = el("label", "multi-option");
+  const box = el("input");
+  box.type = "checkbox";
+  box.value = opt.value;
+  box.id = `opt-${entry.group.key}-${opt.value}`;
+  const name = el("span", "opt-label", opt.label);
+  const count = el("span", "opt-count", String(opt.count));
+  row.append(box, name, count);
+  row.parts = { box, name, count };
+  const value = opt.value;
+  box.addEventListener("change", () => {
+    const cur = new Set(state.sel[entry.group.key] || []);
+    if (box.checked) cur.add(value);
+    else cur.delete(value);
+    state.sel[entry.group.key] = [...cur];
+    refresh();
+    // Update counts in place: rows must not vanish under the pointer.
+    renderOptions(entry, { full: false });
+  });
+  return row;
+}
+
+function applyOption(row, opt, selected) {
+  const p = row.parts;
+  p.name.textContent = opt.label;
+  p.count.textContent = String(opt.count);
+  p.box.checked = selected;
+  p.box.disabled = opt.count === 0 && !selected;
+}
+
+function paintOptions(entry, options, { full = true } = {}) {
   const { group, list, value } = entry;
-  list.textContent = "";
-  const options = groupOptions(group.key);
   const sel = state.sel[group.key] || [];
+  if (full) list.textContent = "";
+  const rows = new Map();
+  for (const row of [...list.children]) {
+    const box = row.querySelector && row.querySelector("input");
+    if (box) rows.set(box.value, row);
+  }
+  const offered = new Set(options.map((o) => o.value));
   for (const opt of options) {
-    const row = el("label", "multi-option");
-    const box = el("input");
-    box.type = "checkbox";
-    box.value = opt.value;
-    box.checked = sel.includes(opt.value);
-    box.id = `opt-${group.key}-${opt.value}`;
-    const name = el("span", "opt-label", opt.label);
-    const count = el("span", "opt-count", String(opt.count));
-    row.append(box, name, count);
-    box.addEventListener("change", () => {
-      const cur = new Set(state.sel[group.key] || []);
-      if (box.checked) cur.add(opt.value);
-      else cur.delete(opt.value);
-      state.sel[group.key] = [...cur];
-      refresh();
-      renderOptions(entry); // refresh sibling counts (cascading)
-    });
-    list.appendChild(row);
+    const labeled = { ...opt, label: groupLabel(group.key, opt.value) };
+    let row = rows.get(opt.value);
+    if (!row) {
+      row = optionRow(entry, labeled);
+      list.appendChild(row);
+    }
+    applyOption(row, labeled, sel.includes(opt.value));
+  }
+  if (!full) {
+    // Keep rows that just dropped to zero visible until the panel is reopened.
+    for (const [v, row] of rows) {
+      if (offered.has(v)) continue;
+      const selected = sel.includes(v);
+      row.parts.name.textContent = groupLabel(group.key, v);
+      row.parts.count.textContent = "0";
+      row.parts.box.checked = selected;
+      row.parts.box.disabled = !selected;
+    }
   }
   if (!options.length) list.appendChild(el("p", "multi-empty", "No entries carry this filter yet."));
   const n = sel.length;
-  value.textContent = n === 0 ? "All" : n === 1 ? `1 selected` : `${n} selected`;
+  value.textContent = n === 0 ? "All" : n === 1 ? "1 selected" : `${n} selected`;
   value.classList.toggle("has-value", n > 0);
+}
+
+async function requestFacets(entry, { full = true } = {}) {
+  const seq = ++entry.facetSeq;
+  let res;
+  try {
+    res = await rpc({
+      type: "facets",
+      platform: state.platform,
+      group: entry.group.key,
+      query: state.query,
+      sel: state.sel,
+      trouble: state.trouble,
+    });
+  } catch {
+    return;
+  }
+  if (seq !== entry.facetSeq || openMulti.el !== entry) return;
+  paintOptions(entry, res.options || [], { full });
+}
+
+function renderOptions(entry, { full = true } = {}) {
+  if (full) {
+    entry.list.textContent = "";
+    entry.list.appendChild(el("p", "multi-empty", "Loading options…"));
+  }
+  requestFacets(entry, { full });
 }
 
 function syncCheckboxState() {
@@ -431,95 +587,51 @@ function syncCheckboxState() {
   }
 }
 
-/* ---------------------------------------------------------------- index */
+/* ---------------------------------------------------------------- query + render */
 
-function buildIndex() {
-  INDEX = DB.errors.map((rec) => {
-    const norm = normCode(rec.displayCode);
-    const macros = (rec.mappings || []).map((m) => m.macro).filter(Boolean);
-    const hexes = (rec.mappings || []).map((m) => m.hex).filter(Boolean);
-    return {
-      rec,
-      norm,
-      noSep: stripSep(norm),
-      macrosLower: macros.map((m) => m.toLowerCase()),
-      hexNorm: hexes.map((h) => h.toLowerCase()),
-      hexNo0x: hexes.map((h) => h.toLowerCase().replace(/^0x/, "")),
-      text: [rec.consumerSummary, rec.technicalSummary, ...macros].filter(Boolean).join(" ").toLowerCase(),
-      words: [rec.consumerSummary, rec.technicalSummary].filter(Boolean).join(" ").toLowerCase(),
-    };
-  });
-  BY_CODE = new Map(INDEX.map((ix) => [ix.norm, ix.rec]));
-}
-
-/* ---------------------------------------------------------------- search */
-
-function scoreEntry(ix, q, qLower, qNoSep, qNoSepLower) {
-  const exact = q === ix.norm;
-  if (exact) return 1000;
-  if (qNoSep.length >= 6 && qNoSep === ix.noSep) return 950;
-  if (qLower.length >= 4 && ix.macrosLower.includes(qLower)) return 900;
-  if (qLower.length >= 4 && (ix.hexNorm.includes(qLower) || ix.hexNo0x.includes(qLower.replace(/^0x/, "")))) return 900;
-  if (q.length >= 3 && ix.norm.startsWith(q)) return 800;
-  if (qNoSep.length >= 5 && ix.noSep.startsWith(qNoSep)) return 750;
-  if (q.length >= 4 && ix.norm.includes(q)) return 600;
-  if (qLower.length >= 4 && ix.macrosLower.some((m) => m.includes(qLower) || m.includes(qNoSepLower))) return 500;
-  if (qLower.length >= 4 && ix.hexNo0x.some((h) => h.includes(qNoSepLower.replace(/^0x/, "")))) return 480;
-  if (qLower.length >= 4 && ix.text.includes(qLower)) return 300;
-  if (qNoSepLower.length >= 4 && ix.words.includes(qNoSepLower)) return 250;
-  return 0;
-}
-
-function runSearch() {
-  const raw = state.query.trim();
-  const q = normCode(raw.replace(DASHES, "-"));
-  const qLower = q.toLowerCase();
-  const qNoSep = stripSep(q);
-  const qNoSepLower = qNoSep.toLowerCase();
-  if (!raw) {
-    matches = INDEX.map((ix) => ix.rec);
+async function refresh({ pushUrl = true } = {}) {
+  if (!VIEW.meta) return;
+  const seq = ++querySeq;
+  const params = {
+    type: "query",
+    platform: state.platform,
+    query: state.query,
+    sel: state.sel,
+    trouble: state.trouble,
+    sort: state.sort,
+    pinned: state.code,
+    pinnedPlatform: state.codePlatform,
+    offset: 0,
+    limit: BATCH,
+  };
+  lastQuery = params;
+  let res;
+  try {
+    res = await rpc(params);
+  } catch (err) {
+    if (seq === querySeq) {
+      showError(`Could not read the error database (${err.message}).`, () => refresh({ pushUrl }));
+    }
     return;
   }
-  const scored = [];
-  for (const ix of INDEX) {
-    const s = scoreEntry(ix, q, qLower, qNoSep, qNoSepLower);
-    if (s > 0) scored.push({ rec: ix.rec, s });
-  }
-  scored.sort((a, b) => b.s - a.s || a.rec.displayCode.localeCompare(b.rec.displayCode));
-  matches = scored.map((x) => x.rec);
+  if (seq !== querySeq) return;
+  shownMatched = (res.records || []).length;
+  pageState = { total: res.total || 0, pinned: Boolean(res.pinned) };
+  renderActiveFilters();
+  renderResults(res);
+  if (pushUrl) syncUrl();
 }
 
-/* A deep-linked or related-selected code must stay reachable even when the
-   active filters exclude it: pin it to the top of the list so its detail can
-   open without manually removing the filters. */
-function withPinnedTarget(list) {
-  if (!state.code) return list;
-  const rec = BY_CODE.get(state.code);
-  if (!rec) return list;
-  const norm = normCode(rec.displayCode);
-  if (list.some((r) => normCode(r.displayCode) === norm)) return list;
-  return [rec, ...list];
-}
-
-function applyFilters() {
-  let list = matches;
-  if (hasActiveFilters()) list = list.filter((r) => matchesSelection(r, null));
-  if (state.trouble) list = list.filter((r) => (r.troubleshooting || []).length > 0);
-  if (state.sort === "code") list = [...list].sort((a, b) => a.displayCode.localeCompare(b.displayCode));
-  else if (state.sort === "facility") list = [...list].sort((a, b) => a.facility.localeCompare(b.facility) || a.displayCode.localeCompare(b.displayCode));
-  return withPinnedTarget(list);
-}
-
-/* ---------------------------------------------------------------- rendering */
-
-function renderResults(list) {
+function renderResults(res) {
   els.results.textContent = "";
-  shown = 0;
-  if (!list.length) {
+  const pinned = res.pinned || null;
+  const total = (res.total || 0) + (pinned ? 1 : 0);
+  if (!total) {
     const card = el("div", "state-card");
     card.appendChild(el("p", null, state.query
-      ? `No codes match “${state.query}”${hasActiveFilters() ? " with the current filters" : ""}.`
-      : "No codes match the current filters."));
+      ? `No ${viewScopeLabel()} codes match “${state.query}”${hasActiveFilters() ? " with the current filters" : ""}.`
+      : `No ${viewScopeLabel()} codes match the current filters.`));
+    appendPlatformHint(card);
     appendRelaxSuggestions(card);
     els.results.appendChild(card);
     els.resultCount.textContent = "0 results";
@@ -527,22 +639,20 @@ function renderResults(list) {
     return;
   }
   els.resultCount.textContent = "";
-  const strong = el("strong", null, String(list.length));
-  els.resultCount.append(strong, document.createTextNode(list.length === 1 ? " result" : " results"));
-  renderBatch(list);
-}
-
-function renderBatch(list) {
-  const slice = list.slice(shown, shown + BATCH);
-  for (const rec of slice) els.results.appendChild(resultRow(rec));
-  shown += slice.length;
-  els.loadMore.hidden = shown >= list.length;
-  if (!els.loadMore.hidden) els.loadMore.textContent = `Show more (${list.length - shown} left)`;
+  const strong = el("strong", null, String(total));
+  els.resultCount.append(strong, document.createTextNode(total === 1 ? " result" : " results"));
+  if (pinned) els.results.appendChild(resultRow(pinned));
+  for (const rec of res.records || []) els.results.appendChild(resultRow(rec));
+  const shown = shownMatched + (pinned ? 1 : 0);
+  els.loadMore.hidden = total <= shown;
+  if (!els.loadMore.hidden) els.loadMore.textContent = `Show more (${total - shown} left)`;
 }
 
 function resultRow(rec) {
   const row = el("div", "result-row");
   row.dataset.code = rec.displayCode;
+  row.dataset.platform = String(rec.platform).toLowerCase();
+  row.dataset.key = recKey(rec);
 
   const head = el("button", "result-row-head");
   head.type = "button";
@@ -566,7 +676,8 @@ function resultRow(rec) {
   head.appendChild(mid);
 
   const badges = el("div", "badges");
-  if ((rec.troubleshooting || []).length) badges.appendChild(el("span", "badge", "Fix steps"));
+  if (state.platform === ALL) badges.appendChild(el("span", "badge platform", rec.platform));
+  if (hasSteps(rec)) badges.appendChild(el("span", "badge", "Fix steps"));
   head.appendChild(badges);
 
   head.addEventListener("click", () => {
@@ -587,14 +698,19 @@ function expandedRow() {
   return els.results.querySelector(".result-row.expanded");
 }
 
+function rowKey(row) {
+  return `${row.dataset.platform}|${normCode(row.dataset.code)}`;
+}
+
 function collapseRow(row, { pushUrl = true } = {}) {
   const panel = row.querySelector(".result-expand");
   panel.textContent = "";
   panel.hidden = true;
   row.classList.remove("expanded");
   row.querySelector(".result-row-head").setAttribute("aria-expanded", "false");
-  if (state.code === normCode(row.dataset.code)) {
+  if (rowKey(row) === `${state.codePlatform}|${state.code}`) {
     state.code = null;
+    state.codePlatform = null;
     if (pushUrl) syncUrl();
   }
 }
@@ -612,6 +728,7 @@ function expandRow(row, rec, { push = true } = {}) {
   row.classList.add("expanded");
   row.querySelector(".result-row-head").setAttribute("aria-expanded", "true");
   state.code = normCode(rec.displayCode);
+  state.codePlatform = String(rec.platform).toLowerCase();
   if (push) {
     // user-initiated: new history entry so Back returns to the collapsed list
     history.pushState(null, "", urlWithState());
@@ -627,25 +744,28 @@ function expandRow(row, rec, { push = true } = {}) {
 /* Expand by code: works for deep links and related-code chips. The target
    code is pinned to the top of the list when the active filters would
    otherwise hide it, so its detail always opens. */
-function expandByCode(code, { push = false } = {}) {
-  const norm = normCode(code);
-  const rec = BY_CODE.get(norm);
+async function expandByCode(code, { push = false, platform = null } = {}) {
+  let res;
+  try {
+    res = await rpc({ type: "record", platform: state.platform, code, recordPlatform: platform });
+  } catch {
+    return false;
+  }
+  const rec = res.record;
   if (!rec) return false;
+  const norm = normCode(rec.displayCode);
   state.code = norm;
+  state.codePlatform = String(rec.platform).toLowerCase();
   if (normCode(state.query) !== norm) {
     els.search.value = rec.displayCode;
     state.query = rec.displayCode;
     els.clearSearch.hidden = false;
   }
-  refresh({ pushUrl: false });
-  const row = els.results.querySelector(`.result-row[data-code="${CSS.escape(norm)}"]`);
+  await refresh({ pushUrl: false });
+  const row = els.results.querySelector(`.result-row[data-key="${CSS.escape(recKey(rec))}"]`);
   if (!row) return false;
   expandRow(row, rec, { push });
   return true;
-}
-
-function rec_of_row(row) {
-  return BY_CODE.get(normCode(row.dataset.code));
 }
 
 /* ---------------------------------------------------------------- detail content (inside the row) */
@@ -656,6 +776,7 @@ function renderDetailContent(rec, container) {
   const top = el("div", "detail-top");
   const h2 = el("h2", "detail-code", rec.displayCode);
   top.appendChild(h2);
+  if (state.platform === ALL) top.appendChild(el("span", "badge platform", rec.platform));
 
   const actions = el("div", "detail-actions");
   const copyCode = el("button", "btn");
@@ -667,8 +788,14 @@ function renderDetailContent(rec, container) {
   share.type = "button";
   share.textContent = "Copy link";
   share.addEventListener("click", () => {
-    const url = location.origin + location.pathname + `?code=${encodeURIComponent(rec.displayCode)}`;
-    copyText(url).then((ok) => flashCopied(share, ok));
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("code", rec.displayCode);
+    if (String(rec.platform).toLowerCase() !== DEFAULT_PLATFORM) {
+      url.searchParams.set("platform", String(rec.platform).toLowerCase());
+    }
+    copyText(url.toString()).then((ok) => flashCopied(share, ok));
   });
   actions.appendChild(share);
   const collapse = el("button", "btn");
@@ -774,20 +901,7 @@ function renderDetailContent(rec, container) {
     container.appendChild(sec);
   }
 
-  const related = findRelated(rec);
-  if (related.length) {
-    const sec = el("section", "detail-section");
-    sec.appendChild(el("h3", null, "Related codes"));
-    const wrap = el("div", "related");
-    for (const r of related) {
-      const chip = el("button", "chip", r.displayCode);
-      chip.type = "button";
-      chip.addEventListener("click", () => expandByCode(r.displayCode));
-      wrap.appendChild(chip);
-    }
-    sec.appendChild(wrap);
-    container.appendChild(sec);
-  }
+  appendRelated(rec, container);
 
   const issue = el("p", "detail-facility detail-issue");
   const a = el("a", null, "Suggest a correction on GitHub");
@@ -795,6 +909,36 @@ function renderDetailContent(rec, container) {
   a.rel = "noopener";
   issue.appendChild(a);
   container.appendChild(issue);
+}
+
+async function appendRelated(rec, container) {
+  const token = ++relatedSeq;
+  let res;
+  try {
+    res = await rpc({
+      type: "related",
+      platform: state.platform,
+      code: rec.displayCode,
+      recordPlatform: String(rec.platform).toLowerCase(),
+      limit: 8,
+    });
+  } catch {
+    return;
+  }
+  if (token !== relatedSeq || !container.isConnected) return;
+  const related = res.records || [];
+  if (!related.length) return;
+  const sec = el("section", "detail-section");
+  sec.appendChild(el("h3", null, "Related codes"));
+  const wrap = el("div", "related");
+  for (const r of related) {
+    const chip = el("button", "chip", r.displayCode);
+    chip.type = "button";
+    chip.addEventListener("click", () => expandByCode(r.displayCode, { platform: String(r.platform).toLowerCase() }));
+    wrap.appendChild(chip);
+  }
+  sec.appendChild(wrap);
+  container.appendChild(sec);
 }
 
 /* Show the recorded classifications (evidence-based, may be sparse). */
@@ -824,16 +968,8 @@ function appendClassification(rec, container) {
   container.appendChild(sec);
 }
 
-function findRelated(rec) {
-  const prefix = rec.displayCode.split("-", 1)[0];
-  const same = INDEX.filter((ix) => ix.rec !== rec && ix.norm.startsWith(prefix));
-  const others = INDEX.filter((ix) => ix.rec !== rec && !same.includes(ix)
-    && ix.rec.facility === rec.facility
-    && (ix.rec.topics || []).some((t) => (rec.topics || []).includes(t)));
-  return [...same, ...others].slice(0, 8).map((ix) => ix.rec);
-}
+/* ---------------------------------------------------------------- active filters */
 
-/* Removable active-filter chips. */
 function renderActiveFilters() {
   els.activeFilters.textContent = "";
   const chip = (label, onRemove) => {
@@ -870,37 +1006,35 @@ function renderActiveFilters() {
 }
 
 /* Suggestions for relaxing restrictive filters when nothing matches. */
-function appendRelaxSuggestions(card) {
-  const active = FILTER_GROUPS
-    .map((g) => ({ g, values: state.sel[g.key] || [] }))
-    .filter((x) => x.values.length);
-  if (state.trouble) active.push({ g: { key: "trouble", label: "Has fix steps" }, values: ["1"] });
-  if (!active.length) return;
-  const suggestions = [];
-  for (const a of active) {
-    const saved = a.g.key === "trouble" ? state.trouble : state.sel[a.g.key];
-    if (a.g.key === "trouble") state.trouble = false;
-    else state.sel[a.g.key] = [];
-    const count = matches.filter((r) => matchesSelection(r, null) && (!state.trouble || (r.troubleshooting || []).length)).length;
-    if (a.g.key === "trouble") state.trouble = saved;
-    else state.sel[a.g.key] = saved;
-    if (count > 0) suggestions.push({ label: a.g.label, count });
+async function appendRelaxSuggestions(card) {
+  let res;
+  try {
+    res = await rpc({
+      type: "relax",
+      platform: state.platform,
+      query: state.query,
+      sel: state.sel,
+      trouble: state.trouble,
+    });
+  } catch {
+    return;
   }
-  suggestions.sort((x, y) => y.count - x.count);
-  if (!suggestions.length) return;
+  if (!card.isConnected) return;
+  const groups = res.groups || [];
+  if (!groups.length) return;
   const wrap = el("div", "relax");
   wrap.appendChild(el("p", "relax-title", "Try relaxing a filter:"));
-  for (const s of suggestions.slice(0, 3)) {
+  for (const item of groups.slice(0, 3)) {
+    const label = item.key === "trouble" ? "Has fix steps" : GROUP_BY_KEY[item.key].label;
     const btn = el("button", "relax-btn");
     btn.type = "button";
-    btn.textContent = `Clear ${s.label} (${s.count} results)`;
+    btn.textContent = `Clear ${label} (${item.count} results)`;
     btn.addEventListener("click", () => {
-      if (s.label === "Has fix steps") {
+      if (item.key === "trouble") {
         state.trouble = false;
         els.trouble.checked = false;
       } else {
-        const g = FILTER_GROUPS.find((x) => x.label === s.label);
-        if (g) state.sel[g.key] = [];
+        state.sel[item.key] = [];
       }
       syncCheckboxState();
       refresh();
@@ -910,18 +1044,26 @@ function appendRelaxSuggestions(card) {
   card.appendChild(wrap);
 }
 
-function refresh({ pushUrl = true } = {}) {
-  runSearch();
-  const list = applyFilters();
-  renderActiveFilters();
-  renderResults(list);
-  if (pushUrl) syncUrl();
+/* A PS5-shaped code in the PS4 view (or the reverse) is almost always a
+   wrong-dataset search, so offer the matching platform instead of a dead end. */
+function appendPlatformHint(card) {
+  const q = normCode(state.query);
+  if (!q) return;
+  let other = null;
+  if (state.platform === DEFAULT_PLATFORM && (PS5_NUM_RE.test(q) || PS5_HEX_RE.test(q))) other = "ps5";
+  else if (state.platform === "ps5" && (PS4_NUM_RE.test(q) || PS4_HEX_RE.test(q))) other = "ps4";
+  if (!other) return;
+  const btn = el("button", null, `Search ${other.toUpperCase()} for ${state.query}`);
+  btn.type = "button";
+  btn.addEventListener("click", () => switchPlatform(other));
+  card.appendChild(btn);
 }
 
 /* ---------------------------------------------------------------- URL state */
 
 function urlWithState() {
   const params = new URLSearchParams();
+  if (state.platform !== DEFAULT_PLATFORM) params.set("platform", state.platform);
   if (state.query) params.set("q", state.query);
   if (state.code) params.set("code", state.code);
   for (const g of FILTER_GROUPS) {
@@ -940,19 +1082,91 @@ function syncUrl() {
 
 function readUrlState() {
   const p = new URLSearchParams(location.search);
+  const explicit = p.get("platform");
+  const legacy = LEGACY_PARAMS.some((k) => p.has(k));
+  state.platform = explicit === "ps4" || explicit === "ps5" || explicit === ALL
+    ? explicit
+    : legacy ? DEFAULT_PLATFORM : rememberedPlatform();
   state.query = p.get("q") || "";
-  state.code = p.get("code") || "";
   state.trouble = p.get("trouble") === "1";
   state.sort = p.get("sort") || "relevance";
   for (const g of FILTER_GROUPS) {
     const raw = p.get(g.key);
     state.sel[g.key] = raw ? raw.split(",").filter(Boolean) : [];
   }
-  // Obsolete parameters from earlier shared links are ignored silently.
+  const code = p.get("code") || "";
+  state.code = code ? normCode(code) : null;
+  state.codePlatform = code
+    ? (explicit === "ps4" || explicit === "ps5" ? explicit : (legacy ? DEFAULT_PLATFORM : null))
+    : null;
   els.search.value = state.query;
   els.trouble.checked = state.trouble;
   els.sort.value = state.sort;
   els.clearSearch.hidden = !state.query;
+}
+
+function applyStateToControls() {
+  els.search.value = state.query;
+  els.trouble.checked = state.trouble;
+  els.sort.value = state.sort;
+  els.clearSearch.hidden = !state.query;
+}
+
+/* ---------------------------------------------------------------- header / platform UI */
+
+function updateExportLinks() {
+  els.exportLinks.textContent = "";
+  const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
+  const addLink = (label, href) => {
+    const a = el("a", null, label);
+    a.href = href;
+    a.setAttribute("download", "");
+    els.exportLinks.appendChild(a);
+  };
+  ids.forEach((id, index) => {
+    const info = platformInfo(id);
+    if (index) els.exportLinks.appendChild(document.createTextNode(" · "));
+    if (state.platform === ALL) {
+      addLink(`${id.toUpperCase()} JSON`, info.dataPath);
+      els.exportLinks.appendChild(document.createTextNode(" · "));
+      addLink(`${id.toUpperCase()} CSV`, info.exportPath);
+    } else {
+      addLink("JSON export", info.dataPath);
+      els.exportLinks.appendChild(document.createTextNode(" · "));
+      addLink("CSV export", info.exportPath);
+    }
+  });
+  if (state.platform === ALL) {
+    els.exportLinks.appendChild(document.createTextNode(" · "));
+    addLink("Combined CSV", MANIFEST?.combinedExportPath || "data/Error_Code.combined.csv");
+  }
+}
+
+function updatePlatformButtons() {
+  for (const btn of els.platformButtons) {
+    const on = btn.dataset.platform === state.platform;
+    btn.setAttribute("aria-pressed", String(on));
+    btn.disabled = state.loading === true;
+  }
+}
+
+function updateHeaderForView() {
+  const info = platformInfo(state.platform);
+  const count = VIEW.meta?.counts?.records ?? 0;
+  els.codeCount.textContent = String(count);
+  els.codeScope.textContent = state.platform === ALL ? "PS4 and PS5" : info.platform.toUpperCase();
+  els.snapshotDate.textContent = VIEW.meta?.generatedOn ?? "unknown";
+  els.heroTitle.textContent = state.platform === ALL ? "PlayStation Error Codes" : `${info.displayName} Error Codes`;
+  document.title = state.platform === ALL
+    ? "PlayStation Error Code Database: PS4 and PS5 error codes"
+    : `${info.displayName} Error Codes: PlayStation Error Code Database`;
+  updateExportLinks();
+  updatePlatformButtons();
+}
+
+function setLoading(on) {
+  state.loading = on;
+  updatePlatformButtons();
 }
 
 /* ---------------------------------------------------------------- events */
@@ -962,6 +1176,7 @@ const onSearch = debounce(() => {
   els.clearSearch.hidden = !state.query;
   collapseAll();
   state.code = null;
+  state.codePlatform = null;
   refresh();
 }, 100);
 
@@ -971,13 +1186,17 @@ els.clearSearch.addEventListener("click", () => {
   els.search.value = "";
   state.query = "";
   els.clearSearch.hidden = true;
-  if (!expandedRow()) state.code = null; // drop a stale deep-link code
+  if (!expandedRow()) { state.code = null; state.codePlatform = null; } // drop a stale deep-link code
   els.search.focus();
   refresh();
 });
 
 els.trouble.addEventListener("change", () => { state.trouble = els.trouble.checked; refresh(); });
 els.sort.addEventListener("change", () => { state.sort = els.sort.value; refresh(); });
+
+for (const btn of els.platformButtons) {
+  btn.addEventListener("click", () => switchPlatform(btn.dataset.platform));
+}
 
 els.moreFilters.addEventListener("click", () => {
   const open = els.advancedFilters.hidden;
@@ -994,7 +1213,24 @@ els.clearFilters.addEventListener("click", () => {
   refresh();
 });
 
-els.loadMore.addEventListener("click", () => renderBatch(applyFilters()));
+els.loadMore.addEventListener("click", async () => {
+  if (!lastQuery) return;
+  const seq = querySeq;
+  let res;
+  try {
+    res = await rpc({ ...lastQuery, offset: shownMatched, limit: BATCH });
+  } catch (err) {
+    showError(`Could not read the error database (${err.message}).`, () => els.loadMore.click());
+    return;
+  }
+  if (seq !== querySeq) return;
+  for (const rec of res.records || []) els.results.appendChild(resultRow(rec));
+  shownMatched += (res.records || []).length;
+  const shown = shownMatched + (pageState.pinned ? 1 : 0);
+  const total = pageState.total + (pageState.pinned ? 1 : 0);
+  els.loadMore.hidden = shown >= total;
+  if (!els.loadMore.hidden) els.loadMore.textContent = `Show more (${total - shown} left)`;
+});
 
 document.addEventListener("keydown", (e) => {
   const typing = /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable;
@@ -1020,10 +1256,7 @@ document.addEventListener("pointerdown", (e) => {
 });
 
 window.addEventListener("popstate", () => {
-  readUrlState();
-  syncCheckboxState();
-  refresh({ pushUrl: false });
-  if (state.code) expandByCode(state.code);
+  applyUrlState().catch(() => { /* keep the current view */ });
 });
 
 /* ---------------------------------------------------------------- back to top */
@@ -1047,6 +1280,8 @@ backToTop.addEventListener("click", () => {
 
 /* Build the filter UI once the database is loaded. */
 function fillFilterOptions() {
+  closeMulti(false);
+  for (const key of Object.keys(multiRegistry)) delete multiRegistry[key];
   els.filterPrimary.textContent = "";
   els.advancedGroups.textContent = "";
   for (const g of FILTER_GROUPS) {
@@ -1074,37 +1309,135 @@ function showError(message, retry) {
   els.results.appendChild(card);
 }
 
-async function loadData(attempt = 1) {
-  els.resultCount.textContent = "Loading database…";
-  try {
-    const res = await fetch("data/errors.json", { cache: "default" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (!data || !Array.isArray(data.errors) || !data.errors.length) throw new Error("Malformed data file");
-    DB = data;
-    buildIndex();
-    els.codeCount.textContent = String(DB.meta?.counts?.records ?? DB.errors.length);
-    els.snapshotDate.textContent = DB.meta?.generatedOn ?? "unknown";
-    fillFilterOptions();
-    readUrlState();
-    // Deep links: ?code= filters the list to that code on load but does not
-    // auto-expand (owner preference). Back/Forward within a session still
-    // restores the expansion the user had before navigating.
-    if (state.code) {
-      const rec = BY_CODE.get(normCode(state.code));
-      state.query = rec ? rec.displayCode : state.code;
+function showLoading(message) {
+  els.resultCount.textContent = message;
+  els.results.textContent = "";
+  const card = el("div", "state-card");
+  card.appendChild(el("p", null, message));
+  els.results.appendChild(card);
+}
+
+async function finishBoot() {
+  fillFilterOptions();
+  applyStateToControls();
+  pruneSelection();
+  if (state.code) {
+    const requested = state.code;
+    const known = await rpc({ type: "record", platform: state.platform, code: state.code, recordPlatform: state.codePlatform })
+      .then((res) => res.record).catch(() => null);
+    if (!known) {
+      state.code = null;
+      state.codePlatform = null;
+      // Unknown code: search for it so the empty state names it.
+      if (!state.query) {
+        state.query = requested;
+        els.search.value = requested;
+        els.clearSearch.hidden = false;
+      }
+    } else if (normCode(state.query) !== normCode(known.displayCode)) {
+      // Deep links filter the list to that code on load but do not auto-expand
+      // (owner preference). Back/Forward within a session restores expansion.
+      state.query = known.displayCode;
       els.search.value = state.query;
       els.clearSearch.hidden = false;
     }
-    refresh({ pushUrl: false });
-  } catch (err) {
-    if (attempt < 3) {
-      showError(`Could not load the error database (${err.message}).`, () => loadData(attempt + 1));
-    } else {
-      showError(`Could not load the error database (${err.message}). Check your connection and retry.`, () => loadData(1));
+  }
+  updateHeaderForView();
+  await refresh({ pushUrl: false });
+  mark("view-ready");
+}
+
+async function switchPlatform(id, { pushUrl = true, remember = true } = {}) {
+  if (!VIEW.meta || id === state.platform) return;
+  const ids = id === ALL ? PLATFORM_IDS.slice() : [id];
+  const needed = ids.filter((p) => !PLATFORM_CACHE.get(p)?.loaded);
+  if (needed.length) {
+    setLoading(true);
+    showLoading(id === ALL ? "Loading both databases…" : `Loading the ${platformInfo(id).displayName} database…`);
+    try {
+      await Promise.all(needed.map(loadPlatform));
+    } catch (err) {
+      setLoading(false);
+      showError(`Could not load the ${platformInfo(id).displayName} database (${err.message}).`,
+        () => switchPlatform(id, { pushUrl, remember: false }));
+      return;
     }
+    setLoading(false);
+  }
+  state.platform = id;
+  if (remember) rememberPlatform(id);
+  if (state.code && !(await rpc({ type: "record", platform: id, code: state.code, recordPlatform: state.codePlatform })
+    .then((res) => res.record).catch(() => null))) {
+    state.code = null;
+    state.codePlatform = null;
+  }
+  await setView(id);
+  fillFilterOptions();
+  pruneSelection();
+  applyStateToControls();
+  updateHeaderForView();
+  await refresh({ pushUrl });
+}
+
+async function applyUrlState() {
+  readUrlState();
+  const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
+  try {
+    await Promise.all(ids.map(loadPlatform));
+    await setView(state.platform);
+  } catch (err) {
+    showError(`Could not load the ${platformInfo(state.platform).displayName} database (${err.message}).`,
+      () => applyUrlState());
+    return;
+  }
+  fillFilterOptions();
+  pruneSelection();
+  applyStateToControls();
+  updateHeaderForView();
+  await refresh({ pushUrl: false });
+  if (state.code) expandByCode(state.code, { push: false, platform: state.codePlatform });
+}
+
+async function boot() {
+  readUrlState();
+  showLoading("Loading database…");
+  const manifestPromise = loadManifest();
+  // Start the default dataset immediately; it does not depend on the manifest.
+  const early = state.platform === DEFAULT_PLATFORM
+    ? loadPlatform(DEFAULT_PLATFORM).catch((err) => ({ error: err }))
+    : null;
+  try {
+    await manifestPromise;
+    if (early) {
+      const result = await early;
+      if (result && result.error) throw result.error;
+    }
+    const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
+    await Promise.all(ids.map((p) => loadPlatform(p)));
+    await setView(state.platform);
+    await finishBoot();
+  } catch (err) {
+    showError(`Could not load the error database (${err.message}). Check your connection and retry.`,
+      () => retryLoad());
+  }
+}
+
+async function retryLoad() {
+  showLoading("Loading database…");
+  const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
+  try {
+    await Promise.all(ids.map(loadPlatform));
+    await setView(state.platform);
+    await finishBoot();
+  } catch (err) {
+    showError(`Could not load the error database (${err.message}). Check your connection and retry.`,
+      () => retryLoad());
   }
 }
 
 window.__state = state; // debug hook (stable reference; fields mutated in place)
-loadData();
+// The filter controls are data-independent, so build them before the first
+// database request: the filter bar then has its final height from the start
+// and loading data cannot shift the page.
+fillFilterOptions();
+boot();

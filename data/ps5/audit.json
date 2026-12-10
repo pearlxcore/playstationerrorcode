@@ -1,0 +1,269 @@
+{
+ "platform": "ps5",
+ "generatedOn": "2026-12-11",
+ "stats": {
+  "csv_lines": 12237,
+  "csv_parsed_records": 12236,
+  "csv_placeholder_descriptions": 1305,
+  "csv_duplicate_rows": 44,
+  "csv_codes_with_multiple_hex": 1,
+  "official_index_en-au": 156,
+  "official_index_en-ca": 155,
+  "official_index_en-gb": 156,
+  "official_index_en-my": 156,
+  "official_index_en-sg": 156,
+  "official_index_en-us": 154,
+  "official_index_ja-jp": 156,
+  "wiki_steps_superseded": 148,
+  "wiki_parts_not_steps": 4,
+  "wiki_steps_used": 5,
+  "deobf_rows": 21250,
+  "deobf_unique_hex": 21159,
+  "pcguide_codes": 47,
+  "gamingintel_codes": 34,
+  "hex_conflicts": 18,
+  "hex_mapped_to_multiple_codes": 21,
+  "records": 21176,
+  "unique_hex_mappings": 21159,
+  "unique_macro_names": 10944,
+  "records_with_description": 169,
+  "records_with_technical": 10957,
+  "records_with_steps": 158,
+  "total_steps": 642,
+  "records_classified": 11515,
+  "records_with_family": 21110
+ },
+ "quarantinedCount": 1,
+ "sampleQuarantined": [
+  {
+   "source": "community-pcguide",
+   "code": "CE-10028-1",
+   "reason": "malformed display code"
+  }
+ ],
+ "mappingConflicts": [
+  {
+   "hex": "0x80020001",
+   "codes": {
+    "CE-100001-2": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-100002-3": [
+     "wiki-ps5-error-codes"
+    ]
+   }
+  },
+  {
+   "hex": "0x80412403",
+   "codes": {
+    "NW-102468-1": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "NW-102468-2": [
+     "wiki-ps5-error-codes"
+    ]
+   }
+  },
+  {
+   "hex": "0x80550001",
+   "codes": {
+    "NP-102932-7": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "NP-102937-2": [
+     "wiki-ps5-error-codes"
+    ]
+   }
+  },
+  {
+   "hex": "0x80550D0E",
+   "codes": {
+    "NP-103191-2": [
+     "wiki-ps5-error-codes"
+    ],
+    "NP-103191-5": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D02",
+   "codes": {
+    "CE-112950-8": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120461-4": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D03",
+   "codes": {
+    "CE-112951-9": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120462-5": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D04",
+   "codes": {
+    "CE-112952-0": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120463-6": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D05",
+   "codes": {
+    "CE-112953-1": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120464-7": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D06",
+   "codes": {
+    "CE-112954-2": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120465-8": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D07",
+   "codes": {
+    "CE-112955-3": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120466-9": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D08",
+   "codes": {
+    "CE-112956-4": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120467-0": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D09",
+   "codes": {
+    "CE-112957-5": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120468-1": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D0A",
+   "codes": {
+    "CE-112958-6": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120469-2": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x81760D0B",
+   "codes": {
+    "CE-112959-7": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-120470-4": [
+     "ps5-errorlookup-csv",
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x8179400B",
+   "codes": {
+    "CE-113172-5": [
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "CE-121106-1": [
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x82E01001",
+   "codes": {
+    "WS-116328-1": [
+     "wiki-ps5-error-codes"
+    ],
+    "WS-116338-2": [
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x82E10199",
+   "codes": {
+    "WS-116420-4": [
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "WS-116420-5": [
+     "wiki-ps5-error-codes"
+    ]
+   }
+  },
+  {
+   "hex": "0x82F001F4",
+   "codes": {
+    "WS-116518-2": [
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "WS-116518-5": [
+     "wiki-ps5-error-codes"
+    ]
+   }
+  }
+ ],
+ "sourceCount": 168
+}

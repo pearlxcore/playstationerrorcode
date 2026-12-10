@@ -483,6 +483,7 @@ def build_canonical(legacy_records, seed, official_by_region, wiki_by_file, offi
         if c not in errors:
             errors[c] = {
                 "platform": "PS4",
+                "namespace": "software",
                 "displayCode": code.strip(),
                 "facility": infer_facility(c),
                 "aliases": [],
@@ -881,6 +882,10 @@ def main() -> int:
         "meta": {
             "generatedBy": "tools/prepare_db.py",
             "generatedOn": today,
+            "platform": "ps4",
+            "namespace": "software",
+            "schemaVersion": 2,
+            "datasetVersion": 1,
             "legacySha256": diags["sha256"],
             "vocabularies": {
                 "families": [{"id": p, "label": label} for p, label in sorted(FAMILY_LABELS.items())],

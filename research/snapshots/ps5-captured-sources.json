@@ -1,0 +1,55 @@
+{
+  "capturedOn": "2026-12-11",
+  "note": "Sources that cannot be fetched by plain HTTP (Cloudflare-protected wiki pages, archived articles) were captured through the in-app browser and saved under research/snapshots. Hashes and byte counts are computed from the committed files at build time.",
+  "sources": [
+    {
+      "id": "wiki-ps5-error-codes",
+      "file": "wiki-ps5-Error_Codes.html",
+      "url": "https://www.psdevwiki.com/ps5/Error_Codes",
+      "type": "community_wiki",
+      "method": "in-app browser capture (Cloudflare-protected)",
+      "license": "GNU Free Documentation License 1.2 (wiki default)",
+      "note": "PS5 Developer Wiki Error_Codes page: Name / Return Code / Error Code / Cause tables."
+    },
+    {
+      "id": "wiki-ps5-deobfuscation-9-60",
+      "file": "wiki-ps5-deobfuscation-9-60.json",
+      "url": "https://www.psdevwiki.com/ps5/Talk:Error_Codes",
+      "type": "community_wiki_extract",
+      "method": "table extracted from the captured Talk:Error_Codes page",
+      "license": "GNU Free Documentation License 1.2 (wiki default)",
+      "note": "Deobfuscation table (firmware 9.60): 21,250 hexadecimal-to-display-code rows."
+    },
+    {
+      "id": "community-pcguide",
+      "file": "community-pcguide-ps5.html",
+      "url": "https://www.pcguide.com/news/ps5-error-codes/",
+      "type": "community_guide",
+      "method": "in-app browser capture",
+      "note": "PC Guide PS5 error-code guide. Codes are used for identification and attribution only."
+    },
+    {
+      "id": "community-gamingintel",
+      "file": "community-gamingintel-ps5.txt",
+      "url": "https://web.archive.org/web/20220627062608/https://gamingintel.com/ps5-error-codes-explained-how-to-fix-them-and-what-they-mean/",
+      "type": "community_guide",
+      "method": "in-app browser capture (archived page)",
+      "note": "GamingIntel PS5 error codes, archived 2022-06-27. Codes are used for identification only."
+    }
+  ],
+  "indexes": [
+    { "id": "official-ps5-en-us", "file": "official-ps5-en-us.html", "region": "en-us", "url": "https://www.playstation.com/en-us/support/error-codes/ps5/", "method": "in-app browser capture" },
+    { "id": "official-ps5-en-my", "file": "official-ps5-en-my.html", "region": "en-my", "url": "https://www.playstation.com/en-my/support/error-codes/ps5/", "method": "in-app browser capture" },
+    { "id": "official-ps5-en-gb", "file": "official-ps5-en-gb.html", "region": "en-gb", "url": "https://www.playstation.com/en-gb/support/error-codes/ps5/", "method": "in-app browser capture" },
+    { "id": "official-ps5-en-ca", "file": "official-ps5-en-ca.html", "region": "en-ca", "url": "https://www.playstation.com/en-ca/support/error-codes/ps5/", "method": "in-app browser capture" },
+    { "id": "official-ps5-en-au", "file": "official-ps5-en-au.html", "region": "en-au", "url": "https://www.playstation.com/en-au/support/error-codes/ps5/", "method": "in-app browser capture" },
+    { "id": "official-ps5-en-sg", "file": "official-ps5-en-sg.html", "region": "en-sg", "url": "https://www.playstation.com/en-sg/support/error-codes/ps5/", "method": "in-app browser capture" },
+    { "id": "official-ps5-ja-jp", "file": "official-ps5-ja-jp.html", "region": "ja-jp", "url": "https://www.playstation.com/ja-jp/support/error-codes/ps5/", "method": "in-app browser capture" }
+  ],
+  "referenceFiles": [
+    { "file": "wiki-ps5-Talk-Error_Codes.html", "url": "https://www.psdevwiki.com/ps5/Talk:Error_Codes", "note": "Raw capture of the Talk page that carries the deobfuscation table." },
+    { "file": "wiki-ps5-Error_Codes-oldid-4862.html", "url": "https://www.psdevwiki.com/ps5/index.php?title=Error_Codes&oldid=4862", "note": "Earlier revision of the PS5 Error_Codes page, kept for comparison." },
+    { "file": "wiki-ps5-tables.json", "url": "https://www.psdevwiki.com/ps5/Error_Codes", "note": "Table extract from the captured PS5 Error_Codes page (input to the pipeline)." },
+    { "file": "ps5-official-codes.json", "url": "https://www.playstation.com/en-us/support/error-codes/ps5/", "note": "Union of the codes documented by the seven regional indexes (input to the fetch script)." }
+  ]
+}

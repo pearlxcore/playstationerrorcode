@@ -1,0 +1,31 @@
+{
+ "generatedOn": "2026-12-11",
+ "platforms": [
+  {
+   "platform": "ps4",
+   "displayName": "PlayStation 4",
+   "namespace": "software",
+   "dataPath": "data/errors.json",
+   "exportPath": "data/Error_Code.csv",
+   "recordCount": 4139,
+   "withTroubleshooting": 74,
+   "schemaVersion": 2,
+   "datasetVersion": 1,
+   "buildDate": "2026-12-11"
+  },
+  {
+   "platform": "ps5",
+   "displayName": "PlayStation 5",
+   "namespace": "software",
+   "dataPath": "data/ps5/errors.json",
+   "exportPath": "data/ps5/Error_Code.csv",
+   "recordCount": 21176,
+   "withTroubleshooting": 158,
+   "schemaVersion": 2,
+   "datasetVersion": 1,
+   "buildDate": "2026-12-11"
+  }
+ ],
+ "combinedExportPath": "data/Error_Code.combined.csv",
+ "combinedRecordCount": 25315
+}

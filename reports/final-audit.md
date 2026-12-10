@@ -111,3 +111,65 @@ filter latency measured at median 33.3 ms / max 33.7 ms including a ~31 ms
 animation-frame floor (net work under 3 ms, target 100 ms), payload 4.8 MB raw /
 137 KB gzip, compat CSV byte-identical (`7586f388…`), new screenshots
 `final-desktop-filters.png` and `final-mobile-filters.png`.
+
+## 3. PS4 + PS5 expansion (2026-12-11)
+
+Scope: turn the PS4 reference into a PlayStation reference without regressing
+the PS4 dataset, and make the platform layer measurable.
+
+### PS4 regression baseline (record by record)
+
+| Check | Result |
+| --- | --- |
+| PS4 records | 4,139 (unchanged) |
+| Mappings / aliases / sources | 4,534 / 451 / 259 (unchanged) |
+| Compat `Error_Code.csv` SHA-256 | `7586f3884671f910…` (byte-identical) |
+| `data/errors.json` content | identical records, meta and sources; only `meta.platform`/`meta.namespace` and the verified-seed count note were added |
+| PS4 browser contract | 68/68 tests pass, including 4,139 results, 9 families, legacy `?code=` deep links and the pinned-target behaviour |
+
+### PS5 dataset
+
+| Metric | Value |
+| --- | --- |
+| Records | 21,176 unique display codes |
+| Official / community-documented | 156 / 21,020 |
+| Unique hex mappings | 21,159 |
+| Macro names | 10,944 |
+| Records with a consumer description | 169 |
+| Records with troubleshooting steps | 158 (642 steps) |
+| Source entries (URL, status, date, hash) | 168 |
+| CSV source lines vs unique codes | 12,237 lines, 12,192 unique codes in the CSV (44 duplicate rows), 21,176 records after the deobfuscation table |
+| Quarantined rows | 1 (the `CE-10028-1` five-digit typo in a community guide) |
+| Source conflicts | 10 hex pairings where the wiki table disagrees with the deobfuscation table, preserved with per-mapping attribution |
+| Cross-platform hex collisions | 3,915 hex values appear in both datasets |
+
+### Defects found and fixed in this phase
+
+| Defect | Evidence | Fix |
+| --- | --- | --- |
+| Missing seed silently produced a smaller database | Missing seed gave 4,138 records, dropped `CD-30774-1`, exit 0 | In-repo seed + hard failure (exit 2) on missing inputs |
+| Build published without checking content | Only spot codes were checked | Staged build validates removed codes and lost mappings/aliases/descriptions/steps/sources, then proves byte-identical idempotency |
+| Clean checkout could not reproduce the database | `research/snapshots/*.html` was gitignored (36 MB, 2,541 codes) | Snapshots committed |
+| Facet counts counted the whole database | Counts ignored the search and other groups | Cascading counts from the search + other groups; verified by tests |
+| CI served the repo root but tested `/ps4errorcode/` | Browser job would 404 | CI serves the parent directory, matching Pages |
+| PS5 navigation labels published as steps | 12 pages leaked "Account & Security", "Subscriptions", ... | Structural article slicing + tests asserting no page publishes them |
+| Identifier substrings became symptoms | "change" matched "hang", "boottype" matched "boot", "discard" matched "disc" | Symptoms/components from prose only; types from exact macro tokens |
+| Wiki notes published as steps | "No update is needed", "Unknown error occurred" | Instruction filter; community steps only when the official page lists none |
+| "Does not erase data" marked destructive | `Repair Console Storage` matched `erase` | Negation handling; documented risk labels |
+| PS5 payload 18 MB | Full indentation plus empty values | Compact serialization with empty values omitted: 11.1 MB, no information loss |
+| Layout shift on load | CLS 0.121 (meta line reflow + filter controls injected late) | Reserved widths, mobile meta line, controls built before data; CLS 0.023 in Lighthouse (0 in-page) |
+| 1.9-2.1 s blocking time | JSON parse on the main thread | Worker-based data layer; TBT 0 ms |
+
+### Verification (v3)
+
+- Python: **63/63** (`tools.test_prepare_db` 34, `tools.test_prepare_ps5` 29).
+- Browser: **108/108** (`tests/site.test.js` 68, `tests/platform.test.js` 40),
+  zero console errors.
+- Build: validation 0 losses, byte-identical second build, compat CSV unchanged.
+- `tools/verify_outputs.py`: counts, spot codes, identities, source references,
+  exports and step hygiene all pass.
+- Performance: Lighthouse mobile 100/100/100/100, TBT 0 ms, CLS 0.023; search
+  work 9-10 ms median; cached platform switch 18 ms net. Details in
+  `reports/perf-2026-12-11.md`.
+- Screenshots: `final-desktop-ps5.png`, `final-desktop-ps5-detail.png`,
+  `final-desktop-both.png`, `final-mobile-ps5.png` plus the refreshed PS4 set.

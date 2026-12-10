@@ -11,8 +11,11 @@ research/.pw-profile/
 reports/fresh-audit/
 research/snapshots/_probe-*.html
 
-# build scratch: copy of the previous database used for genuine updatedOn dates
+# build scratch: copies of the previous database used for genuine updatedOn dates
 data/errors.previous.json
+data/ps5/errors.previous.json
 data/.staging/
 data/.staging2/
+data/.staging-ps5/
+data/.staging-ps5-2/
 tools/__pycache__/

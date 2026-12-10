@@ -48,6 +48,25 @@ Branch: `modernize-v2` @ base commit `0d6e69f`
 - [x] Commit on `modernize-v2`; **not pushed / not published**
 - Remaining/known: 13 legacy-unverified codes kept + labelled; region gaps documented; field LCP/CLS/INP not measured (lab only)
 
+## Phase 7 - PS4 + PS5 platform expansion  ✅ (pending owner approval to push)
+- [x] Re-audit of the live PS4 build: 4,139 unique codes, 4,534 mappings, 451 aliases, 259 sources, compat CSV `7586f388…`; defects reproduced (missing seed silently dropped `CD-30774-1`, whole-database facet counts, CI serving the wrong base path, gitignored snapshots)
+- [x] Integrity: in-repo verified seed, hard failure on missing inputs, staged build with record-level validation and byte-identical idempotency
+- [x] Reproducibility: research snapshots committed so a clean checkout rebuilds the full database
+- [x] PS5 research with retrieval metadata: 7 regional indexes, 156 detail pages, 4 support docs, wiki tables + firmware 9.60 deobfuscation table (21,250 rows), MIT community CSV, 2 community guides; 168 sources with URL/status/date/hash/licence
+- [x] PS5 pipeline (`tools/prepare_ps5.py`): 21,176 records, 21,159 hex mappings, 10,944 macros, 156 official; prose-only symptoms/components, curated macro-subsystem types, official steps only (navigation excluded structurally), documented risk labels
+- [x] Data quality fixes: false-positive symptoms from identifier substrings removed; wiki notes no longer published as steps; 10 source conflicts preserved with per-mapping attribution and reported
+- [x] Platform architecture: `data/manifest.json`, shared model (`js/model.js`), Web Worker (`js/db-worker.js`), lazy PS5 load with in-memory cache, one request per platform
+- [x] UI: PS4/PS5/Both switcher, remembered platform, deterministic legacy links, platform badges in mixed results, platform hint for wrong-dataset codes, platform-aware exports and header
+- [x] Search/filters: alias indexing, truly cascading facet counts (search + other groups), stable option rows during interaction, one-click platform switch
+- [x] Troubleshooting: PS5 Safe Mode methods (Repair Console Storage, Clear System Software Cache, Reset PS5), documented risk semantics with negation handling
+- [x] Exports/URLs: per-platform JSON/CSV, combined CSV (25,315 rows), PS5 deep links, platform-free PS4 links
+- [x] Performance (measured): Lighthouse mobile 100/100/100/100, TBT 0 ms, CLS 0.023; search work 9-10 ms median; filters 33 ms incl. frame floor; cached switch 18 ms net; first PS5 load 250 ms; main-thread heap 10 MB
+- [x] Layout stability: CLS 0.121 -> 0 in-page (reserved count/date width, mobile meta line, filter controls built before load); removed backdrop blur
+- [x] Tests: 63 Python, 108 browser, zero console errors; CI builds, verifies and runs both suites at `/ps4errorcode/`
+- [x] Docs: README, CHANGELOG v3, About page, `reports/perf-2026-12-11.md`, updated screenshots (PS4/PS5/Both, desktop/mobile)
+- [x] Full regression of the PS4 contract: 4,139 records and compat CSV unchanged, all PS4 browser tests pass
+- Remaining/known: PS5 is documented but mostly without consumer descriptions (169 of 21,176); 66 `WB-` codes have no documented family and stay family-less; PS4 "Rebuild Database" still uses the older conservative risk label (PS5 uses the documented "Caution"); PS4 JSON export format intentionally unchanged
+
 ## Phase 6 - Advanced filtering & classification  ✅ (pending owner approval to push)
 - [x] Confidence classification removed from the public UI (no badges, filter, copy or styling); sources shown as human names
 - [x] About page copy replaced with owner-provided text

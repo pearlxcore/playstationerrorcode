@@ -103,6 +103,8 @@ async function openDetail(page, code) {
   ok("URL carries code", d.url.includes("code=CE-34878-0"), d.url);
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
+  // Results are queried off the main thread, so wait for the row, not just the header.
+  await page.waitForFunction(() => document.querySelectorAll(".result-row").length === 1, null, { timeout: 15000 });
   const afterReload = await page.evaluate(() => ({
     detailVisible: Boolean(document.querySelector(".result-row.expanded")),
     urlHasCode: location.search.includes("code=CE-34878-0"),
@@ -201,6 +203,7 @@ async function openDetail(page, code) {
 
   // cascading counts: type options reflect the CE selection
   await page.click("#multi-toggle-type");
+  await page.waitForSelector("#multi-panel-type .multi-option", { timeout: 5000 });
   const typeCounts = await page.evaluate(() =>
     [...document.querySelectorAll("#multi-panel-type .multi-option")].map((o) => parseInt(o.querySelector(".opt-count").textContent, 10)));
   ok("cascading option counts", typeCounts.length > 0 && typeCounts.every((c) => c > 0 && c <= 3476), typeCounts);
@@ -244,18 +247,22 @@ async function openDetail(page, code) {
   await page.waitForTimeout(300);
 
   // first option toggles on AND off with real mouse clicks (chips must not
-  // intercept clicks over the open panel)
+  // intercept clicks over the open panel). Re-measure before each click: the
+  // result list re-renders between clicks, so a cached screen position can
+  // point at a different element after the browser clamps the scroll.
   await page.click("#multi-toggle-family");
   await page.waitForSelector("#multi-panel-family .multi-option", { timeout: 5000 });
-  const firstBox = await page.evaluate(() => {
+  const firstOptionPoint = () => page.evaluate(() => {
     const label = document.querySelector('#multi-panel-family input[value="CD"]').closest("label");
     const r = label.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   });
+  let firstBox = await firstOptionPoint();
   await page.mouse.click(firstBox.x, firstBox.y);
   await page.waitForTimeout(300);
   const firstOn = await page.evaluate(() => document.querySelector('#multi-panel-family input[value="CD"]').checked);
   ok("first option checks with a real click", firstOn === true, firstOn);
+  firstBox = await firstOptionPoint();
   await page.mouse.click(firstBox.x, firstBox.y);
   await page.waitForTimeout(300);
   const firstOff = await page.evaluate(() => ({
@@ -337,6 +344,7 @@ async function openDetail(page, code) {
   ok("deep-linked code pinned under an excluding filter", pinned.rows[0] === "CE-34878-0" && pinned.pills === 1, pinned);
   await page.evaluate(() => document.querySelector(".result-row-head").click());
   await page.waitForSelector(".result-row.expanded", { timeout: 5000 });
+  await page.waitForSelector(".result-row.expanded .related .chip", { timeout: 5000 });
   const hasRelated = await page.evaluate(() => document.querySelectorAll(".related .chip, .related button").length);
   ok("pinned code expands with related chips", hasRelated > 0, hasRelated);
   await page.evaluate(() => document.querySelector(".related .chip, .related button").click());
