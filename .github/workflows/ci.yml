@@ -48,11 +48,12 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Build data
         run: python tools/build.py
-      # Serve the parent directory so the site is exercised at /ps4errorcode/,
-      # exactly as GitHub Pages publishes it.
+      # Serve the parent directory so the site is exercised at its Pages base
+      # path, which is the checkout directory name (the repository name).
       - name: Serve & test
         run: |
           python -m http.server 8123 --bind 127.0.0.1 --directory .. &
           sleep 2
-          node tests/site.test.js http://127.0.0.1:8123/ps4errorcode/
-          node tests/platform.test.js http://127.0.0.1:8123/ps4errorcode/
+          BASE="http://127.0.0.1:8123/$(basename "$GITHUB_WORKSPACE")/"
+          node tests/site.test.js "$BASE"
+          node tests/platform.test.js "$BASE"
