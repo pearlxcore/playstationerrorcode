@@ -4,7 +4,7 @@ A searchable, dependency-free diagnostic reference for PlayStation 4 and
 PlayStation 5 error codes: plain-English meanings, technical macro/hex
 mappings, and sourced troubleshooting steps with risk levels.
 
-Live site: https://pearlxcore.github.io/ps4errorcode/
+Live site: https://pearlxcore.github.io/playstationerrorcode/
 
 Independent community project by [pearlxcore](https://github.com/pearlxcore) - not affiliated with Sony Interactive Entertainment.
 
@@ -47,7 +47,7 @@ Requirements: Python 3.10+, Node 18+ (only for browser tests).
 python tools/build.py
 python tools/verify_outputs.py
 
-# 2. Serve under the same base path GitHub Pages uses
+# 2. Serve the local folder (production is at /playstationerrorcode/)
 cd ..            # folder that contains ps4errorcode/
 python -m http.server 8123
 # open http://127.0.0.1:8123/ps4errorcode/
@@ -144,13 +144,16 @@ method: `reports/perf-2026-12-11.md`.
 ## Deployment
 
 Static GitHub Pages - no build step required at deploy time because `data/` and
-the CSV exports are committed build artifacts. The repository and Pages path
-stay `ps4errorcode` for link stability; the site name is PlayStation Error Code
-Database.
+the CSV exports are committed build artifacts.
 
-Status: published on 2026-12-11 from `master` (`83cb738`), live at
-https://pearlxcore.github.io/ps4errorcode/.
+Status: published on 2026-12-11 from `master`, live at
+https://pearlxcore.github.io/playstationerrorcode/.
+
+The repository was renamed from `ps4errorcode` to `playstationerrorcode` on
+2026-12-11, so the public Pages path is now `/playstationerrorcode/`. The old
+`/ps4errorcode/` Pages path returns 404 (GitHub redirects the repository URL but
+not project Pages). The local checkout folder is still named `ps4errorcode`, so
+the local commands above use `/ps4errorcode/`.
 
 Future changes: merge the `modernize-v2` branch into `master` after owner
-approval. Pages settings stay as-is (branch `/root`), so the public URLs
-`/ps4errorcode/` and `/ps4errorcode/Error_Code.csv` keep working.
+approval. Pages settings stay as-is (branch `/root`).

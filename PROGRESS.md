@@ -45,7 +45,7 @@ Branch: `modernize-v2` @ base commit `0d6e69f`
 - [x] CHANGELOG + README (setup, data refresh, attribution, deployment)
 - [x] Final before/after audit: `reports/final-audit.md`
 - [x] Legacy stack archived (`archive/legacy-site/`, `archive/Error_Code.original.csv`)
-- [x] Published to `master` (`83cb738`) and GitHub Pages on 2026-12-11; live at https://pearlxcore.github.io/ps4errorcode/
+- [x] Published to `master` (`83cb738`) and GitHub Pages on 2026-12-11; live at https://pearlxcore.github.io/playstationerrorcode/
 - Remaining/known: 13 legacy-unverified codes kept + labelled; region gaps documented; field LCP/CLS/INP not measured (lab only)
 
 ## Phase 7 - PS4 + PS5 platform expansion  ✅ (published 2026-12-11)
