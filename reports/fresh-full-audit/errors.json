@@ -168,6 +168,1721 @@
       "id": "wiki-Category-Errorcodes"
     },
     {
+      "id": "official-detail-ce-34878-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34878-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "e1865e98db21d088c5de8d4386a94818f2e7bec8ef67adc0faff875c3dec0e6f"
+    },
+    {
+      "id": "official-detail-nw-31201-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31201-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "ee8cdc8f76aea4d63078f4817f646a324b0a60478bf392194fca6c199546004e"
+    },
+    {
+      "id": "official-detail-ce-34305-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34305-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "57090f4551b8c65eb7fc3f8d4308d519ddd9429a39590cb14b0a2af990106058"
+    },
+    {
+      "id": "official-detail-ce-32894-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32894-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "7172f805545021bef2e3e10c0be45c87e4b615d1edb76fbe7457c815f39e3b81"
+    },
+    {
+      "id": "official-detail-ce-37700-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-37700-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "154ecf4a09e75880754f8a017aa74745b7e47a4747d491e06462c7e7ce54c07f"
+    },
+    {
+      "id": "official-detail-ce-32869-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32869-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "20861157fe23f3d483dde7c01d3d1765061a8d74d018ffcabdd2801fdf5551c0"
+    },
+    {
+      "id": "official-detail-np-36006-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-36006-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "c877923b091c8eba608f9c3b2950d5ef17c3fa7990bbe89a4df1116848aa4909"
+    },
+    {
+      "id": "official-detail-e-8200002e",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-8200002e/",
+      "retrieved": "2026-12-10",
+      "sha256": "801da3cce37e3a9911fa513492ae89f5001789b8991c02b3d2ecb366d0b3b80f"
+    },
+    {
+      "id": "official-detail-nw-31374-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31374-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "dc9742f3066dc8dc1e852becaff99a0bb14b2fe461ba68494040de3695622ffc"
+    },
+    {
+      "id": "official-detail-e-82000113",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000113/",
+      "retrieved": "2026-12-10",
+      "sha256": "fdda0881f60c0ad7efb9abd798657e0098f9aae27956dc1fe43d55409908c742"
+    },
+    {
+      "id": "official-detail-np-37667-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-37667-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "6d1a5e3bff648efd93fde67c721b822e02dd4385caa77cc1515e15b5eff1383a"
+    },
+    {
+      "id": "official-detail-e-82000171",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000171/",
+      "retrieved": "2026-12-10",
+      "sha256": "9653f119f37eea54512fdebb9ebd89d9d80585fc2a42709bb405972c4c049c33"
+    },
+    {
+      "id": "official-detail-ce-35340-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35340-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "994d38066fcc2075d104c505e997b9a0da85cddc3fb796790a805984a2d36bf8"
+    },
+    {
+      "id": "official-detail-e-82000102",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000102/",
+      "retrieved": "2026-12-10",
+      "sha256": "e639f9afcc14f6a4fad9fea4ef1ede1a3d6e6cda9dff42a76f35c3390b636d5f"
+    },
+    {
+      "id": "official-detail-np-31952-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31952-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "d59d721507cdbef238e3b3cc3c1b8e44ac64848dcab536eb3d31155d5f81aa8b"
+    },
+    {
+      "id": "official-detail-ce-30774-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30774-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "66d9fc4a2e6b777a1192a45a7e4d3a0cafaf5d7aeda5ba51628139d4aa63f036"
+    },
+    {
+      "id": "official-detail-np-38497-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-38497-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "075f090c6a47eae254f5dd57fbcae9cc0d632cb2922d89c4133ab5670a210a88"
+    },
+    {
+      "id": "official-detail-ce-35287-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35287-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "7b5137a0f80b56465f2ce270f814d1b114f98266bf3bead68bb7c31c7a64cf9f"
+    },
+    {
+      "id": "official-detail-su-35931-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-35931-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "83e0cbbbd89f9b373092c9cdcf91d8df18d4d22ba1291aa2d41d7d892467e612"
+    },
+    {
+      "id": "official-detail-ce-35486-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35486-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "f777a7217c5388b1bc0fab107645c9fa4c2a66d57152fac91ff8de067590b298"
+    },
+    {
+      "id": "official-detail-ce-30784-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30784-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "f1b8185928cb256f11a7f0b85574f28b8c8d801b1dcd183349d607c52fe7913e"
+    },
+    {
+      "id": "official-detail-ce-34632-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34632-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "bc52e38c4d097e7b5196b852381951dcd7d65059ddf579f0cb0fe2c0945534e8"
+    },
+    {
+      "id": "official-detail-e-82000050",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000050/",
+      "retrieved": "2026-12-10",
+      "sha256": "622c81e63c36a1ba618869458d438b4be8280f067ec5d904c0b4aa38ea939364"
+    },
+    {
+      "id": "official-detail-ce-33945-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33945-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "b35cefbd14a00cc260eeb8c82ad9cc1c18f9c937394f022aa14a8c635d82bdc0"
+    },
+    {
+      "id": "official-detail-ce-35489-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35489-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "26d1be0f4c7540d056431f9dd47e955047c33487d36c724bcee818a5a32b0a0f"
+    },
+    {
+      "id": "official-detail-ce-34861-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34861-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "9c096e4272d437526f8c599475249cc9370329ad4cf8f6c48d37a68bc220003a"
+    },
+    {
+      "id": "official-detail-e-82000134",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000134/",
+      "retrieved": "2026-12-10",
+      "sha256": "c3fe50cdc536b88a33f7819493b719444cc2516a8b44640f33defdae3bcba414"
+    },
+    {
+      "id": "official-detail-e-82000168",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000168/",
+      "retrieved": "2026-12-10",
+      "sha256": "c43180e7124a08d6facbe09f5606c1548c2cf9caf09cf4c7dbc5564776702a90"
+    },
+    {
+      "id": "official-detail-ce-34544-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34544-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "dcbd4069994ff6f30157e3883c248608e9db6deddf97ae9e74b67f2016383d95"
+    },
+    {
+      "id": "official-detail-e-8200002a",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-8200002a/",
+      "retrieved": "2026-12-10",
+      "sha256": "d06a4d81cbdb52b50f79a7efd6f22d6d9bdcac57439d875b4358c5bb16f22ffe"
+    },
+    {
+      "id": "official-detail-wc-40345-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40345-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "f8a31391f2ae2479733f2c515f55fca4b8a7927c74dd682d9a341ea47a2b4270"
+    },
+    {
+      "id": "official-detail-e-82000138",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000138/",
+      "retrieved": "2026-12-10",
+      "sha256": "4ad6d9881211105a6cea915e68cdf727fc4fce536b59e0e9eed2b8490865583a"
+    },
+    {
+      "id": "official-detail-e-82000028",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000028/",
+      "retrieved": "2026-12-10",
+      "sha256": "2b5f14ca013f9a4eb78a53da239ef66937f93a5176c59829150630332341e2fe"
+    },
+    {
+      "id": "official-detail-ce-34335-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34335-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "826e6853dbbffb6fcf5957fcebfdce9566803113349dd598254f9b201b87ae46"
+    },
+    {
+      "id": "official-detail-ce-35406-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35406-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "c2cc6d0d391a22342cd8ece9174cc2304cd90c5c93c5501a4165731f8d29f381"
+    },
+    {
+      "id": "official-detail-ws-36812-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-36812-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "50aa8dcbd07131f5b3de0ee75454bfdc63d3a58ef2bd8ffd3f93e6ab091a1ba5"
+    },
+    {
+      "id": "official-detail-ce-33676-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33676-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "550da40acff4232c37815785286c0dbed5d385b62dceee473511d9bdab919d83"
+    },
+    {
+      "id": "official-detail-wc-40383-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40383-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "063b7551bd33a61042373ae4a96af30280f534165b55c5f8dd58aeb3f31a0356"
+    },
+    {
+      "id": "official-detail-ce-33991-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33991-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "d38a99f9fea26fc719b876a243f36568d05e950ebcb28fb3c6fdbae7d323b650"
+    },
+    {
+      "id": "official-detail-su-30696-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-30696-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "d57ec7f03de7f1be27a935de4656adefb83ca97951b2e123d2c06a6a33b20559"
+    },
+    {
+      "id": "official-detail-ws-37337-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37337-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "2f4780dc0fd75fece5e3ffebbdf8015c21292dd1c06c1cfbf2f6640dcfe6a905"
+    },
+    {
+      "id": "official-detail-ws-37368-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37368-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "84ffaaf55afea179579f0f34314510a1af36c5dab53c4a3752fd727b199b1f1a"
+    },
+    {
+      "id": "official-detail-ws-37313-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37313-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "0a903f18cf638599f971b96310cc3c273655d49def817e389f511f61a18ea78e"
+    },
+    {
+      "id": "official-detail-np-37668-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-37668-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "3a9d6d0999e191e0b689c23fa3b277fe40d0a71d74ff8ec006a1986fc9e8db08"
+    },
+    {
+      "id": "official-detail-ce-35327-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35327-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "eb09556fdba778de64b30de1092bd380a95a8ea11092e16fcf53f60590e9aeb1"
+    },
+    {
+      "id": "official-detail-np-38496-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-38496-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "e5489b32306a85fa21c88fbe964e1a18b5a586d38b2c766a3cd57677a89e7822"
+    },
+    {
+      "id": "official-detail-ce-36244-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-36244-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "1a24cb75fee7e8fa2ad54bcb83706b6da30b1567fca8e1404523ba256075dd4b"
+    },
+    {
+      "id": "official-detail-ce-33191-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33191-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "ebbb1b79134e81ff497e146a91fafffb086bc81e58b765f9a7f88bdfd917d319"
+    },
+    {
+      "id": "official-detail-np-32062-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-32062-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "23d292938e7f104173249dec8c3a42f5f683f0d9386fa11d12db9087bc74fd1c"
+    },
+    {
+      "id": "official-detail-ce-32889-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32889-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "7cf8083b204033034f6d3563f09a9abe603f90ad4aa1223b15b9b58ea990d53d"
+    },
+    {
+      "id": "official-detail-ce-34788-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34788-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "6d8e680243a09983891a5ef9ee220159dbb7e1c52b050e3df7229b0bc7a39962"
+    },
+    {
+      "id": "official-detail-np-34993-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-34993-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "ad9e274c9099444fa48e9ce200780560b6b61f224b98538f953bb0417155a7d6"
+    },
+    {
+      "id": "official-detail-ce-37732-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-37732-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "9b2ae8da5be56523c3fb0d57dd4cdc98e4499dcab6563e4527889cd4e5f108eb"
+    },
+    {
+      "id": "official-detail-np-35000-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-35000-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "1957ff63cb86d210b2530e7ac85260f690527d71f4a49aac8590165d4601df40"
+    },
+    {
+      "id": "official-detail-e-8200012f",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-8200012f/",
+      "retrieved": "2026-12-10",
+      "sha256": "21fd040b6f26802856fcef5a1f4bc46f1356fd2daf9c2931cb0cafc4473ce180"
+    },
+    {
+      "id": "official-detail-ws-37501-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37501-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "54eee2c086130e0594e957e9f5652f41eb9b76e818a29ec6dbafe0f987d4bae3"
+    },
+    {
+      "id": "official-detail-e-82000133",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000133/",
+      "retrieved": "2026-12-10",
+      "sha256": "e2161ca5d4874605ccfa3e26a3fd490ad79546c46e9a93a5e9cc8cc0b283d0d0"
+    },
+    {
+      "id": "official-detail-wc-40375-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40375-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "1057b1d861eb32f32ad5cf7d9faec5e96219cdd0d813786063787fa7a355d12b"
+    },
+    {
+      "id": "official-detail-ce-36275-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-36275-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "b83cd75a1c3c88d62a275f09f8b1e58fd0514753b0b323f62e98719aaa1895d6"
+    },
+    {
+      "id": "official-detail-ce-33126-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33126-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "a5a22f9a648d10d4ec499959edeb9113192a20684144e4d64777e5e2d3897d35"
+    },
+    {
+      "id": "official-detail-ce-33319-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33319-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "55147406aa655e891d595a73561f7fc78d98aad20030f15b705734b0d4143ab8"
+    },
+    {
+      "id": "official-detail-wc-40355-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40355-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "0df2d5ef7d7fdab2a3a8658c12195b296b01b661c0354b1cc20a586c413c02ed"
+    },
+    {
+      "id": "official-detail-wc-40349-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40349-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "24d1bd4f07f8b1db07a7848dca28014ceaa6925b425b1cf62e991cb87d4e592b"
+    },
+    {
+      "id": "official-detail-e-82000003",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000003/",
+      "retrieved": "2026-12-10",
+      "sha256": "dfc3ecaf5b3e94f604b305e4237ef16d90cac33905397b91b316adf530bc842b"
+    },
+    {
+      "id": "official-detail-e-82000002",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000002/",
+      "retrieved": "2026-12-10",
+      "sha256": "49fa92b11f32511bedac1563f506b42b0f80244f4aac205473c4e88c8a2d567a"
+    },
+    {
+      "id": "official-detail-np-34994-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-34994-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "4eb5c2abe9f8db26309858eacb3a1bfacc2e39d29f333de7fa974448ee2c25d8"
+    },
+    {
+      "id": "official-detail-e-82000054",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000054/",
+      "retrieved": "2026-12-10",
+      "sha256": "8ac0788caeae3f45e901c0f9ec4ff3c3a99a73e1c1cbf2ea9b5f5a898c9499db"
+    },
+    {
+      "id": "official-detail-ce-32921-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32921-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "94af98c0ffd46e17ec87ec5d7ea6b01bf1bd0f2af935da4b205402684871e298"
+    },
+    {
+      "id": "official-detail-ce-38612-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-38612-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "faeb08d30b9c9d985af76922ec9c7cecbc705323bbd7c20146eb0f09e3c6e535"
+    },
+    {
+      "id": "official-detail-e-80558337",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-80558337/",
+      "retrieved": "2026-12-10",
+      "sha256": "77f377beaeb8d80c89ee7fe40635a21f300da33fdc1e29b2bacfcbca0ee9a8a3"
+    },
+    {
+      "id": "official-detail-ws-36782-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-36782-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "754e45e5df67b1798775017b4e1e5c798822c904481f99fb893ef3d394b2f492"
+    },
+    {
+      "id": "official-detail-e-82000130",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000130/",
+      "retrieved": "2026-12-10",
+      "sha256": "23f818601921f739ca85af14d9dee771cafaf051831073fab3bb63a6ef1ce922"
+    },
+    {
+      "id": "official-detail-wc-40330-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40330-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "513053f327882f32122ffeb3198a3bfe3386206d1bf38e9435b1ee7fb420a7e5"
+    },
+    {
+      "id": "official-detail-wc-40382-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40382-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "52e35befb3f419dfbe9ff0c6a3daf238ed47e54500aa6f3d543df5f0c6065e23"
+    },
+    {
+      "id": "official-detail-wc-40377-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40377-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "4ccececfb6ba87a5f5919c724352bda05bce9bba86bae9bd82bcbad83e73bb68"
+    },
+    {
+      "id": "official-detail-wc-40343-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40343-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "f879282457cf4d99db09e35f8c5be93b7d77b877383691ddd85fcf2ff7d4b648"
+    },
+    {
+      "id": "official-detail-wc-40378-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40378-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "6f04c9121591aa5e4b7f6eef34112ae5ca7ceaf5dfe2eeb08b7ed5d1215aa879"
+    },
+    {
+      "id": "official-detail-e-820001f7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-820001f7/",
+      "retrieved": "2026-12-10",
+      "sha256": "b41df7572a207de92616040480fab0ed03c0d6433f8c5d15b3b672a33a626ade"
+    },
+    {
+      "id": "official-detail-np-33318-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-33318-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "1ffd996bfe5532ad05b18b0ea17e74ad379050ed6eb5d999a59b6c023ed2016a"
+    },
+    {
+      "id": "official-detail-ce-32951-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32951-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "629bbe3f5f1ac7d94186d753e4ea2d5804c82df1bafa78807bc9dfd88e18963e"
+    },
+    {
+      "id": "official-detail-ce-32937-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32937-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "4985f51b9e3443e11ade310e7987bb6600f29b4c25c5805d7177d38cd8666ba1"
+    },
+    {
+      "id": "official-detail-ce-38702-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-38702-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "0cdc01274de05da2bfe2bfb9012db242c0d6b47439b61667311e0eb23012096a"
+    },
+    {
+      "id": "official-detail-np-31735-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31735-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "41de98c217d40af41d7cf99b34e9ea8423d6ca53f793268c8146cab36fc995c4"
+    },
+    {
+      "id": "official-detail-nw-31254-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31254-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "1726550b7e0ed11040a18624566231e5bcbbd312600d7a15cccc87cc13629b1d"
+    },
+    {
+      "id": "official-detail-ce-34867-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34867-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "c143f97e541f275e3adf053b86967e203ba8ca23bb4ffa5cf2025357635633d0"
+    },
+    {
+      "id": "official-detail-wc-40365-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40365-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "f33d96608f8da026f2c57e63dc250a0d790e8b554f0df77233b06429bb407a1c"
+    },
+    {
+      "id": "official-detail-ce-36249-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-36249-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "175401e1e0e19fe7d9af38ac3b048afd0df37c4d39b8a48fcb2ed7a3e21684da"
+    },
+    {
+      "id": "official-detail-np-37680-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-37680-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "d5a66609e264aedc9a0ed1e905d306101211e2b2430b4a7c891fc4382990f6e1"
+    },
+    {
+      "id": "official-detail-ce-35413-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35413-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "f4bb9ec8683d1e89060098ddb4db0bd87685fcdfe4e8e1fc3c6b61e5418c5310"
+    },
+    {
+      "id": "official-detail-ce-32930-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32930-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "648eca711beaf4b913fc58fce2704e73eeaeed68f1f08ed6f19fb36860eed698"
+    },
+    {
+      "id": "official-detail-np-31801-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31801-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "df69e70b1a46380ef70b191e8ba4c09b57e0c09aa07b3ea1ddeee7f5e248edc2"
+    },
+    {
+      "id": "official-detail-ce-38604-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-38604-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "f9366fe97cd5b1a3576ae2b126c6e77f6d5e85e8e9f32ded0b8521603f645391"
+    },
+    {
+      "id": "official-detail-ce-36485-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-36485-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "6f481c596ec12c28edb70909ece135ad24381545556596ac3a1db151b0b06ea8"
+    },
+    {
+      "id": "official-detail-wv-33917-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wv-33917-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "d4f6a91991d33539a8c27ab96fb92f8f1a4b5b4077bc479f3bcdb4c643127b0d"
+    },
+    {
+      "id": "official-detail-np-37637-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-37637-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "4633aafa0cf5f83832c8fc8e69e7cf9f2c1e9eb74b20fa07aa7ddf74e39a3506"
+    },
+    {
+      "id": "official-detail-e-82021088",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82021088/",
+      "retrieved": "2026-12-10",
+      "sha256": "27780a74b2ff04f9ff02187ff658c7db45ddf463160222967d1833204f8ca81a"
+    },
+    {
+      "id": "official-detail-np-34957-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-34957-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "c5e83a23e41de9d5d828caa3c8d07c480036019a6cea5f315f1126ebab9fc5bc"
+    },
+    {
+      "id": "official-detail-e-82000000",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82000000/",
+      "retrieved": "2026-12-10",
+      "sha256": "d360da370f714ae049ef78f5631485ca09f51db4d790151b943583b0386826ac"
+    },
+    {
+      "id": "official-detail-e-82021054",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-82021054/",
+      "retrieved": "2026-12-10",
+      "sha256": "3ae8facaec46c50801e39228bf9c186276dbb4cc7d318a7318a0d958fe6f6f7d"
+    },
+    {
+      "id": "official-detail-np-31736-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31736-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "e82e24d31c5cade4b800afb45a5c0cebcbbca6cff808e989e5d26c26caad0fa1"
+    },
+    {
+      "id": "official-detail-ce-35451-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35451-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "949c34c8b6868ac546b5d9f235fa106f1dc62ad98fa997a422be82658894852c"
+    },
+    {
+      "id": "official-detail-ce-35239-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35239-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "d618e9d2d5c02432a84b881218f10a5ea8bc5a0531950e4c3963063f45c7980c"
+    },
+    {
+      "id": "official-detail-ce-34878-00",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34878-00/",
+      "retrieved": "2026-12-10",
+      "sha256": "ff2502736ada8e494baf483193006a69b93bee53da343c7e1cda273c915560f6"
+    },
+    {
+      "id": "official-detail-nw-31246-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31246-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "2a6c934034bcaf0b3a73929c7904b00ef55d4e9824abeb7cc31aa68a6b23c348"
+    },
+    {
+      "id": "official-detail-ce-36329-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-36329-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "207f54a164e130b34ecc238ca6d120842be888871d534451a5331d9fb0c68dc0"
+    },
+    {
+      "id": "official-detail-np-39225-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-39225-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "61c82875a759cab203832675ccaeb8675c0acb0cfc074cbb9f316ff882f3b9e0"
+    },
+    {
+      "id": "official-detail-np-31739-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31739-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "cb280c865c66ce9897752a3a478d7912907e48800e60312a71bca120e255bac7"
+    },
+    {
+      "id": "official-detail-wv-33898-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wv-33898-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "90613061c0b02fb541f11101d5f2def777f3d2a3a1ad477ce24c1673f0541dc5"
+    },
+    {
+      "id": "official-detail-ce-33937-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33937-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "adb15a6ee2513c4bc44a2e0c5e12d7ded2cf5571cc61f53b0aec3bf532a6f0cd"
+    },
+    {
+      "id": "official-detail-ce-30005-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30005-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "aa5c58d2fc815c977cb046131602fcfcb0481a22a91a389652b59e966b8dd250"
+    },
+    {
+      "id": "official-detail-nw-31194-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31194-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "6411d7ef3b5418b2c66a599e4b328ed76892d18fa4a27cda3bfef7ad758dd504"
+    },
+    {
+      "id": "official-detail-ce-33950-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33950-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "7ab1c3c8ede08b663cdccc931861b344497490bcfb8f274615079bf01bb911a0"
+    },
+    {
+      "id": "official-detail-ce-38706-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-38706-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "6f06f76f84c02c8ce0880c2e1af7ade76957cbb4660cced34957d88254389500"
+    },
+    {
+      "id": "official-detail-nw-31297-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31297-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "950373e13e177b7becbb5d41fbae2b7b6bf91fb4c24423de475490ddbe586e74"
+    },
+    {
+      "id": "official-detail-nw-31247-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31247-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "9ee0643f4083ac537c6dbfe48ca12ef95f0659fde6ae3481852846e8e57d321c"
+    },
+    {
+      "id": "official-detail-np-34924-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-34924-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "be3cf83165ee36765a18731b987e3990e9d3b3392a6150ca2911b3df4ba19bc6"
+    },
+    {
+      "id": "official-detail-e-8200012c",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-8200012c/",
+      "retrieved": "2026-12-10",
+      "sha256": "12625637a4fd6331bde34ef1d1dbb803e7937f0a07f9244453233a9625da09d9"
+    },
+    {
+      "id": "official-detail-ce-37704-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-37704-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "0c7824f8e7dbac724e66a173fae96532dee52224518f4aba31dbbcceff942826"
+    },
+    {
+      "id": "official-detail-wv-33907-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wv-33907-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "3a7ec136e30337b175f56c50d719c0f62f097c17d44f2ec7a4a6a1762fc1b276"
+    },
+    {
+      "id": "official-detail-nw-31456-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31456-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "f988f4c5f1c262be6ccf56a0bf8fc1f382d64ff050dd57da652f16b329512ca3"
+    },
+    {
+      "id": "official-detail-nw-31253-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31253-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "4c140a08e26197673e868c4d560e4cbdaf2a6861ad626a91d9a8eff2c1971224"
+    },
+    {
+      "id": "official-detail-wc-40371-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40371-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "c4dba16b99b8a4b49f9b004cdb4d86c3a5d5b5a2b3fa502cc17389378cf645e4"
+    },
+    {
+      "id": "official-detail-nw-31294-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31294-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "48974bcde16251f9a1f1e1010a499cd096cc668c78914c821d01ed7ca40a218f"
+    },
+    {
+      "id": "official-detail-nw-31295-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31295-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "262fc68627ea1691317c424f62d0ff4ad3a123ecb8dff1b692104c72b1cfbd33"
+    },
+    {
+      "id": "official-detail-wc-40360-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40360-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "fe081f33bff6b757e6f3fc96e184ccc787e39cfa7c2548070e369d11324ee739"
+    },
+    {
+      "id": "official-detail-ce-37857-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-37857-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "0c54327886882c81a516f77aa3b3291374db2c03eb66ad092c7a0f88b8f52440"
+    },
+    {
+      "id": "official-detail-ws-37504-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37504-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "066c9353d86ac52a1075a0c443b60ebd14bbc1bf89080e680b532e564d384253"
+    },
+    {
+      "id": "official-detail-wv-33899-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wv-33899-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "4b7881581bea2ab8a706973c0ad720ebb2612fee1a85582f61729b95bf5ec008"
+    },
+    {
+      "id": "official-detail-nw-31291-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31291-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "9fcaf8c564d4d8345072aef01b2b414ddee0ae0ac6152ae92ef78f97b192e2dd"
+    },
+    {
+      "id": "official-detail-np-31980-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31980-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "d0713bf1efc8fbe79e8226f8b4341432177bc5fae429a92c9fdbfdce2932051e"
+    },
+    {
+      "id": "official-detail-ws-37505-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37505-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "8e03d5da7bc6cf671d29395ea10127294ad909624941a2319d6e4b08c6c41ee3"
+    },
+    {
+      "id": "official-detail-ce-42747-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-42747-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "eeafd38469207435e65ece98a22daebb88d70fca0d8cae91765b9a66c1a14efd"
+    },
+    {
+      "id": "official-detail-nw-31205-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31205-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "ea835046bb401a743f0b46da6d6ce5e02b8372dd3e5efcaf9a67a4690ec85acf"
+    },
+    {
+      "id": "official-detail-ce-33992-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33992-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "ca04e88a209926c29bebb1c5eab23c289985cab1bc4374ce6ee925274cf653b7"
+    },
+    {
+      "id": "official-detail-nw-31453-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31453-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "a027aa4f9ef7ad07223533adc981823afd4d6023770fa385a6753916dd4d1da5"
+    },
+    {
+      "id": "official-detail-ce-39984-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-39984-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "d113491953a6a93cb0c850002a83ec0675152e5820a99315cb479bdc46c95014"
+    },
+    {
+      "id": "official-detail-ce-35918-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35918-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "44378796c3272f600cd302b8ed87e24144fb6b4a4145b09cdc1141113f83c939"
+    },
+    {
+      "id": "official-detail-ce-33987-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33987-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "9c81ea80e658c973bc076bd5c06b1b33bfd13d1dae84180dcdc436dbbdc61041"
+    },
+    {
+      "id": "official-detail-wc-41705-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-41705-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "0aea6a6d4ffaafe28b464867243a9a83b4a81fd042b314727f3856b72227a9a2"
+    },
+    {
+      "id": "official-detail-wc-34891-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-34891-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "89538434053ecb9bc4e4bd5aa5c403ee6b206f65524ce16b03efdc8975b115ca"
+    },
+    {
+      "id": "official-detail-ce-33986-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33986-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "f65fc903f8439e00c981b46c3e9f4dd3a658c40695eebf63f507d23d19d6a8c9"
+    },
+    {
+      "id": "official-detail-np-31928-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31928-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "a460e324cca0a6358af354b17df55709bfa141b541446653cc6ae13c342b0b6b"
+    },
+    {
+      "id": "official-detail-wc-40372-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-40372-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "9519983f2f5a338288da96d8d51b61f7ddd2e8e2137b498c15d7c0763f8b8b78"
+    },
+    {
+      "id": "official-detail-ce-32883-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32883-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "88149d76022ad877baef33e4c27daf046e2d3b797b3eeb1778169558c31b1f49"
+    },
+    {
+      "id": "official-detail-wc-34731-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-34731-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "96d349fbc8a7295c33f53d4accc33f20cd4091ccf12b4d03feade779318d76ff"
+    },
+    {
+      "id": "official-detail-ce-33984-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33984-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "46cf3dcafa8ad67dba6b7268a480927e8ef73b402506ba9aa8fed4cb2880abda"
+    },
+    {
+      "id": "official-detail-ce-32899-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32899-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "379cc2a326d41959791f1640d6bc52a9c2b1404b3c048c472c0b3e9cfaef9da4"
+    },
+    {
+      "id": "official-detail-su-30645-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-30645-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "f2c3beaceb242dd651842eb7879cec0b2e9545700e650ed98ba8f09ced18ae6e"
+    },
+    {
+      "id": "official-detail-nw-31250-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31250-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "bde6ee884c0c53151931ebdbc3d17fa8d55ac0fae8ddffe0734efdbfb5e09845"
+    },
+    {
+      "id": "official-detail-np-31730-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31730-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "46ff4550f9f8b3fd51cd5f4a744c29e607c702742ff672dfea7ab5638dd1f269"
+    },
+    {
+      "id": "official-detail-ce-41521-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-41521-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "2d174bb7eb9499baa694ba8fb326f13472a55c61a9885d814bba0605487b996d"
+    },
+    {
+      "id": "official-detail-su-42481-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-42481-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "10e7a3c409fc28548323e6a2a65b7b436be47af2d0483ad33dc25cbab3b48aac"
+    },
+    {
+      "id": "official-detail-su-30746-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-30746-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "b903b92b3ee2ca0d82e6b63d38a32c8990ccf4cfee52a7c4243c82070d0165ff"
+    },
+    {
+      "id": "official-detail-ws-37469-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37469-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "01bb42d11fc2af50141f1b1994623de4f4c464dedee749008824bc1ef46644ed"
+    },
+    {
+      "id": "official-detail-np-38551-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-38551-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "7a437bb22d3fc70cea6082b3273178e05dad17f9f48150178059f44ec39468a4"
+    },
+    {
+      "id": "official-detail-ws-43709-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-43709-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "52024e80d1654e8f3019a4d01bac18aa358849a41d2f22ddff15827dd63375fe"
+    },
+    {
+      "id": "official-detail-np-37602-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-37602-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "d04516aaeff6b7d5e38e1d373247affe3a919164e57622d4fd04af182a8d33e0"
+    },
+    {
+      "id": "official-detail-e-8210604a",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-8210604a/",
+      "retrieved": "2026-12-10",
+      "sha256": "7c6d3ed7d1a888051d2bd3d7f4be9e5429dc68d8f1d9937635a1b56ac5a25b4c"
+    },
+    {
+      "id": "official-detail-ws-43689-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-43689-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "1031a05077c0d6eb4a3d424204442108219fb51026ccf248688358f17260f789"
+    },
+    {
+      "id": "official-detail-np-32224-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-32224-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "d1648688857f5671a79181f316d78db3fefe7039cc85fa51579411852f4bba90"
+    },
+    {
+      "id": "official-detail-nw-31473-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31473-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "725f7065290c896d202b06fbf1a9939a75eb351d4368aafaf843321752771a05"
+    },
+    {
+      "id": "official-detail-np-32470-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-32470-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "ca046df55f835759d3971ee4570adea5fbdfcf22f64bcdf887038baafb238eb5"
+    },
+    {
+      "id": "official-detail-nw-31175-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31175-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "d1700b1b0bbd7faca10f6e746bc43946f0352f73e5eadf7bf35a9f2e375c3331"
+    },
+    {
+      "id": "official-detail-nw-31204-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31204-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "838f8191b5edb6dad65434bbcb102a3a37c9d05193afa98abd59b8cb81dd6449"
+    },
+    {
+      "id": "official-detail-nw-31251-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31251-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "7a62ef5551ebe18898d9d97193bad34ffe6b3cb46d844ca14fae065ab4a95ff0"
+    },
+    {
+      "id": "official-detail-nw-31308-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31308-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "6ac4b8bc2b56eff8539bab158f618b325d9cf2677e8946e8b33b4257f5712133"
+    },
+    {
+      "id": "official-detail-nw-34345-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-34345-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "e9cb2a0909428c621f9b4c9a25513741b1f664794735dd5bdacf0eebc168ec2b"
+    },
+    {
+      "id": "official-detail-su-30625-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-30625-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "585daaeb57f6caa39a918cdc142c2516ac0121d072b203766e9c17cb412c868e"
+    },
+    {
+      "id": "official-detail-nw-31172-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31172-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "afc171a19ce31b367ad440cb4926e30d4785fdecf10a0ca67f0bddbcbc91d1b4"
+    },
+    {
+      "id": "official-detail-su-34914-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-34914-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "9a025c55e68e691369e17d3799fb1996fd55a1c826c0509a53f20c509df820ac"
+    },
+    {
+      "id": "official-detail-ce-30785-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30785-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "e388d20a95d77b39ea4a7fedf151cfb84634c8a998ce20c4b34631068d517dfd"
+    },
+    {
+      "id": "official-detail-ce-30035-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30035-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "8f72b94116bc9049cf7f400ed0ef6154146e6a66bbbba08f073519221503d148"
+    },
+    {
+      "id": "official-detail-ce-30022-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30022-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "56c41e07d491717e1ce03eb8120e4bbc3f0b8c00d2101445649e54838e0f7819"
+    },
+    {
+      "id": "official-detail-ce-33096-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33096-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "8807fadc87062353ae4945da88f0615304d3b54dd3828f9fc9d3db3bcde4ed9e"
+    },
+    {
+      "id": "official-detail-ce-33116-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33116-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "91bc388fa126c8ae67756e8b9d0fc3d1bc983995224c9586d8511c55b03a7611"
+    },
+    {
+      "id": "official-detail-ce-34697-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34697-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "65e2a8ee956ffd6defb1d2bc1fac28d72de7340fba09b854496cd2efe43e6121"
+    },
+    {
+      "id": "official-detail-ce-35285-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35285-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "d7e2e701dd5de564ee3b2b6da7feb676cee8bc40d88bca0b7606c7c642a96254"
+    },
+    {
+      "id": "official-detail-su-30627-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-30627-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "68f39d97e62cb5fdd4c5cdf60124bee101255c32c2eea94597da0865f404c881"
+    },
+    {
+      "id": "official-detail-ce-30008-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30008-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "6164204d0c485d41acca6de654d8c930c36859620111eade78f83acf95add545"
+    },
+    {
+      "id": "official-detail-ce-32809-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32809-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "5797bc2b8080bc4891468e05c531fa906a374f8b58c86d498c67aa8c26053bf6"
+    },
+    {
+      "id": "official-detail-ce-30002-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30002-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "b0cff7ac82407bf72cf5d9c4149f9c7f2168c2f226b3e10baa2631579defea1f"
+    },
+    {
+      "id": "official-detail-ce-30006-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30006-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "42ab6e8722c5aa5e9854bdaf33223f4893ee287f786101db56e1731d986f01d4"
+    },
+    {
+      "id": "official-detail-ce-30028-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30028-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "219989e0d744d7161485474cbb8128da19ea54845fbb801f12a7d28591b143ea"
+    },
+    {
+      "id": "official-detail-ce-34568-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34568-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "62d1eef93d2a9c979ea92e1afbc789a6daaf0efada10911717a23a04a786c302"
+    },
+    {
+      "id": "official-detail-ce-34719-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34719-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "128c5fe656abfde107290fef36496af41fa3fc351f7360557d921d6290acfaeb"
+    },
+    {
+      "id": "official-detail-ce-35290-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-35290-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "d4032ad7d737acc04dd97f26d53da1f44f0fca61ce28948e844b87ee3ebca89f"
+    },
+    {
+      "id": "official-detail-ce-34224-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34224-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "81a2e99ce6b28b0c2fa42369d1f6283292cfce065ff979000c1d23a4c8504f28"
+    },
+    {
+      "id": "official-detail-su-30638-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-30638-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "b31baac75016ea5a1781e48385930d5128aa066db2d4224130cc2582556daa59"
+    },
+    {
+      "id": "official-detail-np-31971-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31971-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "de88680e8bfa6378a68ff80c557aa6b03b9fa1e41edba6025878b7d806c6d545"
+    },
+    {
+      "id": "official-detail-np-31975-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31975-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "e365315a45ecef8e65c7a6782dbb46be225af480632a671aab61ebcb9acb1f97"
+    },
+    {
+      "id": "official-detail-ce-32958-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32958-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "7c121504946d292b7c99992457f8aa4ff3622d9a8949b7d88cc8df8164789801"
+    },
+    {
+      "id": "official-detail-nw-31229-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/nw-31229-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "b5bdfc63616f0a11d7d21d8f32568b5c59677ebf56dc3f6fb51e23f5f107681a"
+    },
+    {
+      "id": "official-detail-ce-33383-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33383-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "1982df8eda07a4fe7d5ef9b4f1142d49579989b54fb41b2e9c274e2f722fcbec"
+    },
+    {
+      "id": "official-detail-np-37665-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-37665-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "bda086e197bd890da02d5cd13fe1d40b782b5f6ad53c25220aded07e7c9e75c9"
+    },
+    {
+      "id": "official-detail-np-32167-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-32167-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "7132d88cf63cc6c28d5b8d1c4a5b2cda400a48afba710f09de8a8a6f6ceb93e1"
+    },
+    {
+      "id": "official-detail-ce-30905-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30905-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "a1e414aa52e2680799fe04cc6657bcb28081961ada0781ab3e9f73c231bba3e3"
+    },
+    {
+      "id": "official-detail-ce-30012-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30012-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "20a70215ab4129d866121e9cb90e18f702e47b05b486e041448bfd824ae7d6c4"
+    },
+    {
+      "id": "official-detail-np-32370-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-32370-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "82a16166adec06b183fe75852a99b8b384106fa1ad1128eb97aa476492677f17"
+    },
+    {
+      "id": "official-detail-ce-30003-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30003-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "82786497a86489200e77f39c86d126afa14c1a0010202cdc0e591f5a490ae29d"
+    },
+    {
+      "id": "official-detail-ce-30088-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30088-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "4ce6e8f22720b2ad5aaf2c621e3df313f8b12e2d9b9583a652945d9329ecfe40"
+    },
+    {
+      "id": "official-detail-ce-30993-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30993-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "2305a7fb2e3aea7c712c68fb9b160e8a5914f6035a574a379615f16b431f4522"
+    },
+    {
+      "id": "official-detail-ce-32539-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32539-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "7f0a7f6540e23eadb15eaad01a9a0b10254ee60723825963bcf912b2bb5f83cf"
+    },
+    {
+      "id": "official-detail-ce-33103-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33103-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "42f94e55dcc80cd2a92b72ff39afa1dd34f993f62d2681809712ebb08666545d"
+    },
+    {
+      "id": "official-detail-ce-33384-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33384-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "ed0109c7991f0d7001bcf00f65259f5ce4268b4e3983fad593ae99d9b9ea65a3"
+    },
+    {
+      "id": "official-detail-ce-33415-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33415-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "bd2cb6e9e971dcbe343b974317aae76f80408295ace6d49ff4b0210944dba341"
+    },
+    {
+      "id": "official-detail-ce-33678-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33678-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "b407deda3d3dd7a9168ddc849c835183840f9b4b2d637bd047f132a60b011e7b"
+    },
+    {
+      "id": "official-detail-ce-34679-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34679-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "d7a21ba859efe522eccf1726bcb386caee84fb76079000da7a71eda9490d9d78"
+    },
+    {
+      "id": "official-detail-ce-34703-7",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-34703-7/",
+      "retrieved": "2026-12-10",
+      "sha256": "96583d46c3dfdc5eab0e34b26c757ba94514c62f0870497a39ecb97b6090de1c"
+    },
+    {
+      "id": "official-detail-ws-37397-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37397-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "a716afe78189dff55b713f9035a0fb31ad1b7f1ab7b69a2952dc91370eb9211d"
+    },
+    {
+      "id": "official-detail-np-40833-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-40833-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "ea8b02162e32458a45fef3360f598ec3fc7ae6770382ffb5083f7f4cbd9781c7"
+    },
+    {
+      "id": "official-detail-su-41350-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-41350-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "db4d5f1fee16f2dbed56c9b46600359669ee7e2227b48a6dddbfe7d45b3d840d"
+    },
+    {
+      "id": "official-detail-wc-36551-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-36551-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "b95249468903ba47c11044cf6ecf79da26b1dd2bcb2f779ffd846fd0ed9ec0b5"
+    },
+    {
+      "id": "official-detail-ce-32928-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-32928-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "b7f0fc761fda14a93e63b88e7b90a1240832d42ac6efc76c37bb426ed0d99c9c"
+    },
+    {
+      "id": "official-detail-np-34388-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-34388-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "2c73ad912249213f0d4951cbed61b57d2cce07c779a3fa8739a7d1034e692ec3"
+    },
+    {
+      "id": "official-detail-ce-33108-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33108-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "000354ea49d1f76abf08dba53b72e90cdeb1d8bb49e7e79c7645e1b39a21c390"
+    },
+    {
+      "id": "official-detail-ce-30001-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-30001-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "4cf07ec702478c7ca2f0eb40373b3d4abf06aa33cc85b3573bded4aedaae3af9"
+    },
+    {
+      "id": "official-detail-ce-41902-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-41902-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "be00947f7410e2a5d6a14f9e95f58b6205a384f1b436776aa93e9ba3116bede0"
+    },
+    {
+      "id": "official-detail-su-41333-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-41333-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "2c907e0120a34b59b21fbdb6d0013ae0d9e81c918e5e41df1bbe891203eac97b"
+    },
+    {
+      "id": "official-detail-su-42118-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-42118-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "c2895db6024bf4c4e7b26924c0a5f01e7b65b6774e65e6c1ac08156768ffb4e7"
+    },
+    {
+      "id": "official-detail-ws-43701-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-43701-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "b8b9c6646e89697e4741d58a3c382ab55fe0925f7d81f4a156e96fad74b4cd8d"
+    },
+    {
+      "id": "official-detail-wc-34737-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-34737-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "3e43dd20b395fcc170c05ab6fd3b7ad94e1a5ab732fb6ab216bf4dd4b96a60a5"
+    },
+    {
+      "id": "official-detail-ws-45479-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-45479-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "b9f4156d0c751341e39d7daab694ef49f816978f6a704f4c74ee3d035c1dc967"
+    },
+    {
+      "id": "official-detail-ws-37338-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-37338-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "cbe4596b98164b9a656dffd69b8b7ded9ded16107df8205024256fc5a11ecb23"
+    },
+    {
+      "id": "official-detail-np-31866-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-31866-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "e87821221fa8cad575514c68348adb02abb583d28a380bb54e248ee475cb0286"
+    },
+    {
+      "id": "official-detail-ws-44949-0",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-44949-0/",
+      "retrieved": "2026-12-10",
+      "sha256": "575912ceb5cddd88e12b1dccf570957c99fc18eeb4fd443399da21c11ddc6bf0"
+    },
+    {
+      "id": "official-detail-ws-44369-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-44369-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "e6d35bef3dd7f63bf4af945b2cb3727017b2829004386446e870a75b16de80de"
+    },
+    {
+      "id": "official-detail-ce-42288-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-42288-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "e4a9df89334d80f7bd58d33aac155ff83e4a8e549b6babe0c58ec35c65a74c7a"
+    },
+    {
+      "id": "official-detail-np-41772-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-41772-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "31f46e9ab6a4586920f55c23c26b8d9ade7b897d722abfc76fc8ecf9e516336c"
+    },
+    {
+      "id": "official-detail-ce-46062-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-46062-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "09c2324c5d95284bd54eca5930090d97d306ca0c1c1585f87dc1251d49b02840"
+    },
+    {
+      "id": "official-detail-np-46042-6",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-46042-6/",
+      "retrieved": "2026-12-10",
+      "sha256": "82a2f953964757aca6319ff547325da8941fcb1ba34cd110e0ce9d5a84cc0951"
+    },
+    {
+      "id": "official-detail-ce-36420-5",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-36420-5/",
+      "retrieved": "2026-12-10",
+      "sha256": "8be5dc8d3d35a584ec4140a4823e1eadff25d81dd1eec1910ee3d4dd4000703b"
+    },
+    {
+      "id": "official-detail-ws-45487-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-45487-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "06c9b26e57ab5781998252409b98c205ea14be3aa173b489c505a1002a5b8658"
+    },
+    {
+      "id": "official-detail-ce-38605-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-38605-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "c6bf5ed220369d1548b70f6cae3a31fcd6902b71cad4f4955e068f861bb058ad"
+    },
+    {
+      "id": "official-detail-wc-34736-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/wc-34736-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "f58a7c609ac95653c2b50218422543076c37b263add26fb2c1c5a995c2527587"
+    },
+    {
+      "id": "official-detail-su-30677-3",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/su-30677-3/",
+      "retrieved": "2026-12-10",
+      "sha256": "51698945b5415ab173ad94b2c8309e61ebca1411863fa71524b38dfdf0e0eb51"
+    },
+    {
+      "id": "official-detail-np-37521-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-37521-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "f0d45a1d5e76a3986674eaf5410947c932ce391b402c4b0a62370303d3cd9cee"
+    },
+    {
+      "id": "official-detail-ce-36418-2",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-36418-2/",
+      "retrieved": "2026-12-10",
+      "sha256": "0d11abea8091d3ed88f80c0988ae48037534a1c6d3f8b4ef4c7d9f389355ff85"
+    },
+    {
+      "id": "official-detail-ws-45480-1",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-45480-1/",
+      "retrieved": "2026-12-10",
+      "sha256": "aee4afeaf118df024880ffe11ff34a0e9705d45fea3a3df89f42eb2a448d92da"
+    },
+    {
+      "id": "official-detail-e-8222d405",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/e-8222d405/",
+      "retrieved": "2026-12-10",
+      "sha256": "422854201d58bf97b212559760181b5d454cb2d4d092d02d979fa5bd52ca72c6"
+    },
+    {
+      "id": "official-detail-ws-46332-8",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-46332-8/",
+      "retrieved": "2026-12-10",
+      "sha256": "8a769759fef20b396a092530059fccbadb85eaa26777da34519ca450ba142590"
+    },
+    {
+      "id": "official-detail-np-34958-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-34958-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "bbe0aba3280857c989ac9049652a8065eeab3972dbf55e42166079d9073ea86b"
+    },
+    {
+      "id": "official-detail-ws-38495-9",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ws-38495-9/",
+      "retrieved": "2026-12-10",
+      "sha256": "0b1e0af90eb268b9e017a4c5a944b65b61671cdbdb07acc65d9512a18d0a03ef"
+    },
+    {
+      "id": "official-detail-ce-33729-4",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-us/support/error-codes/ps4/ce-33729-4/",
+      "retrieved": "2026-12-10",
+      "sha256": "a733d804e92b95a0d4ee347435c2135e131f6e0769874ab4c75a645e5aa8c62c"
+    },
+    {
+      "id": "official-detail-safe-mode",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/",
+      "retrieved": "2026-12-10",
+      "sha256": "b5e63d45a0cb0982d8dd68ffc94d69f23280ddb6ab9c6a72fbac2a88fd6cade9"
+    },
+    {
+      "id": "official-detail-system-software",
+      "type": "official_detail",
+      "url": "https://www.playstation.com/en-gb/support/hardware/ps4/system-software/",
+      "retrieved": "2026-12-10",
+      "sha256": "8c016607af64afcf31a9f7f2f1c1dc7130c3da3b9ed5866f31ae8c9deb8d6ff1"
+    },
+    {
       "id": "legacy-csv",
       "type": "legacy",
       "url": null,
@@ -416,7 +2131,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -21954,7 +23669,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "applications",
@@ -22150,7 +23865,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -22299,9 +24014,74 @@
       ],
       "consumerSummary": "Received a fatal alert message from server",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Restart the PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "Restart your router.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "Contact your Internet service provider to check the status of your Internet connection.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "Reset the router, select Settings > Network > Set Up Internet Connection , and then connect to the router again. For details, refer to the instructions supplied with the router.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "Update the router firmware to the latest version. For details, refer to the instructions supplied with the router.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "Select Settings > Network > Test Internet Connection , and then check your Internet connection status.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "A firewall or other security measure might be preventing you from connecting to the network. Make sure your network devices do not block the following port numbers: TCP: 80, 443, 3478, 3479, 3480",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "If you cannot connect to a service outside of PlayStation®, check the status of that service.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        },
+        {
+          "text": "PlayStation might be temporarily busy. Please try again later. You can check the network status by selecting Settings > Network > View Status of PlayStation Network Services , or by using your PC or smartphone to access PlayStation status.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-32899-1"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-ce-32899-1",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -22315,7 +24095,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -34124,7 +35904,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -34166,7 +35946,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -34439,9 +36219,32 @@
       ],
       "consumerSummary": "Internet Connection test error Retry the Internet connection test. It's also possible that the PSN may be be undergoing maintenance. You can check the status of the PSN here.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Test your internet connection by going to Settings > Network > Test Internet Connection .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33987-0"
+          ]
+        },
+        {
+          "text": "Try resetting your Wi-Fi connection by turning off your modem and/or router. Wait 5 minutes, turn them back on and try signing in again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33987-0"
+          ]
+        },
+        {
+          "text": "You may need to update your router's firmware. Please contact your router manufacturer or Internet Service Provider for assistance.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33987-0"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-ce-33987-0",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -34455,7 +36258,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -34514,6 +36317,7 @@
       "troubleshooting": [],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-ce-33984-7",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -34527,7 +36331,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -34583,9 +36387,25 @@
       ],
       "consumerSummary": "Internet Connection test error Retry the Internet connection test. It's also possible that the PSN may be be undergoing maintenance. You can check the status of the PSN here.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "PlayStation® may be temporarily unavailable or under maintenance. Please check the status of PlayStation here .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33986-9"
+          ]
+        },
+        {
+          "text": "If PlayStation is available, perform an Internet connection test by going to Settings > Network > Test Internet Connection to confirm that you can connect to the Internet.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33986-9"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-ce-33986-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -34599,7 +36419,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -34777,7 +36597,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -34805,6 +36625,7 @@
       "troubleshooting": [],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-ce-33992-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -34818,7 +36639,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -38217,7 +40038,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -38342,10 +40163,10 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [
         "Please note, initializing your console erases all data in the console's storage.",
-        "Destructive step listed — back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
       ],
       "topics": [
         "applications",
@@ -38506,7 +40327,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -39091,7 +40912,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -39174,7 +40995,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -39319,7 +41140,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -39900,7 +41721,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -40534,7 +42355,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -41809,9 +43630,46 @@
       ],
       "consumerSummary": "Writing side of socket already closed.",
       "technicalSummary": "SCE_NET_ERROR_EPIPE",
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page to see if there are any issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31172-4"
+          ]
+        },
+        {
+          "text": "Go to Settings > Network > Test Internet Connection . Review and configure your network settings again if necessary.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31172-4"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31172-4"
+          ]
+        },
+        {
+          "text": "Try using a wired connection if possible.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31172-4"
+          ]
+        },
+        {
+          "text": "Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31172-4"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-nw-31172-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -41825,7 +43683,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -42776,7 +44634,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -43090,7 +44948,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -43254,9 +45112,46 @@
       ],
       "consumerSummary": "Network unreachable",
       "technicalSummary": "SCE_NET_ERROR_EHOSTUNREACH",
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the connection status of the PlayStation®4 console in Settings > Network > Test Internet Connection .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31205-1"
+          ]
+        },
+        {
+          "text": "Try the following: Other devices on your network might be using a large amount of bandwidth. Wait until they are finished.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31205-1"
+          ]
+        },
+        {
+          "text": "The following port numbers are used to connect with the PlayStation servers using the Internet. Make sure they are not blocked by the router. TCP: 80, 443, 3478, 3479, 3480",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31205-1"
+          ]
+        },
+        {
+          "text": "If you have been using a specific DNS server, go to Settings > Network > Set Up Internet Connection > Custom and change the DNS settings.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31205-1"
+          ]
+        },
+        {
+          "text": "If you're still experiencing difficulties, please try again later as the server may be experiencing high traffic.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31205-1"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-nw-31205-1",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -43270,7 +45165,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -44224,9 +46119,46 @@
       ],
       "consumerSummary": "Network disconnection occurred owing to system suspend",
       "technicalSummary": "SCE_NET_ERROR_EINACTIVEDISABLED",
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page to see if there are any issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31229-7"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31229-7"
+          ]
+        },
+        {
+          "text": "Perform an Internet connection test by selecting Settings > Network > Test Internet Connection . Review and configure your network settings again if necessary.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31229-7"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31229-7"
+          ]
+        },
+        {
+          "text": "This may be a temporary issue. Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31229-7"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-nw-31229-7",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -44240,7 +46172,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -44932,7 +46864,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -44983,7 +46915,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -45100,6 +47032,7 @@
       "troubleshooting": [],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-nw-31250-1",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -45113,7 +47046,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -45283,7 +47216,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -46648,9 +48581,39 @@
       ],
       "consumerSummary": "Response is invalid",
       "technicalSummary": "SCE_HTTP_ERROR_BAD_RESPONSE",
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Test your internet connection by going to Settings > Network > Test Internet Connection .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31453-6"
+          ]
+        },
+        {
+          "text": "Check whether PlayStation® is experiencing any service issues or ongoing maintenance.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31453-6"
+          ]
+        },
+        {
+          "text": "Turn off your router and modem, wait at least 5 minutes, then restart them.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31453-6"
+          ]
+        },
+        {
+          "text": "If possible, speak to your internet service provider about how to cancel the port filtering function on your router.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31453-6"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-nw-31453-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -46664,7 +48627,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -46817,7 +48780,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -47491,9 +49454,46 @@
       ],
       "consumerSummary": "The specified header field does not exist",
       "technicalSummary": "SCE_HTTP_ERROR_PARSE_HTTP_NOT_FOUND",
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check PlayStation® status page for server failure or maintenance.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31473-8"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console and connect to the Internet using a wired connection if possible.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31473-8"
+          ]
+        },
+        {
+          "text": "If you are using a wireless connection, try bringing your PS4® console closer to your router.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31473-8"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31473-8"
+          ]
+        },
+        {
+          "text": "If the issue persists, the line may be temporarily busy. Please try again later.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-31473-8"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-nw-31473-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -47507,7 +49507,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -50018,6 +52018,7 @@
       "troubleshooting": [],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-su-30645-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -50031,7 +52032,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -52607,7 +54608,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "accounts",
@@ -52641,9 +54642,25 @@
       ],
       "consumerSummary": "This PS4 console has been permanently banned from the PlayStation Network",
       "technicalSummary": "SCE_NP_WEBAPI_SERVER_ERROR_OAUTH_29_CONSOLE_HAS_BEEN_BANNED",
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "We may send an email to your sign-in ID if you've been temporarily suspended. Please check your email.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37338-4"
+          ]
+        },
+        {
+          "text": "Check the terms of service before accessing PlayStation again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37338-4"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-ws-37338-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -52657,7 +54674,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -52708,7 +54725,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "accounts",
@@ -52839,7 +54856,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -52873,9 +54890,25 @@
       ],
       "consumerSummary": "Connection to server failed",
       "technicalSummary": "SCE_NP_WEBAPI_SERVER_ERROR_HTTP_STATUS_CODE_504_GATEWAY_TIMEOUT",
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the status of the game server on the game publisher's website.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37505-0"
+          ]
+        },
+        {
+          "text": "Check the PlayStation® status page. If the servers are active, please use the PlayStation Repairs diagnostic tool below.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37505-0"
+          ]
+        }
+      ],
       "sourceIds": [
         "legacy-csv",
+        "official-detail-ws-37505-0",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -52889,7 +54922,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -53150,7 +55183,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -53223,7 +55256,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -53575,9 +55608,9 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [
-        "Destructive step listed — back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
       ],
       "topics": [
         "network",
@@ -54772,8 +56805,38 @@
       ],
       "consumerSummary": "Sony Pictures Core sign-in failure",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Sign in to Account Management .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-38495-9"
+          ]
+        },
+        {
+          "text": "Select Security from the sidebar.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-38495-9"
+          ]
+        },
+        {
+          "text": "Follow the on-screen instructions to complete the email authentication.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-38495-9"
+          ]
+        },
+        {
+          "text": "Sign in to Sony Pictures Core again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-38495-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ws-38495-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -54812,8 +56875,73 @@
       ],
       "consumerSummary": "Connection to PlayStation failed",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page for any server failures or maintenance.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console, connect to the internet using a wired connection if possible, and reconfigure the network settings.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "Try signing out and signing back in.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "When using a wireless connection, make sure that your PS4® console is as close as possible to your router. Otherwise, remove any items that could be blocking or interfering with the connection.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "Turn off your router and modem, wait at least 5 minutes, then restart them.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "Contact your internet service provider or network administrator to update your router's firmware.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "If possible, speak to your internet service provider about how to cancel the port filtering function on your router.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "Try manually setting up a static IP address by going to Settings > Network > Set Up Internet Connection .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        },
+        {
+          "text": "Start your PS4 console in Safe Mode, and then select Rebuild Database .",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-ce-33729-4"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-33729-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -54829,7 +56957,9 @@
       ],
       "status": "official",
       "lastVerified": "2026-12-10",
-      "notes": [],
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "network",
         "other"
@@ -54884,8 +57014,45 @@
       "mappings": [],
       "consumerSummary": "PlayStation Plus download failure",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-46332-8"
+          ]
+        },
+        {
+          "text": "Go to Settings > Account Management .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-46332-8"
+          ]
+        },
+        {
+          "text": "Select Restore Licenses .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-46332-8"
+          ]
+        },
+        {
+          "text": "Turn off your PS4® console and turn it on again after a few minutes.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-46332-8"
+          ]
+        },
+        {
+          "text": "If these steps don't solve the issue, please contact PlayStation Customer Support for further help and to give us more information, using the link below.",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-ws-46332-8"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ws-46332-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -54899,7 +57066,9 @@
       ],
       "status": "official",
       "lastVerified": "2026-12-10",
-      "notes": [],
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "applications",
         "other"
@@ -54922,8 +57091,38 @@
       ],
       "consumerSummary": "Game displays a padlock",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Turn off your PS4 console and disconnect the power cable from the power outlet.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-34958-9"
+          ]
+        },
+        {
+          "text": "After a few minutes, reconnect the power cable and turn on your PS4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-34958-9"
+          ]
+        },
+        {
+          "text": "Go to Settings > Account Management > Restore Licenses .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-34958-9"
+          ]
+        },
+        {
+          "text": "Select Restore .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-34958-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-34958-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -54964,6 +57163,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-e-8222d405",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55004,6 +57204,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-ce-46062-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55042,8 +57243,24 @@
       ],
       "consumerSummary": "Incorrect information entered",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Please try entering the information again.",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-np-46042-6"
+          ]
+        },
+        {
+          "text": "If you're still having issues, recover your account.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-46042-6"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-46042-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55059,7 +57276,9 @@
       ],
       "status": "official",
       "lastVerified": "2026-12-10",
-      "notes": [],
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "other"
       ]
@@ -55083,6 +57302,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-ws-45487-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55121,8 +57341,31 @@
       ],
       "consumerSummary": "Voucher region differs from account region",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Make sure you’ve entered the code correctly.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-45480-1"
+          ]
+        },
+        {
+          "text": "Check whether the code has expired. Some codes have an expiry date listed on the voucher.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-45480-1"
+          ]
+        },
+        {
+          "text": "Check whether the voucher has any use / age restrictions.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-45480-1"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ws-45480-1",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55202,8 +57445,24 @@
       ],
       "consumerSummary": "Incompatible Bluetooth device",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the Bluetooth version of your device.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-41521-3"
+          ]
+        },
+        {
+          "text": "Update your PS4® console system software to the latest version.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-41521-3"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-41521-3",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55243,6 +57502,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-wc-34731-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55361,8 +57621,45 @@
       ],
       "consumerSummary": "Account linking failed",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the status page of each service to see if there are network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37602-8"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37602-8"
+          ]
+        },
+        {
+          "text": "Unlink the account and link it again from Settings > Account Management > Link with Other Services .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37602-8"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37602-8"
+          ]
+        },
+        {
+          "text": "If you have another account that can be linked with PlayStation®, please check to see if that account can be linked without any issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37602-8"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-37602-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55603,6 +57900,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-ws-45479-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55641,8 +57939,52 @@
       ],
       "consumerSummary": "Online save data problem",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Sign in to PlayStation™Store , select your avatar, open Subscriptions Management and check that you're subscribed to PlayStation®Plus. You need to be subscribed to PlayStation Plus to use online storage.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31866-4"
+          ]
+        },
+        {
+          "text": "Restart your console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31866-4"
+          ]
+        },
+        {
+          "text": "Make sure that your online storage data doesn't exceed 100GB.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31866-4"
+          ]
+        },
+        {
+          "text": "Make sure that the number of saved data files in your online storage doesn't exceed 1000.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31866-4"
+          ]
+        },
+        {
+          "text": "Go to Settings > Account Management and sign out. Then sign in again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31866-4"
+          ]
+        },
+        {
+          "text": "Go to Settings > Account Management and select Activate as Your Primary PS4 .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31866-4"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-31866-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55683,6 +58025,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-ws-44949-0",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55720,8 +58063,38 @@
       ],
       "consumerSummary": "Possible service maintenance",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page for outages or maintenance.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-44369-6"
+          ]
+        },
+        {
+          "text": "Turn off your PlayStation®4 console, unplug it from the power outlet, and then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-44369-6"
+          ]
+        },
+        {
+          "text": "Go to Settings > Network > Test Internet Connection . Modify your network settings if necessary.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-44369-6"
+          ]
+        },
+        {
+          "text": "Turn off your router or modem, wait at least 5 minutes, and then turn it back on.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-44369-6"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ws-44369-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55760,8 +58133,38 @@
       ],
       "consumerSummary": "PlayStation connection error",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Try setting up your internet connection again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-42288-4"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, and then turn it back on.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-42288-4"
+          ]
+        },
+        {
+          "text": "Try updating your router's firmware. (For details on how to update, contact your router vendor.)",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-42288-4"
+          ]
+        },
+        {
+          "text": "Start your PlayStation®4 console in Safe Mode and select Rebuild Database .",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-ce-42288-4"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-42288-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -55777,7 +58180,9 @@
       ],
       "status": "official",
       "lastVerified": "2026-12-10",
-      "notes": [],
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "network",
         "other"
@@ -55802,6 +58207,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-np-41772-1",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56003,8 +58409,31 @@
       ],
       "consumerSummary": "Connection process with Bluetooth device cannot be started.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-30905-7"
+          ]
+        },
+        {
+          "text": "If your system software is not up to date, please update it to the latest version from Settings > System Software Update .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-30905-7"
+          ]
+        },
+        {
+          "text": "If there are any other Bluetooth devices near your PS4® console, please turn them off and try again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-30905-7"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-30905-7",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56018,7 +58447,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -56235,7 +58664,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -56353,7 +58782,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -56405,8 +58834,38 @@
       ],
       "consumerSummary": "There was a problem connecting to the network.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Sign out from Settings > Account Management and sign in again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33383-0"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33383-0"
+          ]
+        },
+        {
+          "text": "Turn off your router and modem, and wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33383-0"
+          ]
+        },
+        {
+          "text": "Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-33383-0"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-33383-0",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56420,7 +58879,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -56499,7 +58958,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -56684,8 +59143,38 @@
       "mappings": [],
       "consumerSummary": "Your PlayStation®4 console couldn’t download the game, as an identical file is already saved on your console.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Restart your PS4® console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34679-9"
+          ]
+        },
+        {
+          "text": "Back up your saved data by going to Settings > System > Back Up and Restore , and then select Back Up PS4 .",
+          "risk": "caution",
+          "sourceIds": [
+            "official-detail-ce-34679-9"
+          ]
+        },
+        {
+          "text": "Highlight the game on the home screen, press the OPTIONS button, and select Delete .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34679-9"
+          ]
+        },
+        {
+          "text": "Reinstall the game from a disc, or by downloading it to your Library .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34679-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-34679-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56697,7 +59186,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "applications",
@@ -56712,8 +59201,24 @@
       "mappings": [],
       "consumerSummary": "There may be an issue with your Hard Disc Drive (HDD).",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Restart your PS4® console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34697-9"
+          ]
+        },
+        {
+          "text": "If your HDD is a replacement, make sure it's compatible with your PS4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34697-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-34697-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56725,7 +59230,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -56740,8 +59245,45 @@
       "mappings": [],
       "consumerSummary": "Your PlayStation®4 console isn’t activated.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Visit the PlayStation® status page to check for maintenance or service issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34703-7"
+          ]
+        },
+        {
+          "text": "Make sure you’ve activated your PS4® console by going to Settings > Account Management > Activate as Your Primary PS4 .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34703-7"
+          ]
+        },
+        {
+          "text": "Restart your PS4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34703-7"
+          ]
+        },
+        {
+          "text": "Deactivate your PS4 console and activate it again from Settings > Account Management > Activate as Your Primary PS4 .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34703-7"
+          ]
+        },
+        {
+          "text": "Turn off your router and modem, wait at least 5 minutes, then restart them.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34703-7"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-34703-7",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56753,7 +59295,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -56776,8 +59318,31 @@
       ],
       "consumerSummary": "Your account for PlayStation® is having issues synchronising with your social media account.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page to see whether there are any service outages.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34719-4"
+          ]
+        },
+        {
+          "text": "Unlink your social media account and link it again from Settings > Account Management > Linked Services .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34719-4"
+          ]
+        },
+        {
+          "text": "Try linking another social media account if you have one.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-34719-4"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-34719-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56791,7 +59356,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "accounts",
@@ -56870,7 +59435,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -56885,8 +59450,24 @@
       "mappings": [],
       "consumerSummary": "You've been signed out as your account was used to sign in on another PlayStation®4 console.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Sign out of any other PS4 consoles.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-35285-3"
+          ]
+        },
+        {
+          "text": "If you can't access the other PS4 console, go to Account Management and select Sign Out on All Devices from the Security tab.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-35285-3"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-35285-3",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56898,7 +59479,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "accounts",
@@ -56927,7 +59508,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -56942,8 +59523,24 @@
       "mappings": [],
       "consumerSummary": "Your PlayStation®4 console can’t read the disc.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check whether your PS4® console can read other discs (game discs, DVDs, or Blu-ray discs).",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-35290-9"
+          ]
+        },
+        {
+          "text": "If only one disc has the problem, make sure it’s clean and free of fingerprints, smudges, or scratches. Clean the disc with a clean, soft, and lint-free cloth specifically for cleaning discs. Wipe from the center toward the edge of the disc to remove any dirt.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-35290-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-35290-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -56955,7 +59552,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -56984,7 +59581,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -57118,7 +59715,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -57188,8 +59785,31 @@
       "mappings": [],
       "consumerSummary": "Your PlayStation®4 console can’t read the disc.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Eject the disc from your PS4® console and check it for dirt or damage.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-35918-6"
+          ]
+        },
+        {
+          "text": "Test your PS4 console disc drive by inserting another PS4 console game disc, Blu-ray or DVD. If other discs are working, then the one you’re trying to play is faulty. Please visit the guide below for further troubleshooting.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-35918-6"
+          ]
+        },
+        {
+          "text": "If none of your game discs work after troubleshooting, please contact PlayStation Customer Support using the link below.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-35918-6"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-35918-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -57201,7 +59821,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -57273,6 +59893,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-ce-36418-2",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -57284,7 +59905,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -57300,6 +59921,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-ce-36420-5",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -57311,7 +59933,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -57428,7 +60050,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "applications",
@@ -57507,7 +60129,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -57570,8 +60192,52 @@
       ],
       "consumerSummary": "A content download failed on your PlayStation®4 console.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Select Notifications from the function screen.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-38605-2"
+          ]
+        },
+        {
+          "text": "Highlight the notification regarding the download, press the triangle button, and select Delete .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-38605-2"
+          ]
+        },
+        {
+          "text": "If you’re using extended storage, go to Settings > Devices > USB Storage Devices , choose the storage and select Stop Using This Extended Storage . Then, remove the extended storage device from your PS4® console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-38605-2"
+          ]
+        },
+        {
+          "text": "Reinstall the application from your Library .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-38605-2"
+          ]
+        },
+        {
+          "text": "Back up the data on your PS4 console.",
+          "risk": "caution",
+          "sourceIds": [
+            "official-detail-ce-38605-2"
+          ]
+        },
+        {
+          "text": "After completing the backup, go to Settings > Initialization > Initialize PS4 and follow the on-screen instructions.",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-ce-38605-2"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-38605-2",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -57585,8 +60251,10 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
-      "notes": [],
+      "lastVerified": "2026-12-10",
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "applications",
         "other"
@@ -57689,7 +60357,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -57779,7 +60447,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -57803,8 +60471,31 @@
       ],
       "consumerSummary": "PlayStation®4 console obtained an IP address but cannot connect to the Internet.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Confirm your network settings and try an internet connection test.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-39984-3"
+          ]
+        },
+        {
+          "text": "If you are using a Wi-Fi hotspot, you may need to log in to the hotspot network in order to connect to the Internet.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-39984-3"
+          ]
+        },
+        {
+          "text": "If you cannot open the PS4® console web browser, go to Settings > User's Guide and you will be able to see a log in screen for the wireless hotspot.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ce-39984-3"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ce-39984-3",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -57818,7 +60509,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -57862,6 +60553,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-ce-42747-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -57873,7 +60565,7 @@
         "official-ja-jp"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -57990,7 +60682,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -58030,7 +60722,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58169,9 +60861,9 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [
-        "Destructive step listed — back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
       ],
       "topics": [
         "network",
@@ -58250,7 +60942,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -58383,7 +61075,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58484,8 +61176,45 @@
       ],
       "consumerSummary": "An error occurred while connecting to PlayStation®.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Go to Settings > Account Management and sign out. Then sign in again.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31730-4"
+          ]
+        },
+        {
+          "text": "Turn off and unplug your console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31730-4"
+          ]
+        },
+        {
+          "text": "Wait 5 minutes, then plug the console back in and restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31730-4"
+          ]
+        },
+        {
+          "text": "Go to Settings > Application Saved Data Management and back up your console data.",
+          "risk": "caution",
+          "sourceIds": [
+            "official-detail-np-31730-4"
+          ]
+        },
+        {
+          "text": "Once you've created a backup, go to Settings > Initialization > Initialize PS4 .",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-np-31730-4"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-31730-4",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58499,8 +61228,10 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
-      "notes": [],
+      "lastVerified": "2026-12-10",
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "other"
       ]
@@ -58553,7 +61284,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58578,6 +61309,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-np-31928-3",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58591,7 +61323,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -58615,8 +61347,38 @@
       ],
       "consumerSummary": "Failed to connect to PlayStation®.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page to see if there are network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31971-1"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31971-1"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31971-1"
+          ]
+        },
+        {
+          "text": "This may be a temporary issue. Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31971-1"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-31971-1",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58630,7 +61392,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58653,8 +61415,38 @@
       ],
       "consumerSummary": "Failed to connect to PlayStation®.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page to see if there are network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31975-5"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31975-5"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31975-5"
+          ]
+        },
+        {
+          "text": "This may be a temporary issue. Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-31975-5"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-31975-5",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58668,7 +61460,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58693,6 +61485,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-np-31980-1",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58706,7 +61499,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58745,7 +61538,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58768,8 +61561,38 @@
       ],
       "consumerSummary": "There was an error connecting to the server.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page if there are any network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32167-9"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32167-9"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32167-9"
+          ]
+        },
+        {
+          "text": "There may be temporary network congestion. Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32167-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-32167-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58783,7 +61606,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -58807,8 +61630,38 @@
       ],
       "consumerSummary": "Failed to connect to PlayStation®.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page to see if there are any network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32224-3"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32224-3"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32224-3"
+          ]
+        },
+        {
+          "text": "This may be a temporary issue. Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32224-3"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-32224-3",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58822,7 +61675,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58883,8 +61736,45 @@
       ],
       "consumerSummary": "Failed to connect to PlayStation®.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32470-6"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32470-6"
+          ]
+        },
+        {
+          "text": "Try using a wired connection if possible.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32470-6"
+          ]
+        },
+        {
+          "text": "Check that the firmware of your router is up to date.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32470-6"
+          ]
+        },
+        {
+          "text": "Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-32470-6"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-32470-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58898,7 +61788,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -58960,8 +61850,31 @@
       ],
       "consumerSummary": "Failed to register an account.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page to see if there are any network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-34388-6"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-34388-6"
+          ]
+        },
+        {
+          "text": "This may be a temporary issue. Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-34388-6"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-34388-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -58975,7 +61888,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "accounts",
@@ -59015,7 +61928,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -59091,7 +62004,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59131,7 +62044,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59196,6 +62109,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-np-37521-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -59209,7 +62123,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59272,8 +62186,38 @@
       ],
       "consumerSummary": "Application error.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page to see if there are any network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37665-7"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37665-7"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37665-7"
+          ]
+        },
+        {
+          "text": "There may be temporary network congestion. Please try again after a while.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-37665-7"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-37665-7",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -59287,7 +62231,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "applications",
@@ -59366,7 +62310,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59445,7 +62389,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "applications",
@@ -59584,7 +62528,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59608,8 +62552,59 @@
       ],
       "consumerSummary": "There was an error connecting to the server.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page to see if there are network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-40833-8"
+          ]
+        },
+        {
+          "text": "If you are using a wireless connection, try bringing your PlayStation®4 console closer to your router and removing anything interrupting the connection between the devices.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-40833-8"
+          ]
+        },
+        {
+          "text": "Perform an Internet connection test from Network settings.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-40833-8"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-40833-8"
+          ]
+        },
+        {
+          "text": "Try using a wired internet connection if possible.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-40833-8"
+          ]
+        },
+        {
+          "text": "Update your router to the latest firmware. For details on how to update, please contact the manufacturer.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-40833-8"
+          ]
+        },
+        {
+          "text": "If possible, try opening the ports. TCP: 80, 443, 3478, 3479, 3480 and UDP: 3478, 3479, 49152 to 65535. For details on how to open ports, please contact your Internet Service Provider.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-np-40833-8"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-np-40833-8",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -59623,7 +62618,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59702,7 +62697,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59742,7 +62737,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59782,7 +62777,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -59845,8 +62840,52 @@
       ],
       "consumerSummary": "There was an error connecting to the network.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page to see if there are any network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-34345-9"
+          ]
+        },
+        {
+          "text": "Restart your PlayStation®4 console.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-34345-9"
+          ]
+        },
+        {
+          "text": "Perform an internet connection test by selecting Settings > Network > Test Internet Connection .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-34345-9"
+          ]
+        },
+        {
+          "text": "If possible, try connecting to the internet using a wired connection.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-34345-9"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-34345-9"
+          ]
+        },
+        {
+          "text": "Update your router to the latest firmware. For details, please contact the manufacturer.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-nw-34345-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-nw-34345-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -59860,7 +62899,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -60002,6 +63041,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-su-30677-3",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60015,7 +63055,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -60157,6 +63197,7 @@
       "technicalSummary": null,
       "troubleshooting": [],
       "sourceIds": [
+        "official-detail-wc-34736-3",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60170,7 +63211,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -60194,8 +63235,38 @@
       ],
       "consumerSummary": "Your credit card information is invalid.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Make sure the card holder name, card number, CVV code (last three digits on the signature strip), expiry date and billing address are correct, and match the details linked to your credit/debit card account.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-34891-5"
+          ]
+        },
+        {
+          "text": "Make sure your address matches exactly with the address that your card issuer has on their system, including all and any abbreviations.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-34891-5"
+          ]
+        },
+        {
+          "text": "Make sure you’re using a card that has a street address. For example, do not use a PO Box or BFPO address.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-34891-5"
+          ]
+        },
+        {
+          "text": "If your details include any special characters like asterisks (*), hyphens (-), apostrophes (') or slashes (/), don’t include them. Make sure you also change any non-Latin characters to their Latin alphabet equivalent.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-34891-5"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-wc-34891-5",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60209,7 +63280,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -60233,8 +63304,31 @@
       ],
       "consumerSummary": "A server communication error has occurred.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation status page for server failures or maintenance.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-36551-0"
+          ]
+        },
+        {
+          "text": "If this error occurs when registering payment information, please try using a device other than a PlayStation®4 console.",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-wc-36551-0"
+          ]
+        },
+        {
+          "text": "This may be a temporary issue. Please try again later.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-36551-0"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-wc-36551-0",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60248,8 +63342,10 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
-      "notes": [],
+      "lastVerified": "2026-12-10",
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "network",
         "other"
@@ -60459,7 +63555,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other"
@@ -60527,7 +63623,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -60551,8 +63647,24 @@
       ],
       "consumerSummary": "The voucher code you have entered is invalid or has not become available yet.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Make sure that the code is entered correctly.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-40372-6"
+          ]
+        },
+        {
+          "text": "Check if the code's date is valid, and also check if the voucher has any restrictions of usage.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-40372-6"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-wc-40372-6",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60566,7 +63678,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -60645,7 +63757,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -60762,7 +63874,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",
@@ -60786,8 +63898,24 @@
       ],
       "consumerSummary": "The transaction requires a payment method to be completed.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Go to PlayStation Store > Payment Methods .",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-41705-7"
+          ]
+        },
+        {
+          "text": "Add a valid payment method to your account.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-wc-41705-7"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-wc-41705-7",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60801,7 +63929,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "other",
@@ -60870,7 +63998,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "accounts",
@@ -60894,8 +64022,45 @@
       ],
       "consumerSummary": "Could not connect to the server.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page to see if there are network issues.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37397-9"
+          ]
+        },
+        {
+          "text": "If there are no PlayStation issues and you receive this error, your IP address has been blocked for activity that violates the PlayStation Terms of Service and User Agreement.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37397-9"
+          ]
+        },
+        {
+          "text": "The activity may have been caused by a virus on a device connected to your home network. Please perform a virus scan on all connected devices.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37397-9"
+          ]
+        },
+        {
+          "text": "If you need more information, please contact your Internet Service Provider (ISP). More information has already been provided to your ISP.",
+          "risk": "destructive",
+          "sourceIds": [
+            "official-detail-ws-37397-9"
+          ]
+        },
+        {
+          "text": "Once the matter is resolved, the IP assigned to you will be automatically unblocked.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37397-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ws-37397-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60909,8 +64074,10 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
-      "notes": [],
+      "lastVerified": "2026-12-10",
+      "notes": [
+        "Destructive step listed. Back up your data first. Sony Safe Mode guide: https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/"
+      ],
       "topics": [
         "network",
         "other"
@@ -60933,8 +64100,31 @@
       ],
       "consumerSummary": "Failed to connect to the server.",
       "technicalSummary": null,
-      "troubleshooting": [],
+      "troubleshooting": [
+        {
+          "text": "Check the PlayStation® status page.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37469-9"
+          ]
+        },
+        {
+          "text": "Turn off your router, wait at least 5 minutes, then restart it.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37469-9"
+          ]
+        },
+        {
+          "text": "Please try again later.",
+          "risk": "normal",
+          "sourceIds": [
+            "official-detail-ws-37469-9"
+          ]
+        }
+      ],
       "sourceIds": [
+        "official-detail-ws-37469-9",
         "official-en-au",
         "official-en-ca",
         "official-en-gb",
@@ -60948,7 +64138,7 @@
         "wiki-Error_Codes-oldid-296511"
       ],
       "status": "official",
-      "lastVerified": null,
+      "lastVerified": "2026-12-10",
       "notes": [],
       "topics": [
         "network",

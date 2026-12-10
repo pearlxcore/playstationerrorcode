@@ -497,7 +497,7 @@ function renderDetailContent(rec, container) {
     container.appendChild(sec);
   }
 
-  const issue = el("p", "detail-facility");
+  const issue = el("p", "detail-facility detail-issue");
   const a = el("a", null, "Suggest a correction on GitHub");
   a.href = "https://github.com/pearlxcore/ps4errorcode/issues/new";
   a.rel = "noopener";
