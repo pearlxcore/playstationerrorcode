@@ -1,4 +1,4 @@
-"""build.py — deterministic site build.
+"""build.py: deterministic site build.
 
   python tools/build.py
 

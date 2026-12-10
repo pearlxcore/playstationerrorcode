@@ -44,15 +44,17 @@ async function openDetail(page, code) {
 
   // 1. boot
   await page.goto(BASE, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelector("#code-count").textContent !== "—", { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#code-count").textContent.trim() !== "", { timeout: 15000 });
   const boot = await page.evaluate(() => ({
     count: document.querySelector("#code-count").textContent,
     snapshot: document.querySelector("#snapshot-date").textContent,
-    chips: document.querySelectorAll("#popular-chips .chip").length,
+    addLink: document.querySelector("a[href*='issues/new']")?.getAttribute("href") || null,
+    chips: document.querySelectorAll(".chip").length,
   }));
   ok("boot: code count populated", /^\d+$/.test(boot.count), boot.count);
-  ok("boot: snapshot date", boot.snapshot !== "—" && boot.snapshot !== "unknown", boot.snapshot);
-  ok("boot: popular chips", boot.chips >= 4, boot.chips);
+  ok("boot: snapshot date", boot.snapshot.trim() !== "" && boot.snapshot !== "unknown", boot.snapshot);
+  ok("boot: add-code GitHub link", Boolean(boot.addLink && boot.addLink.includes("github.com")), boot.addLink);
+  ok("boot: popular chips removed", boot.chips === 0, boot.chips);
 
   // 2. exact code search
   let r = await search(page, "CE-34878-0");
@@ -100,7 +102,7 @@ async function openDetail(page, code) {
   ok("detail has sources", /Sources/.test(d.text) && /playstation\.com/.test(d.text));
   ok("URL carries code", d.url.includes("code=CE-34878-0"), d.url);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
   const afterReload = await page.evaluate(() => ({
     detailVisible: Boolean(document.querySelector(".result-row.expanded")),
     urlHasCode: location.search.includes("code=CE-34878-0"),
@@ -187,7 +189,7 @@ async function openDetail(page, code) {
   const mpage = await mctx.newPage();
   mpage.on("pageerror", (e) => consoleErrors.push("mobile: " + e));
   await mpage.goto(BASE, { waitUntil: "domcontentloaded" });
-  await mpage.waitForFunction(() => document.querySelector("#code-count").textContent !== "—", { timeout: 15000 });
+  await mpage.waitForFunction(() => document.querySelector("#code-count").textContent.trim() !== "", { timeout: 15000 });
   const overflow = await mpage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   ok("mobile 375: no horizontal overflow", !overflow);
   const tapTarget = await mpage.evaluate(() => {
@@ -203,8 +205,8 @@ async function openDetail(page, code) {
   const rctx = await browser.newContext({ viewport: { width: 1024, height: 800 }, reducedMotion: "reduce" });
   const rpage = await rctx.newPage();
   await rpage.goto(BASE, { waitUntil: "domcontentloaded" });
-  await rpage.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
-  const dur = await rpage.evaluate(() => getComputedStyle(document.querySelector(".chip")).transitionDuration);
+  await rpage.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
+  const dur = await rpage.evaluate(() => getComputedStyle(document.querySelector(".result-row")).transitionDuration);
   ok("reduced motion honoured", parseFloat(dur) <= 0.01, dur);
 
   // 18. error + retry state
@@ -216,7 +218,7 @@ async function openDetail(page, code) {
   ok("fetch failure shows retry UI", true);
   await epage.unroute("**/data/errors.json");
   await epage.click(".state-card button");
-  await epage.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
+  await epage.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
   ok("retry recovers", true);
 
   // summary

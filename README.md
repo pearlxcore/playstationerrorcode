@@ -6,8 +6,7 @@ steps with risk levels.
 
 Live site: https://pearlxcore.github.io/ps4errorcode/
 
-Independent community project by [pearlxcore](https://github.com/pearlxcore) —
-not affiliated with Sony Interactive Entertainment.
+Independent community project by [pearlxcore](https://github.com/pearlxcore) - not affiliated with Sony Interactive Entertainment.
 
 ## What's inside
 
@@ -52,17 +51,17 @@ cd tests; npm install; npx playwright install chromium; cd ..
 node tests/site.test.js http://127.0.0.1:8123/ps4errorcode/
 ```
 
-CI (GitHub Actions) runs both jobs on push/PR — see `.github/workflows/ci.yml`.
+CI (GitHub Actions) runs both jobs on push/PR - see `.github/workflows/ci.yml`.
 
 ## Refreshing the data
 
 Source priority order:
 
-1. **Official Sony** — regional PS4 error-code indexes
+1. **Official Sony** - regional PS4 error-code indexes
    (`https://www.playstation.com/{region}/support/error-codes/ps4/`), per-code
    detail pages, Safe Mode / system software guides.
-2. **psdevwiki** — `Error_Codes` (macro names + hex values, GFDL 1.2).
-3. **Legacy CSV** — preserved verbatim; unconfirmed rows stay labelled *Legacy*.
+2. **psdevwiki** - `Error_Codes` (macro names + hex values, GFDL 1.2).
+3. **Legacy CSV** - preserved verbatim; unconfirmed rows stay labelled *Legacy*.
 
 Workflow:
 
@@ -88,7 +87,7 @@ marked; snapshots and hashes live in `research/snapshots/manifest*.json`.
 
 ## Deployment
 
-Static GitHub Pages — no build step required at deploy time because `data/`
+Static GitHub Pages - no build step required at deploy time because `data/`
 and `Error_Code.csv` are committed build artifacts:
 
 1. Merge the `modernize-v2` branch (after owner approval).

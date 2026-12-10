@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PS4 Error Code Database — diagnostic reference</title>
+  <title>PS4 Error Code Database: diagnostic reference</title>
   <meta name="description" content="Searchable database of PlayStation 4 error codes: plain-English meanings, technical macro and hex mappings, and verified troubleshooting steps." />
   <link rel="canonical" href="https://pearlxcore.github.io/ps4errorcode/" />
   <meta property="og:title" content="PS4 Error Code Database" />
@@ -41,9 +41,9 @@
 
   <main id="app">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">PS4 error codes, explained</h1>
+      <h1 id="hero-title">PS4 error codes</h1>
       <p class="tagline">
-        Search a code exactly as the console shows it — or by macro name, hex value or
+        Search a code exactly as the console shows it, or by macro name, hex value or
         symptom. Every entry lists what is known, where it came from, and what to try first.
       </p>
 
@@ -62,12 +62,16 @@
       </p>
 
       <p class="meta-line">
-        <span><strong id="code-count">—</strong> unique codes</span>
-        <span>Data snapshot: <strong id="snapshot-date">—</strong></span>
+        <span><strong id="code-count"></strong> unique codes</span>
+        <span>Data snapshot: <strong id="snapshot-date"></strong></span>
         <span><a href="data/errors.json" download>JSON export</a> · <a href="Error_Code.csv" download>CSV export</a></span>
       </p>
 
-      <div class="chips" id="popular-chips" role="group" aria-label="Popular verified examples"></div>
+      <p class="meta-line">
+        <span>Missing a code or a fix?
+          <a href="https://github.com/pearlxcore/ps4errorcode/issues/new?title=New%20error%20code%3A%20">Add it on GitHub</a>
+        </span>
+      </p>
 
       <details class="help-block">
         <summary>How PS4 error codes are structured</summary>
@@ -77,7 +81,7 @@
           a five-digit serial number, and a check digit. Some PSN errors instead appear as
           hexadecimal codes such as <code>E-8222D405</code>.</p>
           <ul>
-            <li>Search with or without hyphens — <code>CE-34878-0</code> and <code>ce348780</code> both work.</li>
+            <li>Search with or without hyphens: <code>CE-34878-0</code> and <code>ce348780</code> both work.</li>
             <li>Macro names like <code>SCE_KERNEL_ERROR_EAGAIN</code> and hex values with or without <code>0x</code> are searchable.</li>
             <li>One code can have several macro aliases (for example CE-30035-1 is both EAGAIN and EWOULDBLOCK).</li>
             <li>A hex value can map to more than one code, so hex is a hint, never a unique key.</li>

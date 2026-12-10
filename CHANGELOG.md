@@ -26,6 +26,9 @@
 - Results are an accordion: clicking a row expands the detail **in place**
   (no page jump), with a Collapse button back to a single row; user-initiated
   expansion pushes a history entry so Back returns to the collapsed list.
+- Owner polish pass: em/en dashes removed from all site copy and generated
+  notes; hero retitled "PS4 error codes"; popular chips removed; added an
+  "Add it on GitHub" link (prefilled new-issue URL) for submitting new codes.
 - Dark graphite default + light theme (system preference, persisted toggle).
 - Instant search over exact codes, hyphen-less/lowercase/Unicode-dash variants,
   partial prefixes, macro names, hex values (± `0x`) and description keywords;

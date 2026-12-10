@@ -1,4 +1,4 @@
-"""prepare_db.py — deterministic merge/coverage helper for the PS4 error-code DB.
+"""prepare_db.py: deterministic merge/coverage helper for the PS4 error-code DB.
 
 Usage:
   python tools/prepare_db.py <Error_Code.csv> --out <dir> [--scan-dir <snapshots>] [--seed <seed.json>]
@@ -317,7 +317,7 @@ def build_canonical(legacy_records, seed, official_by_region, wiki_by_file, offi
             if note not in e["notes"]:
                 e["notes"].append(note)
         if any(s["risk"] == "destructive" for s in e["troubleshooting"]):
-            note = ("Destructive step listed — back up your data first. Sony Safe Mode guide: "
+            note = ("Destructive step listed. Back up your data first. Sony Safe Mode guide: "
                     "https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/")
             if note not in e["notes"]:
                 e["notes"].append(note)

@@ -1,4 +1,4 @@
-"""Unit tests for prepare_db.py — fixtures plus real-snapshot checks.
+"""Unit tests for prepare_db.py: fixtures plus real-snapshot checks.
 
 Run: python -m unittest -v tools.test_prepare_db   (from repo root)
    or: python -m unittest -v test_prepare_db      (from tools/)

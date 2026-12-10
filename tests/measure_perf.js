@@ -20,7 +20,7 @@ const root = path.join(__dirname, "..");
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   await page.goto(BASE, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—");
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
 
   const latencies = await page.evaluate(async () => {
     const queries = ["CE-34878-0", "ce348780", "EAGAIN", "0x80BA000C", "trophy", "SU-", "NW-31", "e-8222d405", "wc-403", "np-36006"];

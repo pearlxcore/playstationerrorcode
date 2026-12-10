@@ -1,4 +1,4 @@
-/* PS4 Error Code Database v2 — vanilla ES module app.
+/* PS4 Error Code Database v2. Vanilla ES module app.
    No dependencies. All database text rendered via textContent / safe DOM ops.
    Results are an accordion: clicking a row expands detail in place. */
 
@@ -9,7 +9,7 @@ const els = {
   clearSearch: $("#clear-search"),
   codeCount: $("#code-count"),
   snapshotDate: $("#snapshot-date"),
-  chips: $("#popular-chips"),
+
   facility: $("#filter-facility"),
   topic: $("#filter-topic"),
   status: $("#filter-status"),
@@ -25,7 +25,6 @@ const els = {
 };
 
 const BATCH = 40;
-const POPULAR = ["CE-34878-0", "NW-31201-7", "CE-30005-8", "SU-42118-6", "NP-36006-5", "WS-37504-9"];
 
 let DB = null;            // { meta, sources, errors }
 let INDEX = [];           // per-record search index entries
@@ -262,7 +261,7 @@ function resultRow(rec) {
   const mid = el("div");
   const summary = el("div", "summary");
   if (rec.consumerSummary) appendHighlighted(summary, rec.consumerSummary, state.query);
-  else summary.textContent = "—";
+  else summary.textContent = "No summary recorded";
   mid.appendChild(summary);
   const macro = (rec.mappings || []).map((m) => m.macro).filter(Boolean)[0];
   if (macro) {
@@ -333,7 +332,7 @@ function expandRow(row, rec, { push = true } = {}) {
   });
 }
 
-/* Expand by code: works for deep links, chips and related-code chips.
+/* Expand by code: works for deep links and related-code chips.
    If the row is not currently rendered, search for the exact code first. */
 function expandByCode(code, { push = false } = {}) {
   const norm = normCode(code);
@@ -415,7 +414,7 @@ function renderDetailContent(rec, container) {
     }
     for (const m of rows) {
       const tr = el("tr");
-      tr.appendChild(el("td", null, m.macro || "—"));
+      tr.appendChild(el("td", null, m.macro || "no macro"));
       const hexTd = el("td");
       if (m.hex) {
         const hexBtn = el("button", "copy-mini", m.hex);
@@ -423,7 +422,7 @@ function renderDetailContent(rec, container) {
         hexBtn.title = "Copy hex value";
         hexBtn.addEventListener("click", () => copyText(m.hex).then((ok) => flashCopied(hexBtn, ok)));
         hexTd.appendChild(hexBtn);
-      } else hexTd.textContent = "—";
+      } else hexTd.textContent = "no hex";
       tr.appendChild(hexTd);
       tr.appendChild(el("td", null, (m.sourceIds || []).join(", ")));
       tbody.appendChild(tr);
@@ -448,7 +447,7 @@ function renderDetailContent(rec, container) {
       body.appendChild(el("p", null, step.text));
       const risk = step.risk || "normal";
       if (risk !== "normal") {
-        body.appendChild(el("span", `risk ${risk}`, risk === "destructive" ? "Destructive — back up first" : "Caution"));
+        body.appendChild(el("span", `risk ${risk}`, risk === "destructive" ? "Destructive: back up first" : "Caution"));
       }
       item.appendChild(body);
       list.appendChild(item);
@@ -643,22 +642,6 @@ function fillFilterOptions() {
   for (const t of topics) els.topic.appendChild(new Option(t, t));
 }
 
-function renderChips() {
-  for (const code of POPULAR) {
-    if (!BY_CODE.has(normCode(code))) continue;
-    const chip = el("button", "chip", code);
-    chip.type = "button";
-    chip.addEventListener("click", () => {
-      els.search.value = code;
-      state.query = code;
-      els.clearSearch.hidden = false;
-      refresh();
-      expandByCode(code);
-    });
-    els.chips.appendChild(chip);
-  }
-}
-
 function showError(message, retry) {
   els.resultCount.textContent = "";
   const card = el("div", "state-card");
@@ -685,7 +668,6 @@ async function loadData(attempt = 1) {
     els.codeCount.textContent = String(DB.meta?.counts?.records ?? DB.errors.length);
     els.snapshotDate.textContent = DB.meta?.generatedOn ?? "unknown";
     fillFilterOptions();
-    renderChips();
     readUrlState();
     refresh({ pushUrl: false });
     // Deep links keep ?code= in the URL but do not auto-expand on load;

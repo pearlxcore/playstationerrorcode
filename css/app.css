@@ -1,4 +1,4 @@
-/* PS4 Error Code Database v2 — design tokens + components.
+/* PS4 Error Code Database v2: design tokens + components.
    Dark graphite/navy default, PlayStation-inspired blue accent, light theme support. */
 
 :root {
@@ -273,13 +273,6 @@ kbd.hint {
 }
 
 .meta-line strong { color: var(--text-dim); font-weight: 600; }
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
 
 .chip {
   display: inline-flex;
