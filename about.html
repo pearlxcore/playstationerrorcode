@@ -39,72 +39,97 @@
     <article class="prose">
       <h1>About this database</h1>
       <p>
-        An independent, community-maintained diagnostic reference for PlayStation&nbsp;4 error
-        codes. It is not affiliated with Sony Interactive Entertainment, uses no official Sony
-        logo, and makes no claim to list every PS4 error that exists worldwide.
+        The PS4 Error Code Database is an independent, community-driven reference designed to
+        help PlayStation&nbsp;4 users, developers and repair technicians identify, understand
+        and troubleshoot error codes.
+      </p>
+      <p>
+        The project brings together error descriptions, troubleshooting guidance, technical
+        identifiers and hexadecimal mappings in a single, searchable platform.
       </p>
 
-      <h2>Where the data comes from</h2>
+      <h2>Data sources</h2>
+      <p>The database combines information from multiple PlayStation resources:</p>
       <ul>
         <li>
-          <strong>Official Sony support pages</strong>: the PS4 error-code index and per-code
-          detail pages from <a href="https://www.playstation.com/en-us/support/error-codes/ps4/" rel="noopener">playstation.com</a>,
-          plus the Safe Mode and system software guides.
+          <strong>PlayStation Support:</strong> error-code documentation, troubleshooting
+          instructions, system software information and console support guides.
         </li>
         <li>
-          <strong>PSGenieDev / PS4 Developer Wiki</strong>: the
-          <a href="https://www.psdevwiki.com/ps4/Error_Codes" rel="noopener">Error_Codes</a> page,
-          which documents kernel, SDK and web-API codes with macro names and hex values.
+          <strong>PS4 Developer Wiki:</strong> technical documentation, system and kernel
+          errors, SDK macro names and hexadecimal return codes.
         </li>
         <li>
-          <strong>Community Database</strong>: the original 2015-era table shipped with this
-          repository (psdevwiki-derived), preserved row-for-row. Its entries keep their
-          original provenance even where nothing newer confirms them.
+          <strong>Community Database:</strong> error-code information collected and maintained
+          through the original project and its subsequent updates.
         </li>
       </ul>
-
-      <h2>How entries are built</h2>
       <p>
-        Every published entry needs at least one recorded source. Codes are normalised for
-        matching only (case, Unicode dashes); original values are retained as evidence.
-        A code can carry several macro aliases and hex mappings, and a hex value can map to
-        more than one code: hex is a hint, never a unique key. Conflicts between sources are
-        kept and flagged, not silently merged. Consumer symptoms are separated from technical
-        meaning, and troubleshooting steps carry a risk level: anything destructive
-        (initialize, rebuild database, local-user deletion) is marked and preceded by a backup step.
-      </p>
-      <p>
-        Data is rebuilt by a deterministic script (<code>tools/prepare_db.py</code>) from cached
-        source snapshots; the same inputs always produce the same database, and automated tests
-        guard CSV quoting, tail repairs, alias retention and normalization rules.
+        Information from these sources is consolidated into a unified database, with source
+        references provided where available.
       </p>
 
-      <h2>Licenses &amp; attribution</h2>
+      <h2>Database and methodology</h2>
+      <p>The database is structured to support both general troubleshooting and advanced technical investigation.</p>
+      <p>Entries may include:</p>
+      <ul>
+        <li>Error codes and descriptions.</li>
+        <li>Error families and functional categories.</li>
+        <li>Technical explanations.</li>
+        <li>SDK macro names and aliases.</li>
+        <li>Hexadecimal return codes.</li>
+        <li>Troubleshooting instructions.</li>
+        <li>Related error codes.</li>
+        <li>Source references.</li>
+      </ul>
       <p>
-        The original table in this repository was sourced from
-        <a href="https://www.psdevwiki.com/ps4/Error_Codes" rel="noopener">psdevwiki.com</a> and is
-        kept with its credits. The PS4 Developer Wiki publishes under the
+        Some error codes may have multiple technical mappings or descriptions depending on their
+        context. These associations are preserved to provide a more comprehensive reference.
+      </p>
+      <p>
+        The database is maintained through automated data processing and validation tools to
+        improve consistency, accuracy and coverage.
+      </p>
+
+      <h2>Troubleshooting guidance</h2>
+      <p>
+        Troubleshooting instructions are intended to help users identify possible causes and
+        resolve common PlayStation&nbsp;4 issues.
+      </p>
+      <p>An error code may have multiple causes and does not necessarily indicate a specific hardware failure.</p>
+      <p>
+        Where applicable, troubleshooting steps are arranged from basic checks to more advanced
+        procedures. Users should back up important data before performing operations that may
+        result in data loss.
+      </p>
+
+      <h2>Attribution and licensing</h2>
+      <p>
+        This project acknowledges the documentation and contributions of PlayStation Support,
+        PS4 Developer Wiki and the wider PlayStation development and repair community.
+      </p>
+      <p>
+        Content derived from third-party resources remains subject to its respective licensing
+        terms. The PS4 Developer Wiki publishes its content under the
         <a href="https://www.gnu.org/licenses/fdl-1.2.html" rel="noopener">GNU Free Documentation
-        License 1.2</a> unless a page says otherwise; derived identifiers (codes, macro names,
-        hex values) are factual data, and wiki prose is summarised rather than copied. Official
-        Sony pages are quoted or summarised with links, not redeployed wholesale. This project's
-        own code and design are provided as-is for repair and reference use.
+        License 1.2</a> unless otherwise specified.
       </p>
-
-      <h2>Scope limits</h2>
-      <ul>
-        <li>Coverage is reported against the snapshots actually captured on the data-snapshot date, not an invented “100%”.</li>
-        <li>Hardware/service-manual codes live in a separate namespace and are not mixed into consumer codes.</li>
-        <li>Some remedies from the original table are obsolete or overly prescriptive; they are archived, not presented as recommendations.</li>
-        <li>One error code rarely proves a single failed component: treat steps as ordered hypotheses, not diagnoses.</li>
-      </ul>
-
-      <h2>Corrections</h2>
       <p>
-        Spotted something wrong, missing, or brand new? Open an issue on
-        <a href="https://github.com/pearlxcore/ps4errorcode/issues/new?title=New%20error%20code%3A%20">GitHub</a>:
-        the database, its sources and its tests are all in the repository.
+        PlayStation and associated trademarks belong to their respective owners. This project is
+        independent and is not affiliated with or endorsed by Sony Interactive Entertainment.
       </p>
+
+      <h2>Contributing</h2>
+      <p>Community contributions are welcome.</p>
+      <p>
+        If you discover a missing error code, incorrect information, additional technical details
+        or an improved troubleshooting method, you can contribute through the project's
+        <a href="https://github.com/pearlxcore/ps4errorcode" rel="noopener">GitHub repository</a>.
+      </p>
+      <p>
+        Every contribution helps improve the accuracy, coverage and usefulness of this database.
+      </p>
+      <p><strong>Created and maintained by pearlxcore.</strong></p>
     </article>
   </main>
 
