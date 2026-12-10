@@ -243,6 +243,29 @@ async function openDetail(page, code) {
   await page.click(".pill .pill-remove");
   await page.waitForTimeout(300);
 
+  // first option toggles on AND off with real mouse clicks (chips must not
+  // intercept clicks over the open panel)
+  await page.click("#multi-toggle-family");
+  await page.waitForSelector("#multi-panel-family .multi-option", { timeout: 5000 });
+  const firstBox = await page.evaluate(() => {
+    const label = document.querySelector('#multi-panel-family input[value="CD"]').closest("label");
+    const r = label.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  await page.mouse.click(firstBox.x, firstBox.y);
+  await page.waitForTimeout(300);
+  const firstOn = await page.evaluate(() => document.querySelector('#multi-panel-family input[value="CD"]').checked);
+  ok("first option checks with a real click", firstOn === true, firstOn);
+  await page.mouse.click(firstBox.x, firstBox.y);
+  await page.waitForTimeout(300);
+  const firstOff = await page.evaluate(() => ({
+    checked: document.querySelector('#multi-panel-family input[value="CD"]').checked,
+    result: document.querySelector("#result-count").textContent,
+  }));
+  ok("first option unchecks with a real click", firstOff.checked === false && firstOff.result.startsWith("4139"), firstOff);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+
   // clear all filters
   await page.click("#clear-filters");
   await page.waitForTimeout(300);

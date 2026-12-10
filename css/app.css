@@ -452,7 +452,7 @@ kbd.hint {
 
 .multi-panel {
   position: absolute;
-  z-index: 30;
+  z-index: 40; /* above the active-filter chip row so chips never block options */
   top: calc(100% + 6px);
   left: 0;
   width: min(340px, 84vw);

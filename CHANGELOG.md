@@ -99,6 +99,9 @@
 - Deep-linked or related-selected codes are pinned to the top of the result
   list when an active filter would otherwise hide them, so their detail
   always opens without manually removing filters.
+- Fixed: the active-filter chip row overlapped the open dropdown panel and
+  intercepted clicks on the first option (options could be checked but not
+  unchecked). The panel now stacks above the chip row.
 
 ### Performance (measured, not assumed)
 - `tests/measure_perf.js` now measures filter interactions on the full
