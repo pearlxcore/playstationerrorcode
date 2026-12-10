@@ -379,7 +379,9 @@ kbd.hint {
   border-radius: var(--radius);
 }
 
-.filters label {
+/* Only the bar's own top-level labels; the check control and the option
+   rows (.multi-option labels nested inside .multi) keep their own styling. */
+.filters > label:not(.check-control) {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -431,6 +433,8 @@ kbd.hint {
 .multi-value { font-weight: 600; }
 .multi-value.has-value { color: var(--accent-strong); }
 .multi-caret { color: var(--text-faint); font-size: 0.72rem; }
+
+.more-count[hidden] { display: none; }
 
 .more-count {
   display: inline-flex;
@@ -1022,8 +1026,7 @@ kbd.hint {
   }
   .result-row .badges { justify-content: flex-start; }
   .detail-actions { margin-left: 0; width: 100%; }
-  .filters label { flex: 1 1 45%; }
-  .filters select { max-width: none; width: 100%; }
+  .filters > label:not(.check-control) { flex: 1 1 45%; }
   .filter-primary { flex-direction: column; align-items: stretch; }
   .filter-primary .multi-toggle,
   .filter-primary .multi { width: 100%; }

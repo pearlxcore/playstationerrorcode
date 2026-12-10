@@ -232,7 +232,7 @@ function groupLabel(key, value) {
   if (g.labels && g.labels[value]) return g.labels[value];
   if (g.vocab === "families") {
     const fam = (DB?.meta?.vocabularies?.families || []).find((f) => f.id === value);
-    if (fam) return `${fam.id} — ${fam.label}`;
+    if (fam) return `${fam.id} (${fam.label})`;
   }
   return value;
 }

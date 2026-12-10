@@ -1,7 +1,7 @@
 {
   "meta": {
     "generatedBy": "tools/prepare_db.py",
-    "generatedOn": "2026-12-10",
+    "generatedOn": "2026-12-11",
     "legacySha256": "DCDA240CD0CEF9FA794989B8A0076964F113D0C1ED46BD345B3CBBF379E175A9",
     "vocabularies": {
       "families": [
@@ -2021,7 +2021,7 @@
       "id": "verified-seed",
       "type": "verified-seed",
       "url": null,
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "note": "Research-pack verified seed (30 codes)."
     }
   ],
