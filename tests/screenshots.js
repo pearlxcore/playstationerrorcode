@@ -21,9 +21,9 @@ const OUT = path.join(__dirname, "..", "reports");
 
   await p.evaluate(() => {
     const row = [...document.querySelectorAll(".result-row")].find((r) => r.querySelector(".code").textContent.trim() === "CE-34878-0");
-    if (row) row.click();
+    if (row) row.querySelector(".result-row-head").click();
   });
-  await p.waitForSelector("#detail:not([hidden])");
+  await p.waitForSelector(".result-row.expanded");
   await p.waitForTimeout(400);
   await p.screenshot({ path: path.join(OUT, "final-desktop-detail.png"), fullPage: false });
 
@@ -42,9 +42,9 @@ const OUT = path.join(__dirname, "..", "reports");
   await mp.waitForTimeout(400);
   await mp.evaluate(() => {
     const row = [...document.querySelectorAll(".result-row")].find((r) => r.querySelector(".code").textContent.trim() === "CE-34878-0");
-    if (row) row.click();
+    if (row) row.querySelector(".result-row-head").click();
   });
-  await mp.waitForSelector("#detail:not([hidden])");
+  await mp.waitForSelector(".result-row.expanded");
   await mp.waitForTimeout(400);
   await mp.screenshot({ path: path.join(OUT, "final-mobile-detail.png") });
 

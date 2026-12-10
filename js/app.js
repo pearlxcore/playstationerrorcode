@@ -1,5 +1,6 @@
 /* PS4 Error Code Database v2 — vanilla ES module app.
-   No dependencies. All database text rendered via textContent / safe DOM ops. */
+   No dependencies. All database text rendered via textContent / safe DOM ops.
+   Results are an accordion: clicking a row expands detail in place. */
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -19,7 +20,6 @@ const els = {
   sort: $("#sort-select"),
   results: $("#results"),
   loadMore: $("#load-more"),
-  detail: $("#detail"),
   resultsSection: $("#results-section"),
   themeToggle: $("#theme-toggle"),
 };
@@ -44,10 +44,6 @@ function normCode(code) {
 
 function stripSep(text) {
   return text.replace(DASHES, "-").replace(/[-\s]/g, "");
-}
-
-function esc(text) {
-  return String(text ?? "");
 }
 
 function el(tag, cls, text) {
@@ -147,12 +143,6 @@ function sourceUrl(id) {
   return null;
 }
 
-function sourceLabel(id) {
-  const s = sourceById(id);
-  if (s.note) return `${id} — ${s.note}`;
-  return id;
-}
-
 /* ---------------------------------------------------------------- index */
 
 function buildIndex() {
@@ -239,8 +229,7 @@ function renderResults(list) {
       ? `No codes match “${state.query}”${hasActiveFilters() ? " with the current filters" : ""}.`
       : "No codes match the current filters."));
     els.results.appendChild(card);
-    els.resultCount.innerHTML = "";
-    els.resultCount.appendChild(document.createTextNode("0 results"));
+    els.resultCount.textContent = "0 results";
     els.loadMore.hidden = true;
     return;
   }
@@ -259,12 +248,16 @@ function renderBatch(list) {
 }
 
 function resultRow(rec) {
-  const btn = el("button", "result-row");
-  btn.type = "button";
+  const row = el("div", "result-row");
+  row.dataset.code = rec.displayCode;
+
+  const head = el("button", "result-row-head");
+  head.type = "button";
+  head.setAttribute("aria-expanded", "false");
 
   const code = el("div", "code");
   appendHighlighted(code, rec.displayCode, state.query);
-  btn.appendChild(code);
+  head.appendChild(code);
 
   const mid = el("div");
   const summary = el("div", "summary");
@@ -277,16 +270,249 @@ function resultRow(rec) {
     appendHighlighted(m, macro, state.query);
     mid.appendChild(m);
   }
-  btn.appendChild(mid);
+  head.appendChild(mid);
 
   const badges = el("div", "badges");
   const st = STATUS_BADGE[rec.status] || ["legacy", rec.status || "unknown"];
   badges.appendChild(el("span", `badge ${st[0]}`, st[1]));
   if ((rec.troubleshooting || []).length) badges.appendChild(el("span", "badge", "Fix steps"));
-  btn.appendChild(badges);
+  head.appendChild(badges);
 
-  btn.addEventListener("click", () => openDetail(rec.displayCode, true));
-  return btn;
+  head.addEventListener("click", () => {
+    if (row.classList.contains("expanded")) collapseRow(row);
+    else expandRow(row, rec);
+  });
+
+  row.appendChild(head);
+  const panel = el("div", "result-expand");
+  panel.hidden = true;
+  row.appendChild(panel);
+  return row;
+}
+
+/* ---------------------------------------------------------------- accordion */
+
+function expandedRow() {
+  return els.results.querySelector(".result-row.expanded");
+}
+
+function collapseRow(row, { pushUrl = true } = {}) {
+  const panel = row.querySelector(".result-expand");
+  panel.textContent = "";
+  panel.hidden = true;
+  row.classList.remove("expanded");
+  row.querySelector(".result-row-head").setAttribute("aria-expanded", "false");
+  if (state.code === normCode(row.dataset.code)) {
+    state.code = null;
+    if (pushUrl) syncUrl();
+  }
+}
+
+function collapseAll() {
+  const open = expandedRow();
+  if (open) collapseRow(open);
+  return Boolean(open);
+}
+
+function expandRow(row, rec, { push = true } = {}) {
+  collapseAll();
+  renderDetailContent(rec, row.querySelector(".result-expand"));
+  row.querySelector(".result-expand").hidden = false;
+  row.classList.add("expanded");
+  row.querySelector(".result-row-head").setAttribute("aria-expanded", "true");
+  state.code = normCode(rec.displayCode);
+  if (push) {
+    // user-initiated: new history entry so Back returns to the collapsed list
+    history.pushState(null, "", urlWithState());
+  } else {
+    syncUrl();
+  }
+  row.scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "nearest",
+  });
+}
+
+/* Expand by code: works for deep links, chips and related-code chips.
+   If the row is not currently rendered, search for the exact code first. */
+function expandByCode(code, { push = false } = {}) {
+  const norm = normCode(code);
+  let row = els.results.querySelector(`.result-row[data-code="${CSS.escape(norm)}"]`);
+  if (!row) {
+    const rec = BY_CODE.get(norm);
+    if (!rec) return false;
+    if (normCode(state.query) !== norm) {
+      els.search.value = rec.displayCode;
+      state.query = rec.displayCode;
+      els.clearSearch.hidden = false;
+      refresh({ pushUrl: false });
+    }
+    row = els.results.querySelector(`.result-row[data-code="${CSS.escape(norm)}"]`);
+  }
+  if (!row) return false;
+  expandRow(row, BY_CODE.get(norm) || rec_of_row(row), { push });
+  return true;
+}
+
+function rec_of_row(row) {
+  return BY_CODE.get(normCode(row.dataset.code));
+}
+
+/* ---------------------------------------------------------------- detail content (inside the row) */
+
+function renderDetailContent(rec, container) {
+  container.textContent = "";
+
+  const top = el("div", "detail-top");
+  const h2 = el("h2", "detail-code", rec.displayCode);
+  top.appendChild(h2);
+
+  const st = STATUS_BADGE[rec.status] || ["legacy", rec.status || "unknown"];
+  top.appendChild(el("span", `badge ${st[0]}`, st[1]));
+
+  const actions = el("div", "detail-actions");
+  const copyCode = el("button", "btn");
+  copyCode.type = "button";
+  copyCode.textContent = "Copy code";
+  copyCode.addEventListener("click", () => copyText(rec.displayCode).then((ok) => flashCopied(copyCode, ok)));
+  actions.appendChild(copyCode);
+  const share = el("button", "btn");
+  share.type = "button";
+  share.textContent = "Copy link";
+  share.addEventListener("click", () => {
+    const url = location.origin + location.pathname + `?code=${encodeURIComponent(rec.displayCode)}`;
+    copyText(url).then((ok) => flashCopied(share, ok));
+  });
+  actions.appendChild(share);
+  const collapse = el("button", "btn");
+  collapse.type = "button";
+  collapse.textContent = "Collapse";
+  collapse.addEventListener("click", () => collapseRow(container.closest(".result-row")));
+  actions.appendChild(collapse);
+  top.appendChild(actions);
+  container.appendChild(top);
+
+  if (rec.consumerSummary) container.appendChild(el("p", "detail-summary", rec.consumerSummary));
+  container.appendChild(el("p", "detail-facility", rec.facility || "Facility unknown"));
+
+  if ((rec.aliases || []).length || (rec.mappings || []).length) {
+    const sec = el("section", "detail-section");
+    sec.appendChild(el("h3", null, "Technical mappings"));
+    const table = el("table", "mapping-table");
+    const thead = el("thead");
+    const htr = el("tr");
+    for (const h of ["Macro", "Hex", "Sources"]) htr.appendChild(el("th", null, h));
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    const tbody = el("tbody");
+    const rows = rec.mappings || [];
+    if (!rows.length) {
+      const tr = el("tr");
+      const td = el("td", null, "No macro/hex mapping recorded");
+      td.colSpan = 3;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+    for (const m of rows) {
+      const tr = el("tr");
+      tr.appendChild(el("td", null, m.macro || "—"));
+      const hexTd = el("td");
+      if (m.hex) {
+        const hexBtn = el("button", "copy-mini", m.hex);
+        hexBtn.type = "button";
+        hexBtn.title = "Copy hex value";
+        hexBtn.addEventListener("click", () => copyText(m.hex).then((ok) => flashCopied(hexBtn, ok)));
+        hexTd.appendChild(hexBtn);
+      } else hexTd.textContent = "—";
+      tr.appendChild(hexTd);
+      tr.appendChild(el("td", null, (m.sourceIds || []).join(", ")));
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    sec.appendChild(table);
+    if ((rec.aliases || []).length) {
+      sec.appendChild(el("p", "detail-facility", `Aliases: ${rec.aliases.join(" · ")}`));
+    }
+    container.appendChild(sec);
+  }
+
+  const ts = rec.troubleshooting || [];
+  if (ts.length) {
+    const sec = el("section", "detail-section");
+    sec.appendChild(el("h3", null, "Troubleshooting"));
+    const list = el("ol", "trouble-list");
+    ts.forEach((step, i) => {
+      const item = el("li", "trouble-item");
+      item.appendChild(el("span", "step-no", String(i + 1)));
+      const body = el("div");
+      body.appendChild(el("p", null, step.text));
+      const risk = step.risk || "normal";
+      if (risk !== "normal") {
+        body.appendChild(el("span", `risk ${risk}`, risk === "destructive" ? "Destructive — back up first" : "Caution"));
+      }
+      item.appendChild(body);
+      list.appendChild(item);
+    });
+    sec.appendChild(list);
+    container.appendChild(sec);
+  }
+
+  for (const n of rec.notes || []) container.appendChild(el("p", "note-block", n));
+
+  if ((rec.sourceIds || []).length) {
+    const sec = el("section", "detail-section");
+    sec.appendChild(el("h3", null, "Sources"));
+    const ul = el("ul", "source-list");
+    for (const sid of rec.sourceIds) {
+      const li = el("li");
+      const url = sourceUrl(sid);
+      if (url) {
+        const a = el("a", null, sid);
+        a.href = url;
+        a.rel = "noopener";
+        li.appendChild(a);
+      } else {
+        li.appendChild(el("span", null, sid));
+      }
+      const s = sourceById(sid);
+      if (s.fetched || s.retrieved) li.appendChild(el("span", "type", `retrieved ${s.fetched || s.retrieved}`));
+      if (s.region) li.appendChild(el("span", "type", s.region));
+      ul.appendChild(li);
+    }
+    sec.appendChild(ul);
+    container.appendChild(sec);
+  }
+
+  const related = findRelated(rec);
+  if (related.length) {
+    const sec = el("section", "detail-section");
+    sec.appendChild(el("h3", null, "Related codes"));
+    const wrap = el("div", "related");
+    for (const r of related) {
+      const chip = el("button", "chip", r.displayCode);
+      chip.type = "button";
+      chip.addEventListener("click", () => expandByCode(r.displayCode));
+      wrap.appendChild(chip);
+    }
+    sec.appendChild(wrap);
+    container.appendChild(sec);
+  }
+
+  const issue = el("p", "detail-facility");
+  const a = el("a", null, "Suggest a correction on GitHub");
+  a.href = "https://github.com/pearlxcore/ps4errorcode/issues/new";
+  a.rel = "noopener";
+  issue.appendChild(a);
+  container.appendChild(issue);
+}
+
+function findRelated(rec) {
+  const prefix = rec.displayCode.split("-", 1)[0];
+  const same = INDEX.filter((ix) => ix.rec !== rec && ix.norm.startsWith(prefix));
+  const others = INDEX.filter((ix) => ix.rec !== rec && !same.includes(ix)
+    && ix.rec.facility === rec.facility
+    && (ix.rec.topics || []).some((t) => (rec.topics || []).includes(t)));
+  return [...same, ...others].slice(0, 8).map((ix) => ix.rec);
 }
 
 function hasActiveFilters() {
@@ -351,206 +577,15 @@ function readUrlState() {
   els.clearSearch.hidden = !state.query;
 }
 
-/* ---------------------------------------------------------------- detail view */
-
-function openDetail(code, push = false) {
-  const norm = normCode(code);
-  const rec = BY_CODE.get(norm);
-  if (!rec) return;
-  state.code = norm;
-  renderDetail(rec);
-  els.detail.hidden = false;
-  els.detail.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-  syncUrl();
-  if (push) history.pushState(null, "", urlWithState());
-}
-
-function closeDetail(push = true) {
-  state.code = null;
-  els.detail.hidden = true;
-  els.detail.textContent = "";
-  syncUrl();
-  if (push) history.pushState(null, "", urlWithState());
-}
-
-function renderDetail(rec) {
-  const card = el("div", "detail-card");
-
-  const back = el("button", "back-to-results");
-  back.type = "button";
-  back.textContent = "← Back to results";
-  back.addEventListener("click", () => closeDetail());
-  card.appendChild(back);
-
-  const top = el("div", "detail-top");
-  const h2 = el("h2", null, rec.displayCode);
-  h2.id = "detail-code-title";
-  top.appendChild(h2);
-
-  const st = STATUS_BADGE[rec.status] || ["legacy", rec.status || "unknown"];
-  top.appendChild(el("span", `badge ${st[0]}`, st[1]));
-
-  const actions = el("div", "detail-actions");
-  const copyCode = el("button", "btn");
-  copyCode.type = "button";
-  copyCode.textContent = "Copy code";
-  copyCode.addEventListener("click", () => copyText(rec.displayCode).then((ok) => flashCopied(copyCode, ok)));
-  actions.appendChild(copyCode);
-  const share = el("button", "btn");
-  share.type = "button";
-  share.textContent = "Copy link";
-  share.addEventListener("click", () => {
-    const url = location.origin + location.pathname + `?code=${encodeURIComponent(rec.displayCode)}`;
-    copyText(url).then((ok) => flashCopied(share, ok));
-  });
-  actions.appendChild(share);
-  top.appendChild(actions);
-  card.appendChild(top);
-
-  if (rec.consumerSummary) card.appendChild(el("p", "detail-summary", rec.consumerSummary));
-  card.appendChild(el("p", "detail-facility", rec.facility || "Facility unknown"));
-
-  if ((rec.aliases || []).length || (rec.mappings || []).length) {
-    const sec = el("section", "detail-section");
-    sec.appendChild(el("h3", null, "Technical mappings"));
-    const table = el("table", "mapping-table");
-    const thead = el("thead");
-    const htr = el("tr");
-    for (const h of ["Macro", "Hex", "Sources"]) htr.appendChild(el("th", null, h));
-    thead.appendChild(htr);
-    table.appendChild(thead);
-    const tbody = el("tbody");
-    const rows = rec.mappings || [];
-    if (!rows.length) {
-      const tr = el("tr");
-      const td = el("td", null, "No macro/hex mapping recorded");
-      td.colSpan = 3;
-      tr.appendChild(td);
-      tbody.appendChild(tr);
-    }
-    for (const m of rows) {
-      const tr = el("tr");
-      tr.appendChild(el("td", null, m.macro || "—"));
-      const hexTd = el("td");
-      if (m.hex) {
-        const hexBtn = el("button", "copy-mini", m.hex);
-        hexBtn.type = "button";
-        hexBtn.title = "Copy hex value";
-        hexBtn.addEventListener("click", () => copyText(m.hex).then((ok) => flashCopied(hexBtn, ok)));
-        hexTd.appendChild(hexBtn);
-      } else hexTd.textContent = "—";
-      tr.appendChild(hexTd);
-      tr.appendChild(el("td", null, (m.sourceIds || []).join(", ")));
-      tbody.appendChild(tr);
-    }
-    table.appendChild(tbody);
-    sec.appendChild(table);
-    if ((rec.aliases || []).length) {
-      sec.appendChild(el("p", "detail-facility", `Aliases: ${rec.aliases.join(" · ")}`));
-    }
-    card.appendChild(sec);
-  }
-
-  const ts = rec.troubleshooting || [];
-  if (ts.length) {
-    const sec = el("section", "detail-section");
-    sec.appendChild(el("h3", null, "Troubleshooting"));
-    const list = el("ol", "trouble-list");
-    ts.forEach((step, i) => {
-      const item = el("li", "trouble-item");
-      item.appendChild(el("span", "step-no", String(i + 1)));
-      const body = el("div");
-      body.appendChild(el("p", null, step.text));
-      const risk = step.risk || "normal";
-      if (risk !== "normal") {
-        body.appendChild(el("span", `risk ${risk}`, risk === "destructive" ? "Destructive — back up first" : "Caution"));
-      }
-      item.appendChild(body);
-      list.appendChild(item);
-    });
-    sec.appendChild(list);
-    card.appendChild(sec);
-  }
-
-  const notes = rec.notes || [];
-  if (notes.length) {
-    for (const n of notes) card.appendChild(el("p", "note-block", n));
-  }
-
-  if ((rec.sourceIds || []).length) {
-    const sec = el("section", "detail-section");
-    sec.appendChild(el("h3", null, "Sources"));
-    const ul = el("ul", "source-list");
-    for (const sid of rec.sourceIds) {
-      const li = el("li");
-      const url = sourceUrl(sid);
-      if (url) {
-        const a = el("a", null, sid);
-        a.href = url;
-        a.rel = "noopener";
-        li.appendChild(a);
-      } else {
-        li.appendChild(el("span", null, sid));
-      }
-      const s = sourceById(sid);
-      if (s.fetched || s.retrieved) li.appendChild(el("span", "type", `retrieved ${s.fetched || s.retrieved}`));
-      if (s.region) li.appendChild(el("span", "type", s.region));
-      ul.appendChild(li);
-    }
-    sec.appendChild(ul);
-    card.appendChild(sec);
-  }
-
-  const related = findRelated(rec);
-  if (related.length) {
-    const sec = el("section", "detail-section");
-    sec.appendChild(el("h3", null, "Related codes"));
-    const wrap = el("div", "related");
-    for (const r of related) {
-      const chip = el("button", "chip", r.displayCode);
-      chip.type = "button";
-      chip.addEventListener("click", () => openDetail(r.displayCode, true));
-      wrap.appendChild(chip);
-    }
-    sec.appendChild(wrap);
-    card.appendChild(sec);
-  }
-
-  const issue = el("p", "detail-facility");
-  const a = el("a", null, "Suggest a correction on GitHub");
-  a.href = "https://github.com/pearlxcore/ps4errorcode/issues/new";
-  a.rel = "noopener";
-  issue.appendChild(a);
-  card.appendChild(issue);
-
-  els.detail.textContent = "";
-  els.detail.setAttribute("aria-labelledby", "detail-code-title");
-  els.detail.appendChild(card);
-}
-
-function findRelated(rec) {
-  const prefix = rec.displayCode.split("-", 1)[0];
-  const same = INDEX.filter((ix) => ix.rec !== rec && ix.norm.startsWith(prefix));
-  const others = INDEX.filter((ix) => ix.rec !== rec && !same.includes(ix)
-    && ix.rec.facility === rec.facility
-    && (ix.rec.topics || []).some((t) => (rec.topics || []).includes(t)));
-  return [...same, ...others].slice(0, 8).map((ix) => ix.rec);
-}
-
 /* ---------------------------------------------------------------- events */
 
 const onSearch = debounce(() => {
   state.query = els.search.value;
   els.clearSearch.hidden = !state.query;
-  closeDetailSilently();
+  collapseAll();
+  state.code = null;
   refresh();
 }, 100);
-
-function closeDetailSilently() {
-  state.code = null;
-  els.detail.hidden = true;
-  els.detail.textContent = "";
-}
 
 els.search.addEventListener("input", onSearch);
 
@@ -583,7 +618,7 @@ document.addEventListener("keydown", (e) => {
     els.search.focus();
     els.search.select();
   } else if (e.key === "Escape") {
-    if (!els.detail.hidden) { closeDetail(); }
+    if (collapseAll()) { /* collapsed an expanded row */ }
     else if (els.search.value) {
       els.search.value = "";
       state.query = "";
@@ -596,7 +631,7 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("popstate", () => {
   readUrlState();
   refresh({ pushUrl: false });
-  if (state.code) openDetail(state.code);
+  if (state.code) expandByCode(state.code);
 });
 
 /* ---------------------------------------------------------------- boot */
@@ -618,7 +653,7 @@ function renderChips() {
       state.query = code;
       els.clearSearch.hidden = false;
       refresh();
-      openDetail(code);
+      expandByCode(code);
     });
     els.chips.appendChild(chip);
   }
@@ -653,7 +688,7 @@ async function loadData(attempt = 1) {
     renderChips();
     readUrlState();
     refresh({ pushUrl: false });
-    if (state.code) openDetail(state.code);
+    if (state.code) expandByCode(state.code);
   } catch (err) {
     if (attempt < 3) {
       showError(`Could not load the error database (${err.message}).`, () => loadData(attempt + 1));

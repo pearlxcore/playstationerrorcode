@@ -73,14 +73,14 @@ Facilities: System/application 3,476 · Network stack 232 · Web service 111 · 
 | Search | DataTables column filter only | Exact / hyphen-less / lowercase / Unicode-dash / partial / macro / hex (±0x) / keyword, tiered scoring, safe highlighting |
 | Deep links | none | `?q=` and `?code=` work under `/ps4errorcode/` with refresh + back/forward |
 | Themes | one light theme | Dark default + light + system preference + persisted toggle |
-| Accessibility | untested | Lighthouse **Accessibility 96, SEO 100, Best Practices 100** (desktop, lab) |
+| Accessibility | untested | Lighthouse **Accessibility 100, SEO 100, Best Practices 100** (desktop, lab; 96 before ARIA/contrast fixes) |
 | Trust | unlabelled rows | Official / Community / Legacy badges, source links with retrieval dates, risk-marked steps |
 | Public CSV path | `/ps4errorcode/Error_Code.csv` | Kept (regenerated, backwards-compatible; pristine original archived) |
 
 ## 5. Verification evidence
 
 - Unit tests: `python -m unittest tools.test_prepare_db` — **21/21 pass** (CSV quoting/BOM/newlines, tail-repair guards, malformed rows, normalization, hex collisions, alias retention, idempotency, legacy preservation, JSON↔CSV consistency, real-snapshot extraction + failure cases).
-- Browser tests: `node tests/site.test.js` — **39/39 pass** (exact/partial/macro/hex/keyword search, both CE-30035-1 aliases, NP-36006-5, WS-38495-9, E-8222D405, WC-40360-3, deep link + reload + back, `/` and Escape, filters + pills, theme persistence, XSS-as-text, batching, mobile 375 overflow + tap targets, reduced motion, fetch-failure retry, zero console errors).
+- Browser tests: `node tests/site.test.js` — **41/41 pass** (exact/partial/macro/hex/keyword search, both CE-30035-1 aliases, NP-36006-5, WS-38495-9, E-8222D405, WC-40360-3, deep link + reload + back, inline row expand + Collapse control, `/` and Escape, filters + pills, theme persistence, XSS-as-text, batching, mobile 375 overflow + tap targets, reduced motion, fetch-failure retry, zero console errors).
 - Deterministic build: `python tools/build.py` — two consecutive `errors.json` hashes identical (`c2579c11…`, idempotent).
 - Performance (lab, this desktop, localhost): search input→render median **117 ms including the 100 ms debounce** (≈17 ms compute for 4,139 records); payload 119 KB gzipped. Field LCP/CLS/INP not measured — no field data claimed.
 - Screenshots: `reports/final-desktop-home.png`, `final-desktop-search.png`, `final-desktop-detail.png`, `final-desktop-detail-light.png`, `final-mobile-home.png`, `final-mobile-detail.png`, `final-tablet-home.png` (768/1024/1440 checked for overflow programmatically: none).

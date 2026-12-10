@@ -23,6 +23,9 @@
 ### Site
 - Replaced Bootstrap 3 / jQuery / DataTables stack with a dependency-free
   vanilla ES-module app (`index.html`, `about.html`, `css/app.css`, `js/app.js`).
+- Results are an accordion: clicking a row expands the detail **in place**
+  (no page jump), with a Collapse button back to a single row; user-initiated
+  expansion pushes a history entry so Back returns to the collapsed list.
 - Dark graphite default + light theme (system preference, persisted toggle).
 - Instant search over exact codes, hyphen-less/lowercase/Unicode-dash variants,
   partial prefixes, macro names, hex values (± `0x`) and description keywords;

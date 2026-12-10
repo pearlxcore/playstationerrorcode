@@ -471,23 +471,32 @@ kbd.hint {
 }
 
 .result-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.result-row:hover { border-color: var(--border-strong); }
+.result-row.expanded { border-color: var(--accent); }
+
+.result-row-head {
   display: grid;
   grid-template-columns: minmax(150px, 220px) 1fr auto;
   gap: 14px;
   align-items: center;
   padding: 14px 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: border-color var(--transition);
-  text-align: left;
   width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
   font: inherit;
   color: inherit;
+  border-radius: var(--radius);
 }
 
-.result-row:hover { border-color: var(--accent); }
+.result-row-head:hover .code { color: var(--accent-strong); }
 
 .result-row .code {
   font-family: var(--mono-stack);
@@ -547,30 +556,27 @@ kbd.hint {
 #load-more:hover { border-color: var(--accent); }
 #load-more[hidden] { display: none; }
 
-/* ---------- detail view ---------- */
+/* ---------- detail view (expanded inside a result row) ---------- */
 
-.detail { margin-top: 26px; }
-.detail[hidden] { display: none; }
-
-.detail-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
+.result-expand {
+  padding: 4px 16px 18px;
+  border-top: 1px solid var(--border);
 }
+
+.result-expand[hidden] { display: none; }
 
 .detail-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  padding-top: 12px;
 }
 
-.detail-top h2 {
+.detail-top .detail-code {
   margin: 0;
   font-family: var(--mono-stack);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   word-break: break-all;
 }
 
@@ -725,6 +731,7 @@ kbd.hint {
 
 .back-to-results:hover { color: var(--text); }
 
+
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -755,7 +762,7 @@ kbd.hint {
 /* ---------- responsive ---------- */
 
 @media (max-width: 760px) {
-  .result-row {
+  .result-row-head {
     grid-template-columns: 1fr;
     gap: 8px;
   }

@@ -25,12 +25,12 @@ async function search(page, q) {
 async function openDetail(page, code) {
   await page.evaluate((c) => {
     const row = [...document.querySelectorAll(".result-row")].find((r) => r.querySelector(".code").textContent.trim() === c);
-    if (row) row.click();
+    if (row) row.querySelector(".result-row-head").click();
   }, code);
-  await page.waitForSelector("#detail:not([hidden])", { timeout: 5000 });
+  await page.waitForSelector(".result-row.expanded", { timeout: 5000 });
   return page.evaluate(() => ({
-    title: document.querySelector("#detail h2")?.textContent.trim(),
-    text: document.querySelector("#detail").textContent,
+    title: document.querySelector(".result-row.expanded .detail-code")?.textContent.trim(),
+    text: document.querySelector(".result-row.expanded .result-expand").textContent,
     url: location.search,
   }));
 }
@@ -102,12 +102,34 @@ async function openDetail(page, code) {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
   const afterReload = await page.evaluate(() => ({
-    detailVisible: !document.querySelector("#detail").hidden,
-    title: document.querySelector("#detail h2")?.textContent,
+    detailVisible: Boolean(document.querySelector(".result-row.expanded")),
+    title: document.querySelector(".result-row.expanded .detail-code")?.textContent,
   }));
   ok("deep link survives reload", afterReload.detailVisible && afterReload.title === "CE-34878-0", afterReload);
   await page.goBack();
+  await page.waitForSelector("#search-input", { timeout: 15000 });
   await page.waitForTimeout(400);
+  const backState = await page.evaluate(() => ({
+    expanded: Boolean(document.querySelector(".result-row.expanded")),
+    urlHasCode: location.search.includes("code="),
+  }));
+  ok("back returns to collapsed list", !backState.expanded && !backState.urlHasCode, backState);
+
+  // 9b. collapse control returns to a single row
+  await search(page, "CE-34878-0");
+  await openDetail(page, "CE-34878-0");
+  await page.evaluate(() => {
+    const row = document.querySelector(".result-row.expanded");
+    const btn = [...row.querySelectorAll(".detail-actions .btn")].find((b) => b.textContent.trim() === "Collapse");
+    btn.click();
+  });
+  await page.waitForTimeout(200);
+  const collapsed = await page.evaluate(() => ({
+    expanded: Boolean(document.querySelector(".result-row.expanded")),
+    urlHasCode: location.search.includes("code="),
+    rows: document.querySelectorAll(".result-row").length,
+  }));
+  ok("collapse returns to single row", !collapsed.expanded && !collapsed.urlHasCode && collapsed.rows > 0, collapsed);
 
   // 10. keyboard shortcuts
   await page.click("body", { position: { x: 5, y: 5 } });
