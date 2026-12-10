@@ -89,6 +89,29 @@ mark {
   border: 0;
 }
 
+/* Keyboard users can jump past the hero and filters to the results. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus { top: 12px; }
+
+#results-section:focus { outline: none; }
+#main-content:focus { outline: none; }
+
+/* The header shows a shorter label for narrow screens. */
+.nav-short { display: none; }
+
 /* ---------- header ---------- */
 
 .site-header {
@@ -475,6 +498,9 @@ kbd.hint {
   letter-spacing: 0.02em;
 }
 
+/* Short filter names keep all primary controls on one mobile row. */
+.label-short { display: none; }
+
 .multi-value { font-weight: 600; }
 .multi-value.has-value { color: var(--accent-strong); }
 .multi-caret { color: var(--text-faint); font-size: 0.72rem; }
@@ -502,7 +528,9 @@ kbd.hint {
   left: 0;
   width: min(340px, 84vw);
   max-height: 330px;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* the options list scrolls, the actions stay visible */
   padding: 8px;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
@@ -510,7 +538,11 @@ kbd.hint {
   box-shadow: var(--shadow);
 }
 
-.multi-options { display: flex; flex-direction: column; gap: 2px; }
+.multi-options { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; }
+
+/* An author display value overrides the UA [hidden] rule; keep closed panels
+   truly hidden. */
+.multi-panel[hidden] { display: none; }
 
 .multi-option {
   display: grid;
@@ -545,7 +577,10 @@ kbd.hint {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
+  flex: 0 0 auto;
   margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
   padding-top: 8px;
   border-top: 1px solid var(--border);
 }
@@ -797,6 +832,9 @@ kbd.hint {
   font-family: var(--mono-stack);
   font-size: 0.82rem;
   color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
@@ -1083,11 +1121,31 @@ kbd.hint {
   .platform-btn { flex: 1; min-height: 44px; }
   .result-row .badges { justify-content: flex-start; }
   .detail-actions { margin-left: 0; width: 100%; }
-  .filters > label:not(.check-control) { flex: 1 1 45%; }
-  .filter-primary { flex-direction: column; align-items: stretch; }
-  .filter-primary .multi-toggle,
-  .filter-primary .multi { width: 100%; }
-  /* Mobile: option panels become a full-width drawer sheet. */
+
+  /* Filters: the primary groups scroll sideways in one row so results stay
+     near the fold; the action buttons share the next row. */
+  .filter-primary {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .filter-primary .multi { flex: 0 0 auto; }
+  .filter-primary .multi-toggle { width: auto; white-space: nowrap; min-height: 44px; padding: 0 10px; gap: 6px; }
+  .check-control { flex: 0 0 auto; min-height: 44px; }
+  #more-filters, #clear-filters {
+    margin-left: 0;
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* Option panels become a bottom sheet with a scrolling list and pinned actions. */
   .multi-panel {
     position: fixed;
     left: 12px;
@@ -1095,19 +1153,64 @@ kbd.hint {
     top: auto;
     bottom: 12px;
     width: auto;
-    max-height: 60vh;
+    max-height: 70vh;
+    max-height: min(70vh, calc(100dvh - 24px));
     z-index: 60;
   }
   .advanced-grid { grid-template-columns: 1fr; }
-  #more-filters, #clear-filters { margin-left: 0; flex: 1 1 100%; justify-content: center; }
   kbd.hint { display: none; }
-  .site-header .inner { padding: 8px 14px; gap: 8px; }
-  .header-nav a { padding: 0 8px; }
+
+  /* Comfortable touch targets. */
+  .chip, .sort-select, .copy-mini, .btn, .multi-actions button, .relax-btn { min-height: 44px; }
+  .help-block summary { display: flex; align-items: center; min-height: 44px; }
+  .icon-button { min-height: 44px; min-width: 44px; }
+
+  /* Short filter names keep all primary controls on one row. */
+  .label-long { display: none; }
+  .label-short { display: inline; }
+
+  /* Header: one line, compact nav, short About label. */
+  .site-header .inner { padding: 8px 12px; gap: 6px; }
+  .wordmark .site-title { font-size: 0.95rem; white-space: nowrap; }
+  .header-nav { gap: 0; }
+  .header-nav a { padding: 0 6px; font-size: 0.86rem; }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
   main { padding: 0 14px 48px; }
+
+  /* Technical mappings become stacked cards; the header row stays available
+     to screen readers. */
+  .mapping-table thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mapping-table,
+  .mapping-table tbody,
+  .mapping-table tr,
+  .mapping-table td { display: block; width: 100%; }
+  .mapping-table tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .mapping-table tr:last-child { margin-bottom: 0; }
+  .mapping-table td { border: 0; padding: 2px 0; overflow-wrap: anywhere; }
+  .mapping-table td::before {
+    content: attr(data-label) ": ";
+    color: var(--text-faint);
+    font-family: var(--font-stack);
+  }
+  .mapping-table td:first-child::before { content: ""; }
 }
 
-@media (max-width: 380px) {
-  .wordmark .site-title { font-size: 0.95rem; }
+@media (max-width: 420px) {
+  .wordmark .site-title { display: none; }
 }
 
 /* ---------- motion ---------- */

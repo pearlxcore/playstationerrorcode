@@ -180,7 +180,7 @@ function payload(rel) {
       platform,
       ms: Math.round((performance.now() - t0) * 10) / 10,
       netMs: Math.round((performance.now() - t0 - rafFloorMs) * 10) / 10,
-      records: Number(document.querySelector("#code-count").textContent),
+      records: Number(document.querySelector("#code-count").textContent.replace(/,/g, "")),
     };
   }, id);
 

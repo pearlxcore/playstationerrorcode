@@ -151,6 +151,12 @@ function mark(name) {
   try { performance.mark(name); } catch { /* unsupported */ }
 }
 
+const NUMBER_FORMAT = new Intl.NumberFormat("en-US");
+
+function formatNumber(value) {
+  return NUMBER_FORMAT.format(value);
+}
+
 /* ---------------------------------------------------------------- worker */
 
 const worker = new Worker(new URL("./db-worker.js", import.meta.url), { type: "module" });
@@ -421,6 +427,37 @@ function closeMulti(restoreFocus) {
   if (restoreFocus) toggle.focus();
 }
 
+/* Place the desktop dropdown so it always fits the viewport: below the toggle
+   when there is room, otherwise above it, with a matching max-height. On
+   mobile the CSS bottom sheet takes over. */
+function positionPanel(entry) {
+  const { panel, toggle } = entry;
+  panel.style.top = "";
+  panel.style.bottom = "";
+  panel.style.left = "";
+  panel.style.right = "";
+  panel.style.maxHeight = "";
+  if (matchMedia("(max-width: 760px)").matches) return;
+  const rect = toggle.getBoundingClientRect();
+  const margin = 12;
+  const below = window.innerHeight - rect.bottom - margin;
+  const above = rect.top - margin;
+  const preferBelow = below >= 240 || below >= above;
+  const room = preferBelow ? below : above;
+  panel.style.maxHeight = `${Math.max(180, Math.min(330, room))}px`;
+  if (preferBelow) {
+    panel.style.top = "calc(100% + 6px)";
+  } else {
+    panel.style.top = "auto";
+    panel.style.bottom = "calc(100% + 6px)";
+  }
+  const panelWidth = Math.min(340, window.innerWidth * 0.84);
+  if (rect.left + panelWidth > window.innerWidth - margin) {
+    panel.style.left = "auto";
+    panel.style.right = "0";
+  }
+}
+
 function buildMultiSelect(group) {
   const wrap = el("div", "multi");
   wrap.dataset.group = group.key;
@@ -431,7 +468,13 @@ function buildMultiSelect(group) {
   toggle.setAttribute("aria-expanded", "false");
   toggle.id = `multi-toggle-${group.key}`;
 
-  const label = el("span", "multi-label", group.label);
+  const label = el("span", "multi-label");
+  if (group.short) {
+    label.appendChild(el("span", "label-long", group.label));
+    label.appendChild(el("span", "label-short", group.short));
+  } else {
+    label.textContent = group.label;
+  }
   const value = el("span", "multi-value", "All");
   const caret = el("span", "multi-caret");
   caret.setAttribute("aria-hidden", "true");
@@ -471,6 +514,7 @@ function buildMultiSelect(group) {
     const isOpen = openMulti.el === entry;
     closeMulti(false);
     if (isOpen) return;
+    positionPanel(entry);
     panel.hidden = false;
     toggle.setAttribute("aria-expanded", "true");
     openMulti.el = entry;
@@ -639,13 +683,13 @@ function renderResults(res) {
     return;
   }
   els.resultCount.textContent = "";
-  const strong = el("strong", null, String(total));
+  const strong = el("strong", null, formatNumber(total));
   els.resultCount.append(strong, document.createTextNode(total === 1 ? " result" : " results"));
   if (pinned) els.results.appendChild(resultRow(pinned));
   for (const rec of res.records || []) els.results.appendChild(resultRow(rec));
   const shown = shownMatched + (pinned ? 1 : 0);
   els.loadMore.hidden = total <= shown;
-  if (!els.loadMore.hidden) els.loadMore.textContent = `Show more (${total - shown} left)`;
+  if (!els.loadMore.hidden) els.loadMore.textContent = `Show more (${formatNumber(total - shown)} left)`;
 }
 
 function resultRow(rec) {
@@ -825,13 +869,17 @@ function renderDetailContent(rec, container) {
       const tr = el("tr");
       const td = el("td", null, "No macro/hex mapping recorded");
       td.colSpan = 3;
+      td.dataset.label = "Mappings";
       tr.appendChild(td);
       tbody.appendChild(tr);
     }
     for (const m of rows) {
       const tr = el("tr");
-      tr.appendChild(el("td", null, m.macro || "no macro"));
+      const macroTd = el("td", null, m.macro || "no macro");
+      macroTd.dataset.label = "Macro";
+      tr.appendChild(macroTd);
       const hexTd = el("td");
+      hexTd.dataset.label = "Hex";
       if (m.hex) {
         const hexBtn = el("button", "copy-mini", m.hex);
         hexBtn.type = "button";
@@ -841,6 +889,7 @@ function renderDetailContent(rec, container) {
       } else hexTd.textContent = "no hex";
       tr.appendChild(hexTd);
       const srcTd = el("td");
+      srcTd.dataset.label = "Sources";
       const names = (m.sourceIds || []).map(sourceName);
       srcTd.textContent = names.join(", ");
       tr.appendChild(srcTd);
@@ -881,27 +930,55 @@ function renderDetailContent(rec, container) {
     const sec = el("section", "detail-section");
     sec.appendChild(el("h3", null, "Sources"));
     const ul = el("ul", "source-list");
+    // Regional PlayStation Support indexes are one provenance group: showing
+    // eight identical rows would bury the other sources.
+    const entries = [];
     for (const sid of rec.sourceIds) {
-      const li = el("li");
-      const url = sourceUrl(sid);
-      if (url) {
-        const a = el("a", null, sourceName(sid));
-        a.href = url;
-        a.rel = "noopener";
-        li.appendChild(a);
-      } else {
-        li.appendChild(el("span", null, sourceName(sid)));
-      }
       const s = sourceById(sid);
-      if (s.fetched || s.retrieved) li.appendChild(el("span", "type", `retrieved ${s.fetched || s.retrieved}`));
-      if (s.region) li.appendChild(el("span", "type", s.region));
+      if (s.type === "official_index") {
+        const last = entries[entries.length - 1];
+        if (last && last.kind === "indexes") last.items.push({ sid, s });
+        else entries.push({ kind: "indexes", items: [{ sid, s }] });
+      } else {
+        entries.push({ kind: "source", sid, s });
+      }
+    }
+    for (const entry of entries) {
+      const li = el("li");
+      if (entry.kind === "indexes") {
+        li.appendChild(el("span", null, entry.items.length === 1
+          ? "PlayStation Support index"
+          : "PlayStation Support indexes"));
+        const regions = el("span", "type");
+        entry.items.forEach(({ sid, s }, index) => {
+          if (index) regions.appendChild(document.createTextNode(" · "));
+          const a = el("a", null, (s.region || "index").toUpperCase());
+          a.href = sourceUrl(sid) || "#";
+          a.rel = "noopener";
+          regions.appendChild(a);
+        });
+        li.appendChild(regions);
+        const retrieved = entry.items[0].s.retrieved;
+        if (retrieved) li.appendChild(el("span", "type", `retrieved ${retrieved}`));
+      } else {
+        const { sid, s } = entry;
+        const url = sourceUrl(sid);
+        if (url) {
+          const a = el("a", null, sourceName(sid));
+          a.href = url;
+          a.rel = "noopener";
+          li.appendChild(a);
+        } else {
+          li.appendChild(el("span", null, sourceName(sid)));
+        }
+        if (s.fetched || s.retrieved) li.appendChild(el("span", "type", `retrieved ${s.fetched || s.retrieved}`));
+        if (s.region) li.appendChild(el("span", "type", s.region));
+      }
       ul.appendChild(li);
     }
     sec.appendChild(ul);
     container.appendChild(sec);
   }
-
-  appendRelated(rec, container);
 
   const issue = el("p", "detail-facility detail-issue");
   const a = el("a", null, "Suggest a correction on GitHub");
@@ -909,9 +986,12 @@ function renderDetailContent(rec, container) {
   a.rel = "noopener";
   issue.appendChild(a);
   container.appendChild(issue);
+  // Related codes load asynchronously; insert them before the correction link
+  // so the reading order stays Sources -> Related codes -> Correction.
+  appendRelated(rec, container, issue);
 }
 
-async function appendRelated(rec, container) {
+async function appendRelated(rec, container, before) {
   const token = ++relatedSeq;
   let res;
   try {
@@ -938,7 +1018,7 @@ async function appendRelated(rec, container) {
     wrap.appendChild(chip);
   }
   sec.appendChild(wrap);
-  container.appendChild(sec);
+  container.insertBefore(sec, before || null);
 }
 
 /* Show the recorded classifications (evidence-based, may be sparse). */
@@ -995,7 +1075,7 @@ function renderActiveFilters() {
     }
   }
   if (state.trouble) {
-    chip("Has fix steps", () => {
+    chip("Fix steps", () => {
       state.trouble = false;
       els.trouble.checked = false;
       refresh();
@@ -1025,10 +1105,10 @@ async function appendRelaxSuggestions(card) {
   const wrap = el("div", "relax");
   wrap.appendChild(el("p", "relax-title", "Try relaxing a filter:"));
   for (const item of groups.slice(0, 3)) {
-    const label = item.key === "trouble" ? "Has fix steps" : GROUP_BY_KEY[item.key].label;
+    const label = item.key === "trouble" ? "Fix steps" : GROUP_BY_KEY[item.key].label;
     const btn = el("button", "relax-btn");
     btn.type = "button";
-    btn.textContent = `Clear ${label} (${item.count} results)`;
+    btn.textContent = `Clear ${label} (${formatNumber(item.count)} results)`;
     btn.addEventListener("click", () => {
       if (item.key === "trouble") {
         state.trouble = false;
@@ -1153,7 +1233,7 @@ function updatePlatformButtons() {
 function updateHeaderForView() {
   const info = platformInfo(state.platform);
   const count = VIEW.meta?.counts?.records ?? 0;
-  els.codeCount.textContent = String(count);
+  els.codeCount.textContent = formatNumber(count);
   els.codeScope.textContent = state.platform === ALL ? "PS4 and PS5" : info.platform.toUpperCase();
   els.snapshotDate.textContent = VIEW.meta?.generatedOn ?? "unknown";
   els.heroTitle.textContent = state.platform === ALL ? "PlayStation Error Codes" : `${info.displayName} Error Codes`;
@@ -1229,7 +1309,7 @@ els.loadMore.addEventListener("click", async () => {
   const shown = shownMatched + (pageState.pinned ? 1 : 0);
   const total = pageState.total + (pageState.pinned ? 1 : 0);
   els.loadMore.hidden = shown >= total;
-  if (!els.loadMore.hidden) els.loadMore.textContent = `Show more (${total - shown} left)`;
+  if (!els.loadMore.hidden) els.loadMore.textContent = `Show more (${formatNumber(total - shown)} left)`;
 });
 
 document.addEventListener("keydown", (e) => {
@@ -1253,6 +1333,11 @@ document.addEventListener("keydown", (e) => {
 // Click outside a multi-select closes it.
 document.addEventListener("pointerdown", (e) => {
   if (openMulti.el && !openMulti.el.wrap.contains(e.target)) closeMulti(false);
+});
+
+// Keep an open dropdown inside the viewport when the window is resized.
+window.addEventListener("resize", () => {
+  if (openMulti.el) positionPanel(openMulti.el);
 });
 
 window.addEventListener("popstate", () => {

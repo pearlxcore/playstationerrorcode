@@ -9,9 +9,9 @@ export const DASHES = /[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g;
    advanced panel. `field` reads a record array, `flags` reads a flag list,
    `recent` is derived from genuine addedOn/updatedOn dates. */
 export const FILTER_GROUPS = [
-  { key: "family", label: "Error Family", primary: true, field: "families", vocab: "families" },
-  { key: "type", label: "Error Type", primary: true, field: "types", vocab: "types" },
-  { key: "symptom", label: "Symptom", primary: true, field: "symptoms", vocab: "symptoms" },
+  { key: "family", label: "Error Family", short: "Family", primary: true, field: "families", vocab: "families" },
+  { key: "type", label: "Error Type", short: "Type", primary: true, field: "types", vocab: "types" },
+  { key: "symptom", label: "Symptom", short: "Symptom", primary: true, field: "symptoms", vocab: "symptoms" },
   { key: "component", label: "Component", field: "components", vocab: "components" },
   { key: "method", label: "Troubleshooting method", field: "methods", vocab: "methods" },
   { key: "risk", label: "Troubleshooting risk", field: "risks", vocab: "risks" },

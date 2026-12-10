@@ -48,7 +48,7 @@ const OUT = path.join(__dirname, "..", "reports");
   await p.goto(BASE, { waitUntil: "networkidle" });
   await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
   await p.click('.platform-btn[data-platform="ps5"]');
-  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "21176", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "21,176", null, { timeout: 30000 });
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(OUT, "final-desktop-ps5.png") });
 
@@ -61,7 +61,7 @@ const OUT = path.join(__dirname, "..", "reports");
   await p.screenshot({ path: path.join(OUT, "final-desktop-ps5-detail.png") });
 
   await p.click('.platform-btn[data-platform="all"]');
-  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "25315", null, { timeout: 30000 });
+  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "25,315", null, { timeout: 30000 });
   await p.fill("#search-input", "0x80020001");
   await p.waitForTimeout(500);
   await p.screenshot({ path: path.join(OUT, "final-desktop-both.png") });
@@ -95,7 +95,7 @@ const OUT = path.join(__dirname, "..", "reports");
   await mp.goto(BASE, { waitUntil: "networkidle" });
   await mp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
   await mp.click('.platform-btn[data-platform="ps5"]');
-  await mp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "21176", null, { timeout: 30000 });
+  await mp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "21,176", null, { timeout: 30000 });
   await mp.fill("#search-input", "CE-108255-1");
   await mp.waitForTimeout(500);
   await mp.screenshot({ path: path.join(OUT, "final-mobile-ps5.png") });

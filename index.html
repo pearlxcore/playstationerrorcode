@@ -23,6 +23,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#results-section">Skip to results</a>
   <header class="site-header">
     <div class="inner">
       <a class="wordmark" href="./" aria-label="PlayStation Error Code Database home">
@@ -33,7 +34,7 @@
         <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch theme" title="Switch theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <a href="about.html">About &amp; Sources</a>
+        <a href="about.html"><span class="nav-long">About &amp; Sources</span><span class="nav-short">About</span></a>
         <a href="https://github.com/pearlxcore/ps4errorcode" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -43,9 +44,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">PlayStation Error Codes</h1>
       <p class="tagline">
-        Search PS4 and PS5 error codes exactly as the console shows them, or by macro name,
-        hex value or symptom. Every entry lists what is known, where it came from, and what
-        to try first.
+        Search PS4 and PS5 error codes by code, macro, hex or symptom, with sources
+        and fix steps.
       </p>
 
       <div class="platform-switch" role="group" aria-label="Choose console platform">
@@ -99,13 +99,13 @@
         <div class="filter-primary" id="filter-primary"><!-- multi-select controls injected --></div>
         <label class="check-control">
           <input type="checkbox" id="filter-trouble" />
-          <span>Has fix steps</span>
+          <span>Fix steps</span>
         </label>
         <button id="more-filters" class="more-filters" type="button" aria-expanded="false" aria-controls="advanced-filters">
           More filters
           <span class="more-count" id="more-count" hidden></span>
         </button>
-        <button id="clear-filters" type="button">Clear all filters</button>
+        <button id="clear-filters" type="button">Clear all</button>
       </div>
 
       <div class="advanced-filters" id="advanced-filters" hidden>
@@ -119,7 +119,7 @@
       <div class="active-filters" id="active-filters" aria-live="polite"></div>
     </section>
 
-    <section id="results-section" aria-label="Results">
+    <section id="results-section" aria-label="Results" tabindex="-1">
       <div class="results-head">
         <p id="result-count" role="status" aria-live="polite">Loading database…</p>
         <label class="visually-hidden" for="sort-select">Sort results</label>

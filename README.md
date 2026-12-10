@@ -120,8 +120,9 @@ Measured on 2026-12-11 with `tests/measure_perf.js` and Lighthouse 12.2.1
 (mobile preset, simulated throttling) against the gzip server. Full numbers and
 method: `reports/perf-2026-12-11.md`.
 
-- Lighthouse mobile: Performance **96-100** across runs (TBT 0-220 ms),
-  Accessibility **100**, Best Practices **100**, SEO **100**, CLS **0.023**.
+- Lighthouse mobile: Performance **96-100** across runs (TBT 0-220 ms, final UI
+  run 100 with TBT 10 ms), Accessibility **100**, Best Practices **100**,
+  SEO **100**, CLS **0-0.023**.
 - Search work after the 100 ms input debounce: median **9 ms** (PS4), **10 ms**
   (PS5).
 - Filters: median **33 ms** including the animation-frame floor (net max 29 ms).

@@ -174,3 +174,7 @@ the PS4 dataset, and make the platform layer measurable.
   `reports/perf-2026-12-11.md`.
 - Screenshots: `final-desktop-ps5.png`, `final-desktop-ps5-detail.png`,
   `final-desktop-both.png`, `final-mobile-ps5.png` plus the refreshed PS4 set.
+- UI/UX audit at 320/375/768/1440 px in both themes: fixed a hidden-panel
+  regression, mobile sheet scrolling, the mapping-table layout, header
+  wrapping, touch targets, related-code ordering, source grouping and dropdown
+  placement. Report: `reports/ui-audit-2026-12-11.md`.

@@ -77,7 +77,29 @@
   platform only when needed, so PS4 links stay short and legacy-compatible.
 - Layout stability: reserved widths for the count/date, one meta line item per
   row on mobile, and filter controls built before the data loads. CLS went from
-  0.121 to 0 in the in-page measurement (Lighthouse 0.023).
+  0.121 to 0 in the in-page measurement (Lighthouse 0-0.023).
+
+### UI/UX audit (2026-12-11)
+- Fixed a regression where closed filter panels stayed rendered (`display:
+  flex` overrode the browser's `[hidden]` rule) and covered the active-filter
+  chips, blocking chip clicks.
+- Mobile: the filter sheet scrolls its options and keeps "Clear selection" and
+  "Done" pinned and visible; the technical mappings table becomes labelled
+  cards instead of a squeezed three-column table; the header stays on one line
+  (short "About" label, site name hidden at 420 px and below).
+- Touch targets are 44 px on mobile (sort select, related chips, hex copy,
+  panel actions, help summary, theme toggle). No horizontal overflow at 320,
+  375, 768 or 1440 px, in either theme.
+- Related codes now precede the "Suggest a correction" link; regional
+  PlayStation Support sources are grouped into one row with per-region links
+  (PS5 CE-108255-1 went from 12 source rows to 6).
+- The mobile filter bar shrank from 182 to 128 px, so results start at 670 px
+  instead of 769 px on a 375x812 viewport; counts use thousands separators
+  ("4,139"); "Fix steps" is consistent across control, chip and badge; a
+  "Skip to results" link is available to keyboard users.
+- Desktop dropdowns place themselves above the toggle when there is no room
+  below and clamp to the viewport, with a matching max-height.
+- Report: `reports/ui-audit-2026-12-11.md`.
 
 ### Performance
 - The datasets are now fetched, parsed, indexed and queried in a Web Worker
@@ -86,7 +108,7 @@
   database loads.
 - Lighthouse mobile (gzip server, simulated throttling): Performance
   **96-100** across runs (TBT 0-220 ms), Accessibility **100**, Best Practices
-  **100**, SEO **100**, CLS **0.023**, LCP 1.4-1.7 s. Before the worker:
+  **100**, SEO **100**, CLS **0-0.023**, LCP 1.4-1.7 s. Before the worker:
   Performance 69-70 with 1.9-2.1 s TBT.
 - In-page measurements: search work after the 100 ms debounce median 9 ms (PS4)
   and 10 ms (PS5); filters median 33 ms including the ~30 ms frame floor; cached

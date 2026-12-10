@@ -18,7 +18,7 @@ async function waitBoot(page) {
 }
 
 async function waitCount(page, count) {
-  await page.waitForFunction((n) => document.querySelector("#code-count")?.textContent.trim() === String(n), count, { timeout: 20000 });
+  await page.waitForFunction((n) => document.querySelector("#code-count")?.textContent.trim() === n.toLocaleString("en-US"), count, { timeout: 20000 });
   await page.waitForTimeout(200);
 }
 
@@ -81,7 +81,7 @@ async function switchTo(page, platform) {
     pressed: [...document.querySelectorAll(".platform-btn")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.platform),
     exports: [...document.querySelectorAll("#export-links a")].map((a) => a.getAttribute("href")),
   }));
-  ok("default view is PS4", view.count === "4139" && view.scope === "PS4" && view.h1 === "PlayStation 4 Error Codes", view);
+  ok("default view is PS4", view.count === "4,139" && view.scope === "PS4" && view.h1 === "PlayStation 4 Error Codes", view);
   ok("default view marks PS4 pressed", view.pressed.length === 1 && view.pressed[0] === "ps4", view.pressed);
   ok("default exports point at PS4 files", view.exports.includes("data/errors.json") && view.exports.includes("data/ps5/Error_Code.csv") === false, view.exports);
   ok("default document title names the platform", /PlayStation 4 Error Codes/.test(view.title), view.title);
@@ -94,7 +94,7 @@ async function switchTo(page, platform) {
     h1: document.querySelector("#hero-title").textContent.trim(),
     exports: [...document.querySelectorAll("#export-links a")].map((a) => a.getAttribute("href")),
   }));
-  ok("PS5 dataset loads with 21,176 records", view.count === "21176" && view.scope === "PS5", view);
+  ok("PS5 dataset loads with 21,176 records", view.count === "21,176" && view.scope === "PS5", view);
   ok("PS5 exports point at PS5 files", view.exports.includes("data/ps5/errors.json") && view.exports.includes("data/ps5/Error_Code.csv"), view.exports);
 
   let r = await search(page, "CE-108255-1");
@@ -130,7 +130,7 @@ async function switchTo(page, platform) {
   await switchTo(page, "ps4");
   const switchMs = Date.now() - t0;
   const cached = await page.evaluate(() => document.querySelector("#code-count").textContent.trim());
-  ok("cached switch back to PS4", cached === "4139", cached);
+  ok("cached switch back to PS4", cached === "4,139", cached);
   ok("cached switch issues no new database request", dataRequests.length === before, dataRequests);
   ok("cached switch is fast", switchMs < 1000, `${switchMs} ms (includes test harness overhead)`);
 
@@ -141,7 +141,7 @@ async function switchTo(page, platform) {
     scope: document.querySelector("#code-scope").textContent.trim(),
     exports: [...document.querySelectorAll("#export-links a")].map((a) => a.getAttribute("href")),
   }));
-  ok("Both view shows the combined count", view.count === "25315" && view.scope === "PS4 and PS5", view);
+  ok("Both view shows the combined count", view.count === "25,315" && view.scope === "PS4 and PS5", view);
   ok("Both view offers the combined CSV", view.exports.includes("data/Error_Code.combined.csv"), view.exports);
 
   r = await search(page, "0x80020001");
@@ -228,7 +228,7 @@ async function switchTo(page, platform) {
   ok("mobile: no overflow with the switcher", !mobile.overflow, mobile);
   ok("mobile: platform buttons are 44px tap targets", mobile.buttonHeight >= 44, mobile);
   await mpage.click('.platform-btn[data-platform="ps5"]');
-  await mpage.waitForFunction(() => document.querySelector("#code-count").textContent.trim() === "21176", null, { timeout: 20000 });
+  await mpage.waitForFunction(() => document.querySelector("#code-count").textContent.trim() === "21,176", null, { timeout: 20000 });
   const mOverflow = await mpage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   ok("mobile: no overflow on the PS5 dataset", !mOverflow);
   await mctx.close();

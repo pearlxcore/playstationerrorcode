@@ -51,7 +51,7 @@ async function openDetail(page, code) {
     addLink: document.querySelector("a[href*='issues/new']")?.getAttribute("href") || null,
     chips: document.querySelectorAll(".chip").length,
   }));
-  ok("boot: code count populated", /^\d+$/.test(boot.count), boot.count);
+  ok("boot: code count populated", /^[\d,]+$/.test(boot.count), boot.count);
   ok("boot: snapshot date", boot.snapshot.trim() !== "" && boot.snapshot !== "unknown", boot.snapshot);
   ok("boot: add-code GitHub link", Boolean(boot.addLink && boot.addLink.includes("github.com")), boot.addLink);
   ok("boot: popular chips removed", boot.chips === 0, boot.chips);
@@ -202,7 +202,7 @@ async function openDetail(page, code) {
     url: location.search,
     pills: [...document.querySelectorAll(".pill")].map((p) => p.textContent.trim()),
   }));
-  ok("family filter narrows results", ceState.result.startsWith("3476"), ceState.result);
+  ok("family filter narrows results", ceState.result.startsWith("3,476"), ceState.result);
   ok("family filter writes URL", ceState.url.includes("family=CE"), ceState.url);
   ok("active filter chip shown", ceState.pills.length === 1, ceState.pills);
 
@@ -218,7 +218,7 @@ async function openDetail(page, code) {
   await page.check('#multi-panel-family input[value="CD"]');
   await page.waitForTimeout(300);
   const orState = await page.evaluate(() => ({
-    result: parseInt(document.querySelector("#result-count").textContent, 10),
+    result: parseInt(document.querySelector("#result-count").textContent.replace(/,/g, ""), 10),
     url: location.search,
   }));
   ok("OR within a group widens results", orState.result === 3477 && decodeURIComponent(orState.url).includes("family=CE,CD"), orState);
@@ -228,7 +228,7 @@ async function openDetail(page, code) {
   await page.check('#multi-panel-type input[value="Network"]');
   await page.waitForTimeout(300);
   const andState = await page.evaluate(() => ({
-    result: parseInt(document.querySelector("#result-count").textContent, 10),
+    result: parseInt(document.querySelector("#result-count").textContent.replace(/,/g, ""), 10),
     url: location.search,
   }));
   ok("AND across groups narrows results", andState.result > 0 && andState.result < 3477 && andState.url.includes("type=Network"), andState);
@@ -242,7 +242,7 @@ async function openDetail(page, code) {
   await page.click(".pill .pill-remove");
   await page.waitForTimeout(300);
   const afterRemove = await page.evaluate(() => ({
-    result: parseInt(document.querySelector("#result-count").textContent, 10),
+    result: parseInt(document.querySelector("#result-count").textContent.replace(/,/g, ""), 10),
     url: location.search,
     pills: [...document.querySelectorAll(".pill")].map((p) => p.textContent.trim()),
   }));
@@ -274,7 +274,7 @@ async function openDetail(page, code) {
     checked: document.querySelector('#multi-panel-family input[value="CD"]').checked,
     result: document.querySelector("#result-count").textContent,
   }));
-  ok("first option unchecks with a real click", firstOff.checked === false && firstOff.result.startsWith("4139"), firstOff);
+  ok("first option unchecks with a real click", firstOff.checked === false && firstOff.result.startsWith("4,139"), firstOff);
   await page.keyboard.press("Escape");
   await page.waitForTimeout(200);
 
@@ -285,7 +285,7 @@ async function openDetail(page, code) {
     result: document.querySelector("#result-count").textContent,
     url: location.search,
   }));
-  ok("clear all resets filters", clearedFilters.result.startsWith("4139") && !clearedFilters.url.includes("family"), clearedFilters);
+  ok("clear all resets filters", clearedFilters.result.startsWith("4,139") && !clearedFilters.url.includes("family"), clearedFilters);
 
   // shared filter URL loads state
   await page.goto(BASE + "?family=CE,NW&type=Network&trouble=1&sort=code", { waitUntil: "domcontentloaded" });
@@ -300,12 +300,12 @@ async function openDetail(page, code) {
 
   // obsolete parameters are ignored
   await page.goto(BASE + "?facility=Network%20stack&status=official", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelector("#result-count").textContent.trim().startsWith("4139"), null, { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#result-count").textContent.trim().startsWith("4,139"), null, { timeout: 15000 });
   const obsoleteFilters = await page.evaluate(() => ({
     result: document.querySelector("#result-count").textContent,
     pills: document.querySelectorAll(".pill").length,
   }));
-  ok("obsolete params ignored, page loads", obsoleteFilters.result.startsWith("4139") && obsoleteFilters.pills === 0, obsoleteFilters);
+  ok("obsolete params ignored, page loads", obsoleteFilters.result.startsWith("4,139") && obsoleteFilters.pills === 0, obsoleteFilters);
 
   // empty-result relax suggestions
   await page.goto(BASE + "?symptom=Disc+reading+failure&component=Bluetooth&trouble=1", { waitUntil: "domcontentloaded" });

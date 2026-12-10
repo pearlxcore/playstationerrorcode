@@ -61,6 +61,7 @@ Branch: `modernize-v2` @ base commit `0d6e69f`
 - [x] Troubleshooting: PS5 Safe Mode methods (Repair Console Storage, Clear System Software Cache, Reset PS5), documented risk semantics with negation handling
 - [x] Exports/URLs: per-platform JSON/CSV, combined CSV (25,315 rows), PS5 deep links, platform-free PS4 links
 - [x] Performance (measured): Lighthouse mobile performance 96-100 across runs (TBT 0-220 ms), accessibility/best-practices/SEO 100, CLS 0.023; search work 9-10 ms median; filters 33 ms incl. frame floor; cached switch 18 ms net; first PS5 load 250 ms; main-thread heap 10 MB
+- [x] UI/UX audit at 320/375/768/1440 px in both themes: fixed the hidden-panel regression, mobile filter sheet scrolling and pinned actions, mapping-table cards, header wrapping, 44 px touch targets, related-code ordering, source grouping, viewport-aware dropdowns, number formatting and a skip link; report in `reports/ui-audit-2026-12-11.md`
 - [x] Layout stability: CLS 0.121 -> 0 in-page (reserved count/date width, mobile meta line, filter controls built before load); removed backdrop blur
 - [x] Tests: 63 Python, 108 browser, zero console errors; CI builds, verifies and runs both suites at `/ps4errorcode/`
 - [x] Docs: README, CHANGELOG v3, About page, `reports/perf-2026-12-11.md`, updated screenshots (PS4/PS5/Both, desktop/mobile)
