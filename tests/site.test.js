@@ -1,0 +1,205 @@
+// Browser acceptance tests for the v2 site (Playwright, no test framework).
+// Usage: node tests/site.test.js [baseUrl]
+const path = require("path");
+const { chromium } = require(path.join(__dirname, "node_modules", "playwright"));
+
+const BASE = process.argv[2] || "http://127.0.0.1:8123/ps4errorcode/";
+let passed = 0, failed = 0;
+const consoleErrors = [];
+
+function ok(name, cond, extra) {
+  if (cond) { passed++; console.log("PASS", name); }
+  else { failed++; console.log("FAIL", name, extra ?? ""); }
+}
+
+async function search(page, q) {
+  await page.fill("#search-input", q);
+  await page.waitForFunction(() => !document.querySelector("#result-count").textContent.includes("Loading"), null, { timeout: 10000 });
+  await page.waitForTimeout(250); // debounce + render
+  return page.evaluate(() => ({
+    count: document.querySelector("#result-count").textContent.trim(),
+    codes: [...document.querySelectorAll(".result-row .code")].map((n) => n.textContent.trim()),
+  }));
+}
+
+async function openDetail(page, code) {
+  await page.evaluate((c) => {
+    const row = [...document.querySelectorAll(".result-row")].find((r) => r.querySelector(".code").textContent.trim() === c);
+    if (row) row.click();
+  }, code);
+  await page.waitForSelector("#detail:not([hidden])", { timeout: 5000 });
+  return page.evaluate(() => ({
+    title: document.querySelector("#detail h2")?.textContent.trim(),
+    text: document.querySelector("#detail").textContent,
+    url: location.search,
+  }));
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+  page.on("pageerror", (e) => consoleErrors.push(String(e)));
+
+  // 1. boot
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count").textContent !== "—", { timeout: 15000 });
+  const boot = await page.evaluate(() => ({
+    count: document.querySelector("#code-count").textContent,
+    snapshot: document.querySelector("#snapshot-date").textContent,
+    chips: document.querySelectorAll("#popular-chips .chip").length,
+  }));
+  ok("boot: code count populated", /^\d+$/.test(boot.count), boot.count);
+  ok("boot: snapshot date", boot.snapshot !== "—" && boot.snapshot !== "unknown", boot.snapshot);
+  ok("boot: popular chips", boot.chips >= 4, boot.chips);
+
+  // 2. exact code search
+  let r = await search(page, "CE-34878-0");
+  ok("exact CE-34878-0 first", r.codes[0] === "CE-34878-0", r.codes.slice(0, 3));
+
+  // 3. without hyphens / lowercase / partial
+  r = await search(page, "ce348780");
+  ok("no-hyphen search", r.codes.includes("CE-34878-0"), r.codes.slice(0, 3));
+  r = await search(page, "ce-34878-0");
+  ok("lowercase search", r.codes[0] === "CE-34878-0", r.codes.slice(0, 3));
+  r = await search(page, "ce-348");
+  ok("partial search", r.codes.includes("CE-34878-0"), r.codes.slice(0, 5));
+
+  // 4. macro + aliases
+  r = await search(page, "SCE_KERNEL_ERROR_EAGAIN");
+  ok("macro search finds CE-30035-1", r.codes.includes("CE-30035-1"), r.codes.slice(0, 3));
+  let d = await openDetail(page, "CE-30035-1");
+  ok("CE-30035-1 both aliases shown", d.text.includes("EAGAIN") && d.text.includes("EWOULDBLOCK"));
+
+  // 5. hex with/without 0x
+  r = await search(page, "0x80BA000C");
+  ok("hex search (0x)", r.codes.includes("CE-34878-0"), r.codes.slice(0, 3));
+  r = await search(page, "80ba000c");
+  ok("hex search (bare)", r.codes.includes("CE-34878-0"), r.codes.slice(0, 3));
+
+  // 6. seed codes present
+  for (const code of ["NP-36006-5", "WS-38495-9", "E-8222D405", "WC-40360-3"]) {
+    r = await search(page, code);
+    ok(`seed code ${code}`, r.codes.includes(code), r.codes.slice(0, 3));
+  }
+
+  // 7. description keyword
+  r = await search(page, "trophy");
+  ok("keyword 'trophy' finds NP-36006-5", r.codes.includes("NP-36006-5"), r.codes.slice(0, 5));
+
+  // 8. unknown query -> empty state
+  r = await search(page, "ZZ-99999-9");
+  ok("unknown query empty state", r.count.startsWith("0") && (await page.$(".state-card")) !== null, r.count);
+
+  // 9. detail view contents + deep link
+  await search(page, "CE-34878-0");
+  d = await openDetail(page, "CE-34878-0");
+  ok("detail opens with code", d.title === "CE-34878-0", d.title);
+  ok("detail has mappings", /0x80BA000C/.test(d.text));
+  ok("detail has sources", /Sources/.test(d.text) && /playstation\.com/.test(d.text));
+  ok("URL carries code", d.url.includes("code=CE-34878-0"), d.url);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
+  const afterReload = await page.evaluate(() => ({
+    detailVisible: !document.querySelector("#detail").hidden,
+    title: document.querySelector("#detail h2")?.textContent,
+  }));
+  ok("deep link survives reload", afterReload.detailVisible && afterReload.title === "CE-34878-0", afterReload);
+  await page.goBack();
+  await page.waitForTimeout(400);
+
+  // 10. keyboard shortcuts
+  await page.click("body", { position: { x: 5, y: 5 } });
+  await page.keyboard.press("/");
+  const focused = await page.evaluate(() => document.activeElement.id);
+  ok("'/' focuses search", focused === "search-input", focused);
+  await page.fill("#search-input", "CE-34878-0");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  await page.keyboard.press("Escape"); // first Escape closes an open detail, second clears the query
+  await page.waitForTimeout(300);
+  const cleared = await page.evaluate(() => document.querySelector("#search-input").value);
+  ok("Escape clears query", cleared === "", cleared);
+
+  // 11. filters
+  const facilityValue = await page.evaluate(() =>
+    [...document.querySelectorAll("#filter-facility option")].map((o) => o.value)
+      .find((v) => v.startsWith("System / application")));
+  await page.selectOption("#filter-facility", facilityValue);
+  await page.waitForTimeout(300);
+  const facilityCount = await page.evaluate(() => document.querySelector("#result-count").textContent);
+  ok("facility filter narrows results", /\d+/.test(facilityCount) && !facilityCount.includes("Loading"), facilityCount);
+  const pills = await page.evaluate(() => document.querySelectorAll("#active-filters .pill").length);
+  ok("active filter pill shown", pills >= 1, pills);
+  await page.click("#clear-filters");
+  await page.waitForTimeout(300);
+
+  // 12. theme toggle + persistence
+  const t0 = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.click("#theme-toggle");
+  const t1 = await page.evaluate(() => document.documentElement.dataset.theme);
+  ok("theme toggle flips", t0 !== t1, `${t0} -> ${t1}`);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const t2 = await page.evaluate(() => document.documentElement.dataset.theme);
+  ok("theme persists", t2 === t1, `${t1} -> ${t2}`);
+
+  // 13. XSS rendered as text
+  r = await search(page, "<img src=x onerror=alert(1)>");
+  const imgCount = await page.evaluate(() => document.querySelectorAll("#results img").length);
+  ok("malicious text not injected", imgCount === 0, imgCount);
+
+  // 14. load-more batching
+  await search(page, "CE-");
+  const loadMoreVisible = await page.evaluate(() => !document.querySelector("#load-more").hidden);
+  ok("batched results with load-more", loadMoreVisible);
+  const domRows = await page.evaluate(() => document.querySelectorAll(".result-row").length);
+  ok("DOM row count bounded (<=40)", domRows <= 40, domRows);
+
+  // 15. CSV still available at public path
+  const csvRes = await page.request.get(BASE.replace(/\/$/, "") + "/Error_Code.csv");
+  ok("Error_Code.csv available", csvRes.status() === 200, csvRes.status());
+
+  // 16. mobile layout
+  const mctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const mpage = await mctx.newPage();
+  mpage.on("pageerror", (e) => consoleErrors.push("mobile: " + e));
+  await mpage.goto(BASE, { waitUntil: "domcontentloaded" });
+  await mpage.waitForFunction(() => document.querySelector("#code-count").textContent !== "—", { timeout: 15000 });
+  const overflow = await mpage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  ok("mobile 375: no horizontal overflow", !overflow);
+  const tapTarget = await mpage.evaluate(() => {
+    const el = document.querySelector("#search-input");
+    return el ? el.getBoundingClientRect().height : 0;
+  });
+  ok("mobile: search input >= 44px", tapTarget >= 44, tapTarget);
+  await search(mpage, "CE-34878-0");
+  const mOverflow2 = await mpage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  ok("mobile: no overflow with results", !mOverflow2);
+
+  // 17. reduced motion
+  const rctx = await browser.newContext({ viewport: { width: 1024, height: 800 }, reducedMotion: "reduce" });
+  const rpage = await rctx.newPage();
+  await rpage.goto(BASE, { waitUntil: "domcontentloaded" });
+  await rpage.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
+  const dur = await rpage.evaluate(() => getComputedStyle(document.querySelector(".chip")).transitionDuration);
+  ok("reduced motion honoured", parseFloat(dur) <= 0.01, dur);
+
+  // 18. error + retry state
+  const ectx = await browser.newContext();
+  const epage = await ectx.newPage();
+  await epage.route("**/data/errors.json", (route) => route.fulfill({ status: 500, body: "boom" }));
+  await epage.goto(BASE, { waitUntil: "domcontentloaded" });
+  await epage.waitForSelector(".state-card button", { timeout: 10000 });
+  ok("fetch failure shows retry UI", true);
+  await epage.unroute("**/data/errors.json");
+  await epage.click(".state-card button");
+  await epage.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
+  ok("retry recovers", true);
+
+  // summary
+  ok("no console errors", consoleErrors.length === 0, consoleErrors.slice(0, 5));
+  console.log(`\n${passed} passed, ${failed} failed`);
+  await browser.close();
+  process.exit(failed ? 1 : 0);
+})();

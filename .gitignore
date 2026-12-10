@@ -1,0 +1,12 @@
+# dependencies
+tests/node_modules/
+
+# browser fetch profile (Cloudflare)
+research/.pw-profile/
+
+# large source snapshots (manifests + build outputs are committed)
+research/snapshots/*.html
+
+# intermediate audit runs
+reports/fresh-audit/
+research/snapshots/_probe-*.html

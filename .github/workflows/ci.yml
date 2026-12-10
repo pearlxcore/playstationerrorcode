@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [master, modernize-v2]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  data:
+    name: Data build & unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install beautifulsoup4
+      - name: Unit tests
+        run: python -m unittest -v tools.test_prepare_db
+      - name: Deterministic build (idempotent by design)
+        run: python tools/build.py
+      - name: Verify outputs
+        run: |
+          test -s data/errors.json
+          test -s Error_Code.csv
+          python - <<'EOF'
+          import json
+          d = json.load(open("data/errors.json"))
+          codes = {e["displayCode"] for e in d["errors"]}
+          for c in ["CE-34878-0", "CE-30035-1", "NP-36006-5", "WS-38495-9", "E-8222D405", "WC-40360-3"]:
+              assert c in codes, f"missing {c}"
+          print("spot codes present:", len(codes), "records")
+          EOF
+
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install deps
+        run: |
+          pip install beautifulsoup4
+          cd tests && npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Build data
+        run: python tools/build.py
+      - name: Serve & test
+        run: |
+          python -m http.server 8123 --bind 127.0.0.1 &
+          sleep 2
+          node tests/site.test.js http://127.0.0.1:8123/ps4errorcode/

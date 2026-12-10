@@ -1,81 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <title>PS4 Error Code Database</title>
-    <meta name="author" content="Derek Eder">
-    <meta content="PS4 Error Code Database" />
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PS4 Error Code Database — diagnostic reference</title>
+  <meta name="description" content="Searchable database of PlayStation 4 error codes: plain-English meanings, technical macro and hex mappings, and verified troubleshooting steps." />
+  <link rel="canonical" href="https://pearlxcore.github.io/ps4errorcode/" />
+  <meta property="og:title" content="PS4 Error Code Database" />
+  <meta property="og:description" content="Searchable PS4 error-code diagnostic reference with technical mappings and verified troubleshooting." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script>
+    // Apply persisted/system theme before paint to avoid a flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps4ec-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) { /* private mode */ }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="wordmark" href="./" aria-label="PS4 Error Code Database home">
+        <span class="ps4-badge" aria-hidden="true">PS4</span>
+        <span class="site-title">Error Code Database</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="about.html">About &amp; Sources</a>
+        <a href="https://github.com/pearlxcore/ps4errorcode" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Bootstrap core CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/dataTables.bootstrap.css" rel="stylesheet">
+  <main id="app">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">PS4 error codes, explained</h1>
+      <p class="tagline">
+        Search a code exactly as the console shows it — or by macro name, hex value or
+        symptom. Every entry lists what is known, where it came from, and what to try first.
+      </p>
 
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script type="text/javascript" src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script type="text/javascript" src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-  </head>
-
-  <body>
-    <div class="container-fluid">
-
-      <h3>PS4 Error Code Database</h3></br>
-      <h4>Error Code Structure</h4>
-      <h5>The errors that occur in libraries included in the SDK and in the system software are each allocated a hexadecimal error code with a macro constant for handling by applications, as well as a short error code to display for users.</h5>
-      <code>Macro constant &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| Hexadecimal Error Code | Short Error Code</code></br>
-      <code>SCE_KERNEL_ERROR_ENOENT | 0x80020002 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| CE-30002-5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></br>
-      </br>
-      <h5>The error codes returned by libraries and the system software are hexadecimal error codes. The hexadecimal error codes are 32-bit negative numbers with the upper 16 bits representing the library or module where the error occurred. Short error codes are character strings consisting of a two letter facility group ("CE", "NW", "NP", etc.) and a 5+1 digit short error number connected by hyphens.</h5>
-      
-      <code>Short Error Code | Facility Group | Short Error Number</code></br>
-      <code>CE-30002-5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| CE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 30002-5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></br>
-      </br>
-<h5>Exceptional errors that are not allocated a short error number will be displayed for users as short error codes using "E" and the hexadecimal error code connected by a hyphen.</h5>
-      
-      <code>Short Error Code | Facility Group | Hexadecimal Error Code</code></br>
-      <code>E-80000000&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| E &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 80000000&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></br>
-      <hr>
-
-      <div id='table-container'></div>
-
-    </div><!-- /.container -->
-
-    <footer class='footer'>
-      <div class='container-fluid'>
-        <hr />
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="text" inputmode="search" autocomplete="off" spellcheck="false"
+                 placeholder="Try CE-34878-0, ce348780, EAGAIN or 0x80BA000C…"
+                 aria-label="Search error codes" aria-describedby="search-help" />
+          <kbd class="hint" aria-hidden="true">/</kbd>
+        </div>
+        <button id="clear-search" type="button" aria-label="Clear search" hidden>&#10005;</button>
       </div>
-    </footer>
+      <p id="search-help" class="visually-hidden">
+        Results update as you type. Press slash to focus this box, Escape to clear it.
+      </p>
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script type="text/javascript" src="js/jquery.min.js"></script>
-    <script type="text/javascript" src="js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="js/jquery.csv.min.js"></script>
-    <script type="text/javascript" src="js/jquery.dataTables.min.js"></script>
-    <script type="text/javascript" src="js/dataTables.bootstrap.js"></script>
-    <script type="text/javascript" src="js/csv_to_html_table.js"></script>
+      <p class="meta-line">
+        <span><strong id="code-count">—</strong> unique codes</span>
+        <span>Data snapshot: <strong id="snapshot-date">—</strong></span>
+        <span><a href="data/errors.json" download>JSON export</a> · <a href="Error_Code.csv" download>CSV export</a></span>
+      </p>
 
+      <div class="chips" id="popular-chips" role="group" aria-label="Popular verified examples"></div>
 
-    <script type="text/javascript">
-      function format_link(link){
-        if (link)
-          return "<a href='" + link + "' target='_blank'>" + link + "</a>";
-        else
-          return "";
-      }
+      <details class="help-block">
+        <summary>How PS4 error codes are structured</summary>
+        <div class="help-body">
+          <p>Most consumer codes look like <code>XX-#####-Y</code>: a facility prefix
+          (CE = system/application, NW = network, SU = system update, NP/WS/WC/WV = PSN services),
+          a five-digit serial number, and a check digit. Some PSN errors instead appear as
+          hexadecimal codes such as <code>E-8222D405</code>.</p>
+          <ul>
+            <li>Search with or without hyphens — <code>CE-34878-0</code> and <code>ce348780</code> both work.</li>
+            <li>Macro names like <code>SCE_KERNEL_ERROR_EAGAIN</code> and hex values with or without <code>0x</code> are searchable.</li>
+            <li>One code can have several macro aliases (for example CE-30035-1 is both EAGAIN and EWOULDBLOCK).</li>
+            <li>A hex value can map to more than one code, so hex is a hint, never a unique key.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
 
-      CsvToHtmlTable.init({
-        csv_path: 'Error_Code.csv',
-        element: 'table-container', 
-        allow_download: false,
-        csv_options: {separator: ',', delimiter: '"'},
-        datatables_options: {"paging": true},
-      });
-    </script>
-  </body>
+    <section aria-label="Filters">
+      <div class="filters" id="filters">
+        <label>Facility
+          <select id="filter-facility"><option value="">All</option></select>
+        </label>
+        <label>Topic
+          <select id="filter-topic"><option value="">All</option></select>
+        </label>
+        <label>Confidence
+          <select id="filter-status">
+            <option value="">All</option>
+            <option value="official">Official (Sony)</option>
+            <option value="community-documented">Community-documented</option>
+            <option value="legacy-unverified">Legacy, unverified</option>
+          </select>
+        </label>
+        <label class="filter-toggle">
+          <input type="checkbox" id="filter-trouble" /> Has troubleshooting
+        </label>
+        <button id="clear-filters" type="button">Clear filters</button>
+      </div>
+      <div class="active-filters" id="active-filters" aria-live="polite"></div>
+    </section>
+
+    <section id="results-section" aria-label="Results">
+      <div class="results-head">
+        <p id="result-count" role="status" aria-live="polite">Loading database…</p>
+        <label class="visually-hidden" for="sort-select">Sort results</label>
+        <select id="sort-select" class="sort-select">
+          <option value="relevance">Sort: relevance</option>
+          <option value="code">Sort: code A→Z</option>
+          <option value="facility">Sort: facility</option>
+        </select>
+      </div>
+      <div class="results" id="results"></div>
+      <button id="load-more" type="button" hidden>Show more results</button>
+    </section>
+
+    <section id="detail" class="detail" aria-label="Error detail" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>Maintained by <a href="https://github.com/pearlxcore">pearlxcore</a> · independent community project, not affiliated with Sony</span>
+      <span><a href="about.html">Methodology, sources &amp; licenses</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
 </html>

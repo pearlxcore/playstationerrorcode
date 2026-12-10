@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About &amp; Sources — PS4 Error Code Database</title>
+  <meta name="description" content="Methodology, sources, licenses and scope limitations of the PS4 Error Code Database." />
+  <link rel="canonical" href="https://pearlxcore.github.io/ps4errorcode/about.html" />
+  <link rel="icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps4ec-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="wordmark" href="./" aria-label="PS4 Error Code Database home">
+        <span class="ps4-badge" aria-hidden="true">PS4</span>
+        <span class="site-title">Error Code Database</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="index.html">Search</a>
+        <a href="https://github.com/pearlxcore/ps4errorcode" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="prose">
+      <h1>About this database</h1>
+      <p>
+        An independent, community-maintained diagnostic reference for PlayStation&nbsp;4 error
+        codes. It is not affiliated with Sony Interactive Entertainment, uses no official Sony
+        logo, and makes no claim to list every PS4 error that exists worldwide.
+      </p>
+
+      <h2>Where the data comes from</h2>
+      <ul>
+        <li>
+          <strong>Official Sony support pages</strong> — the PS4 error-code index and per-code
+          detail pages from <a href="https://www.playstation.com/en-us/support/error-codes/ps4/" rel="noopener">playstation.com</a>,
+          plus the Safe Mode and system software guides. Entries sourced here are marked
+          <em>Official</em>.
+        </li>
+        <li>
+          <strong>PSGenieDev / PS4 Developer Wiki</strong> — the
+          <a href="https://www.psdevwiki.com/ps4/Error_Codes" rel="noopener">Error_Codes</a> page,
+          which documents kernel, SDK and web-API codes with macro names and hex values.
+          Entries sourced here are marked <em>Community</em>.
+        </li>
+        <li>
+          <strong>Legacy database</strong> — the original 2015-era table shipped with this
+          repository (psdevwiki-derived), preserved row-for-row and marked
+          <em>Legacy</em> where nothing newer confirms it.
+        </li>
+      </ul>
+
+      <h2>How entries are built</h2>
+      <p>
+        Every published entry needs at least one recorded source. Codes are normalised for
+        matching only (case, Unicode dashes); original values are retained as evidence.
+        A code can carry several macro aliases and hex mappings, and a hex value can map to
+        more than one code — hex is a hint, never a unique key. Conflicts between sources are
+        kept and flagged, not silently merged. Consumer symptoms are separated from technical
+        meaning, and troubleshooting steps carry a risk level: anything destructive
+        (initialize, rebuild database, local-user deletion) is marked and preceded by a backup step.
+      </p>
+      <p>
+        Data is rebuilt by a deterministic script (<code>tools/prepare_db.py</code>) from cached
+        source snapshots; the same inputs always produce the same database, and automated tests
+        guard CSV quoting, tail repairs, alias retention and normalization rules.
+      </p>
+
+      <h2>Licenses &amp; attribution</h2>
+      <p>
+        The legacy table in this repository was originally sourced from
+        <a href="https://www.psdevwiki.com/ps4/Error_Codes" rel="noopener">psdevwiki.com</a> and is
+        kept with its credits. The PS4 Developer Wiki publishes under the
+        <a href="https://www.gnu.org/licenses/fdl-1.2.html" rel="noopener">GNU Free Documentation
+        License 1.2</a> unless a page says otherwise; derived identifiers (codes, macro names,
+        hex values) are factual data, and wiki prose is summarised rather than copied. Official
+        Sony pages are quoted or summarised with links, not redeployed wholesale. This project's
+        own code and design are provided as-is for repair and reference use.
+      </p>
+
+      <h2>Scope limits</h2>
+      <ul>
+        <li>Coverage is reported against the snapshots actually captured on the data-snapshot date — not an invented “100%”.</li>
+        <li>Hardware/service-manual codes live in a separate namespace and are not mixed into consumer codes.</li>
+        <li>Some legacy remedies are obsolete or overly prescriptive; they are archived, not presented as recommendations.</li>
+        <li>One error code rarely proves a single failed component — treat steps as ordered hypotheses, not diagnoses.</li>
+      </ul>
+
+      <h2>Corrections</h2>
+      <p>
+        Spotted something wrong or missing? Open an issue on
+        <a href="https://github.com/pearlxcore/ps4errorcode/issues" rel="noopener">GitHub</a> —
+        the database, its sources and its tests are all in the repository.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>Maintained by <a href="https://github.com/pearlxcore">pearlxcore</a> · independent community project, not affiliated with Sony</span>
+      <span><a href="about.html">Methodology, sources &amp; licenses</a></span>
+    </div>
+  </footer>
+
+  <script type="module">
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ps4ec-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
