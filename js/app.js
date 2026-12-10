@@ -688,7 +688,8 @@ async function loadData(attempt = 1) {
     renderChips();
     readUrlState();
     refresh({ pushUrl: false });
-    if (state.code) expandByCode(state.code);
+    // Deep links keep ?code= in the URL but do not auto-expand on load;
+    // the user opens the row themselves (Back/Forward within the session still restores expansion).
   } catch (err) {
     if (attempt < 3) {
       showError(`Could not load the error database (${err.message}).`, () => loadData(attempt + 1));

@@ -103,9 +103,9 @@ async function openDetail(page, code) {
   await page.waitForFunction(() => document.querySelector("#code-count")?.textContent !== "—", { timeout: 15000 });
   const afterReload = await page.evaluate(() => ({
     detailVisible: Boolean(document.querySelector(".result-row.expanded")),
-    title: document.querySelector(".result-row.expanded .detail-code")?.textContent,
+    urlHasCode: location.search.includes("code=CE-34878-0"),
   }));
-  ok("deep link survives reload", afterReload.detailVisible && afterReload.title === "CE-34878-0", afterReload);
+  ok("deep link survives reload (URL kept, no auto-expand)", afterReload.urlHasCode && !afterReload.detailVisible, afterReload);
   await page.goBack();
   await page.waitForSelector("#search-input", { timeout: 15000 });
   await page.waitForTimeout(400);
