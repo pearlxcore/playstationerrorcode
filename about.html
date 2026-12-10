@@ -117,12 +117,23 @@
     </div>
   </footer>
 
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
   <script type="module">
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const root = document.documentElement;
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("ps4ec-theme", next); } catch (e) {}
+    });
+    const backToTop = document.getElementById("back-to-top");
+    const update = () => backToTop.classList.toggle("visible", window.scrollY > 600);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   </script>
 </body>

@@ -633,6 +633,23 @@ window.addEventListener("popstate", () => {
   if (state.code) expandByCode(state.code);
 });
 
+/* ---------------------------------------------------------------- back to top */
+
+const backToTop = $("#back-to-top");
+
+function updateBackToTop() {
+  backToTop.classList.toggle("visible", window.scrollY > 600);
+}
+
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
+});
+
 /* ---------------------------------------------------------------- boot */
 
 function fillFilterOptions() {

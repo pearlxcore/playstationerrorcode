@@ -334,6 +334,37 @@ kbd.hint {
 .help-block .help-body ul { padding-left: 20px; }
 .help-block .help-body li { margin: 4px 0; }
 
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+.back-to-top:hover { color: var(--text); border-color: var(--accent); }
+
+.back-to-top svg { width: 20px; height: 20px; }
+
+@media (max-width: 760px) {
+  .back-to-top { right: 12px; bottom: 12px; }
+}
+
 /* ---------- filters ---------- */
 
 .filters {

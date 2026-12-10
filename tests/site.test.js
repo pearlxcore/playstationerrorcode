@@ -221,6 +221,18 @@ async function openDetail(page, code) {
   await epage.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
   ok("retry recovers", true);
 
+  // 19. back-to-top button
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(500);
+  const btt = await page.evaluate(() => ({
+    visible: document.querySelector("#back-to-top").classList.contains("visible"),
+  }));
+  ok("back-to-top appears when scrolled", btt.visible, btt);
+  await page.click("#back-to-top");
+  await page.waitForTimeout(1200);
+  const backHome = await page.evaluate(() => window.scrollY);
+  ok("back-to-top returns to top", backHome === 0, backHome);
+
   // summary
   ok("no console errors", consoleErrors.length === 0, consoleErrors.slice(0, 5));
   console.log(`\n${passed} passed, ${failed} failed`);
