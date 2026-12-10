@@ -189,7 +189,7 @@ main {
 .hero .tagline {
   margin: 0 0 20px;
   color: var(--text-dim);
-  max-width: 62ch;
+  max-width: none;
 }
 
 .search-row {
