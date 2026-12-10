@@ -1,0 +1,312 @@
+[
+  {
+    "code": "WS-38495-9",
+    "macro": null,
+    "hex": null,
+    "summary": "Sony Pictures Core sign-in failure",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "CE-33729-4",
+    "macro": null,
+    "hex": null,
+    "summary": "Connection to PlayStation failed",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WC-40360-3",
+    "macro": null,
+    "hex": null,
+    "summary": "Store service problem",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-46332-8",
+    "macro": null,
+    "hex": null,
+    "summary": "PlayStation Plus download failure",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "NP-34958-9",
+    "macro": null,
+    "hex": null,
+    "summary": "Game displays a padlock",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "E-8222D405",
+    "macro": null,
+    "hex": null,
+    "summary": "Friend request could not be sent",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "CE-46062-8",
+    "macro": null,
+    "hex": null,
+    "summary": "Application error",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "NP-46042-6",
+    "macro": null,
+    "hex": null,
+    "summary": "Incorrect information entered",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-45487-8",
+    "macro": null,
+    "hex": null,
+    "summary": "Voucher already used",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-45480-1",
+    "macro": null,
+    "hex": null,
+    "summary": "Voucher region differs from account region",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "SU-41333-4",
+    "macro": null,
+    "hex": null,
+    "summary": "System software update problem",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "CE-41521-3",
+    "macro": null,
+    "hex": null,
+    "summary": "Incompatible Bluetooth device",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WC-34731-8",
+    "macro": null,
+    "hex": null,
+    "summary": "Invalid card details",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "SU-42481-9",
+    "macro": null,
+    "hex": null,
+    "summary": "System update unsuccessful",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-43709-3",
+    "macro": null,
+    "hex": null,
+    "summary": "Check card expiry",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "NP-37602-8",
+    "macro": null,
+    "hex": null,
+    "summary": "Account linking failed",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "E-8210604A",
+    "macro": null,
+    "hex": null,
+    "summary": "Payment failure",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-43689-0",
+    "macro": null,
+    "hex": null,
+    "summary": "Payment failure",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "CE-41902-6",
+    "macro": null,
+    "hex": null,
+    "summary": "Incompatible USB storage",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-43701-5",
+    "macro": null,
+    "hex": null,
+    "summary": "Insufficient wallet balance",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WC-34737-4",
+    "macro": null,
+    "hex": null,
+    "summary": "Check stored payment details",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-45479-9",
+    "macro": null,
+    "hex": null,
+    "summary": "Voucher already used",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "NP-31866-4",
+    "macro": null,
+    "hex": null,
+    "summary": "Online save data problem",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-44949-0",
+    "macro": null,
+    "hex": null,
+    "summary": "Temporary action restriction",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-44369-6",
+    "macro": null,
+    "hex": null,
+    "summary": "Possible service maintenance",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "CE-42288-4",
+    "macro": null,
+    "hex": null,
+    "summary": "PlayStation connection error",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "NP-41772-1",
+    "macro": null,
+    "hex": null,
+    "summary": "Primary console activation problem",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/",
+    "source_type": "official_index",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "CD-30774-1",
+    "macro": null,
+    "hex": null,
+    "summary": "Update data not located",
+    "source_url": "https://www.psdevwiki.com/ps4/index.php?title=Error_Codes&oldid=296511",
+    "source_type": "community_reference",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "CE-35306-7",
+    "macro": "SCE_APP_CONTENT_ERROR_DOWNLOAD_ENTRY_FULL",
+    "hex": "0x80D9000B",
+    "summary": "Download entry limit reached",
+    "source_url": "https://www.psdevwiki.com/ps4/index.php?title=Error_Codes&oldid=296511",
+    "source_type": "community_reference",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "WS-36619-5",
+    "macro": "SCE_NP_WEBAPI_SERVER_ERROR_ASM_RATE_LIMIT_EXCEEDED",
+    "hex": "0x8220020B",
+    "summary": "API request limit reached",
+    "source_url": "https://www.psdevwiki.com/ps4/index.php?title=Error_Codes&oldid=296511",
+    "source_type": "community_reference",
+    "baseline_status": "not_found_in_public_csv",
+    "checked": "2026-12-10"
+  },
+  {
+    "code": "NP-36006-5",
+    "macro": null,
+    "hex": null,
+    "summary": "Possible trophy data corruption",
+    "source_url": "https://www.playstation.com/en-us/support/error-codes/ps4/np-36006-5/",
+    "source_type": "official_detail",
+    "baseline_status": "malformed_tail_candidate",
+    "checked": "2026-12-10"
+  }
+]

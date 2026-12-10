@@ -765,7 +765,8 @@ def main() -> int:
     ap.add_argument("csv_path")
     ap.add_argument("--out", required=True)
     ap.add_argument("--scan-dir", default=None)
-    ap.add_argument("--seed", default=str(Path(__file__).resolve().parent.parent.parent / "PS4_Verified_Error_Code_Seed.json"))
+    ap.add_argument("--seed", default=str(Path(__file__).resolve().parent.parent / "research" / "seed" / "PS4_Verified_Error_Code_Seed.json"))
+    ap.add_argument("--no-seed", action="store_true", help="build without the verified seed (explicit only)")
     ap.add_argument("--previous", default=None,
                     help="previously published errors.json, used to derive genuine updatedOn dates")
     ap.add_argument("--today", default=None, help="override the build date (YYYY-MM-DD)")
@@ -776,12 +777,25 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     legacy, diags = parse_legacy(csv_path)
-    seed = json.loads(Path(args.seed).read_text(encoding="utf-8")) if Path(args.seed).exists() else []
+
+    # Required inputs must never be silently ignored: a missing seed or a
+    # missing scan directory is a hard error, not a smaller database.
+    seed_path = Path(args.seed)
+    if args.no_seed:
+        seed = []
+    elif seed_path.exists():
+        seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    else:
+        print(f"MISSING SEED: {seed_path} (pass --seed or --no-seed explicitly)", file=sys.stderr)
+        return 2
 
     official_by_region = {}
     wiki_by_file = {}
     wiki_stats = {}
     scan = Path(args.scan_dir) if args.scan_dir else None
+    if scan and not scan.exists():
+        print(f"MISSING SCAN DIR: {scan}", file=sys.stderr)
+        return 2
     if scan and scan.exists():
         for p in sorted(scan.glob("official-*.html")):
             region = p.stem.replace("official-", "")
@@ -861,7 +875,7 @@ def main() -> int:
     if seed:
         sources.append({"id": "verified-seed", "type": "verified-seed",
                         "url": None, "retrieved": today,
-                        "note": "Research-pack verified seed (30 codes)."})
+                        "note": f"Research-pack verified seed ({len(seed)} codes)."})
 
     data = {
         "meta": {

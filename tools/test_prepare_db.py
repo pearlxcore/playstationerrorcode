@@ -257,8 +257,9 @@ class TestRealCsvEndToEnd(unittest.TestCase):
             self.assertEqual(diags["physical_lines"], 1603)
             self.assertGreaterEqual(len(diags["repairs"]), 1)
         self.assertEqual(diags["quarantined"], [])
-        seed_path = ROOT.parent / "PS4_Verified_Error_Code_Seed.json"
-        seed = json.loads(seed_path.read_text(encoding="utf-8")) if seed_path.exists() else []
+        seed_path = ROOT / "research" / "seed" / "PS4_Verified_Error_Code_Seed.json"
+        self.assertTrue(seed_path.exists(), "in-repo seed missing")
+        seed = json.loads(seed_path.read_text(encoding="utf-8"))
         canonical = pdb.build_canonical(legacy, seed, {}, {})
         codes = {pdb.normalize_code(e["displayCode"]) for e in canonical}
         for s in seed:
@@ -344,6 +345,76 @@ class TestClassification(unittest.TestCase):
         classified = dict(rec)
         pdb.classify_record(classified, set(), "2026-12-10")
         self.assertEqual(before, pdb.content_fingerprint(classified))
+
+
+class TestBuildIntegrity(unittest.TestCase):
+    """build.py validation must catch removals, not just spot codes."""
+
+    def rec(self, code, **kw):
+        base = {"displayCode": code, "mappings": [], "aliases": [], "consumerSummary": None,
+                "technicalSummary": None, "troubleshooting": [], "sourceIds": ["x"],
+                "types": [], "symptoms": [], "components": [], "methods": [], "risks": [],
+                "techFlags": [], "descriptionFlags": [], "topics": []}
+        base.update(kw)
+        return base
+
+    def test_validate_catches_removed_codes(self):
+        import build as bld
+        staged = {"errors": [self.rec("CE-34878-0")]}
+        previous = {"errors": [self.rec("CE-34878-0"), self.rec("CD-30774-1")]}
+        problems = bld.validate(staged, previous)
+        self.assertTrue(any("removed codes" in p for p in problems))
+
+    def test_validate_catches_lost_fields(self):
+        import build as bld
+        staged = {"errors": [self.rec("CE-34878-0",
+                                      mappings=[{"macro": "M", "hex": "0x1"}],
+                                      aliases=["A"], consumerSummary="desc",
+                                      troubleshooting=[{"text": "step"}])]}
+        previous = {"errors": [self.rec("CE-34878-0",
+                                        mappings=[{"macro": "M", "hex": "0x1"}, {"macro": "M2", "hex": None}],
+                                        aliases=["A", "B"], consumerSummary="desc",
+                                        troubleshooting=[{"text": "step"}, {"text": "step 2"}])]}
+        problems = bld.validate(staged, previous)
+        joined = " | ".join(problems)
+        self.assertIn("lost mappings", joined)
+        self.assertIn("lost aliases", joined)
+        self.assertIn("lost steps", joined)
+
+    def test_validate_accepts_identical_inputs(self):
+        import build as bld
+        errors = [self.rec(c) for c in bld.SPOT_CODES]
+        db = {"errors": errors}
+        self.assertEqual(bld.validate(db, db), [])
+
+    def test_missing_seed_is_hard_error(self):
+        """A rebuild must never silently ignore a required input."""
+        import build as bld
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            csvp = write_csv(tmp, LEGACY_HEADER + '"CE-34878-0","SCE_APP","Crash."\n')
+            out = tmp / "out"
+            cmd = [sys.executable, str(TOOLS / "prepare_db.py"), str(csvp), "--out", str(out),
+                   "--seed", str(tmp / "absent-seed.json")]
+            r = subprocess_run(cmd)
+            self.assertEqual(r.returncode, 2)
+            self.assertFalse((out / "errors.json").exists())
+
+    def test_explicit_no_seed_is_allowed(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            csvp = write_csv(tmp, LEGACY_HEADER + '"CE-34878-0","SCE_APP","Crash."\n')
+            out = tmp / "out"
+            cmd = [sys.executable, str(TOOLS / "prepare_db.py"), str(csvp), "--out", str(out),
+                   "--no-seed"]
+            r = subprocess_run(cmd)
+            self.assertEqual(r.returncode, 0)
+            self.assertTrue((out / "errors.json").exists())
+
+
+def subprocess_run(cmd):
+    import subprocess
+    return subprocess.run(cmd, capture_output=True, text=True)
 
 
 if __name__ == "__main__":
