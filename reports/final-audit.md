@@ -1,4 +1,4 @@
-# PS4 Error Code Database - before/after audit
+# PlayStation Error Code Database - before/after audit
 
 Date: 2026-12-10 · Branch: `modernize-v2` · Base commit: `0d6e69f`
 Master spec: research pack `PS4_Local_LLM_Master_Prompt.md` + `PS4_Verified_Error_Code_Seed.json`

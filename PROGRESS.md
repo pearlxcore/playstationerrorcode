@@ -1,4 +1,4 @@
-# PS4 Error Code DB v2 - progress checklist
+# PlayStation Error Code Database - progress checklist
 
 Master spec: `../PS4_Local_LLM_Master_Prompt.md` (research pack)
 Verified seed: `../PS4_Verified_Error_Code_Seed.json` (30 codes)

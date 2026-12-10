@@ -144,7 +144,9 @@ method: `reports/perf-2026-12-11.md`.
 ## Deployment
 
 Static GitHub Pages - no build step required at deploy time because `data/` and
-the CSV exports are committed build artifacts:
+the CSV exports are committed build artifacts. The repository and Pages path
+stay `ps4errorcode` for link stability; the site name is PlayStation Error Code
+Database.
 
 1. Merge the `modernize-v2` branch (after owner approval).
 2. Pages settings stay as-is (branch `/root`). The public URLs
