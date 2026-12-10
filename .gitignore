@@ -4,8 +4,8 @@ tests/node_modules/
 # browser fetch profile (Cloudflare)
 research/.pw-profile/
 
-# large source snapshots (manifests + build outputs are committed)
-research/snapshots/*.html
+# source snapshots: HTML sources are committed so a clean checkout
+# reproduces the full database (36 MB)
 
 # intermediate audit runs
 reports/fresh-audit/
@@ -13,4 +13,6 @@ research/snapshots/_probe-*.html
 
 # build scratch: copy of the previous database used for genuine updatedOn dates
 data/errors.previous.json
+data/.staging/
+data/.staging2/
 tools/__pycache__/
