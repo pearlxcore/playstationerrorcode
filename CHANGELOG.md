@@ -96,6 +96,9 @@
   ignored without errors.
 - Expanded details show a read-only Classification block (family, type,
   symptom, component, method, risk) with a note that it is not a diagnosis.
+- Deep-linked or related-selected codes are pinned to the top of the result
+  list when an active filter would otherwise hide them, so their detail
+  always opens without manually removing filters.
 
 ### Performance (measured, not assumed)
 - `tests/measure_perf.js` now measures filter interactions on the full

@@ -489,13 +489,25 @@ function runSearch() {
   matches = scored.map((x) => x.rec);
 }
 
+/* A deep-linked or related-selected code must stay reachable even when the
+   active filters exclude it: pin it to the top of the list so its detail can
+   open without manually removing the filters. */
+function withPinnedTarget(list) {
+  if (!state.code) return list;
+  const rec = BY_CODE.get(state.code);
+  if (!rec) return list;
+  const norm = normCode(rec.displayCode);
+  if (list.some((r) => normCode(r.displayCode) === norm)) return list;
+  return [rec, ...list];
+}
+
 function applyFilters() {
   let list = matches;
   if (hasActiveFilters()) list = list.filter((r) => matchesSelection(r, null));
   if (state.trouble) list = list.filter((r) => (r.troubleshooting || []).length > 0);
   if (state.sort === "code") list = [...list].sort((a, b) => a.displayCode.localeCompare(b.displayCode));
   else if (state.sort === "facility") list = [...list].sort((a, b) => a.facility.localeCompare(b.facility) || a.displayCode.localeCompare(b.displayCode));
-  return list;
+  return withPinnedTarget(list);
 }
 
 /* ---------------------------------------------------------------- rendering */
@@ -612,24 +624,23 @@ function expandRow(row, rec, { push = true } = {}) {
   });
 }
 
-/* Expand by code: works for deep links and related-code chips.
-   If the row is not currently rendered, search for the exact code first. */
+/* Expand by code: works for deep links and related-code chips. The target
+   code is pinned to the top of the list when the active filters would
+   otherwise hide it, so its detail always opens. */
 function expandByCode(code, { push = false } = {}) {
   const norm = normCode(code);
-  let row = els.results.querySelector(`.result-row[data-code="${CSS.escape(norm)}"]`);
-  if (!row) {
-    const rec = BY_CODE.get(norm);
-    if (!rec) return false;
-    if (normCode(state.query) !== norm) {
-      els.search.value = rec.displayCode;
-      state.query = rec.displayCode;
-      els.clearSearch.hidden = false;
-      refresh({ pushUrl: false });
-    }
-    row = els.results.querySelector(`.result-row[data-code="${CSS.escape(norm)}"]`);
+  const rec = BY_CODE.get(norm);
+  if (!rec) return false;
+  state.code = norm;
+  if (normCode(state.query) !== norm) {
+    els.search.value = rec.displayCode;
+    state.query = rec.displayCode;
+    els.clearSearch.hidden = false;
   }
+  refresh({ pushUrl: false });
+  const row = els.results.querySelector(`.result-row[data-code="${CSS.escape(norm)}"]`);
   if (!row) return false;
-  expandRow(row, BY_CODE.get(norm) || rec_of_row(row), { push });
+  expandRow(row, rec, { push });
   return true;
 }
 

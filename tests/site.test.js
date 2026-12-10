@@ -303,6 +303,36 @@ async function openDetail(page, code) {
   const panelClosed = await page.evaluate(() => document.querySelector("#multi-panel-symptom").hidden);
   ok("Escape closes an open filter panel", panelClosed === true, panelClosed);
 
+  // related chip under an active filter still opens its detail (pinned target)
+  await page.goto(BASE + "?code=CE-34878-0&component=Wi-Fi", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
+  await page.waitForTimeout(500);
+  const pinned = await page.evaluate(() => ({
+    rows: [...document.querySelectorAll(".result-row")].map((r) => r.dataset.code),
+    pills: document.querySelectorAll(".pill").length,
+  }));
+  ok("deep-linked code pinned under an excluding filter", pinned.rows[0] === "CE-34878-0" && pinned.pills === 1, pinned);
+  await page.evaluate(() => document.querySelector(".result-row-head").click());
+  await page.waitForSelector(".result-row.expanded", { timeout: 5000 });
+  const hasRelated = await page.evaluate(() => document.querySelectorAll(".related .chip, .related button").length);
+  ok("pinned code expands with related chips", hasRelated > 0, hasRelated);
+  await page.evaluate(() => document.querySelector(".related .chip, .related button").click());
+  await page.waitForTimeout(500);
+  const afterRelated = await page.evaluate(() => {
+    const open = document.querySelector(".result-row.expanded");
+    return {
+      openCode: open ? open.dataset.code : null,
+      hasDetail: Boolean(open && open.querySelector(".classification")),
+      filterKept: document.querySelectorAll(".pill").length === 1,
+    };
+  });
+  ok("related chip opens its detail despite the filter", afterRelated.openCode === "CE-30001-4" && afterRelated.hasDetail && afterRelated.filterKept, afterRelated);
+
+  // leave a clean page for the following tests
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
+  await page.waitForTimeout(300);
+
   // 12. theme toggle + persistence
   const t0 = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.click("#theme-toggle");
