@@ -46,8 +46,6 @@ const els = {
 const BATCH = 40;
 
 const DEFAULT_PLATFORM = "ps4";
-const ALL = "all";
-const PLATFORM_IDS = ["ps4", "ps5"];
 
 /* The default dataset path is known before the manifest arrives so the first
    database request can start in parallel with the manifest request. A build
@@ -201,9 +199,6 @@ els.themeToggle.addEventListener("click", () => {
 /* ---------------------------------------------------------------- platforms */
 
 function platformInfo(id) {
-  if (id === ALL) {
-    return { platform: ALL, displayName: "PlayStation", namespace: "software", dataPath: null, exportPath: null, recordCount: 0 };
-  }
   const found = (MANIFEST?.platforms || []).find((p) => p.platform === id);
   if (found) return found;
   return {
@@ -219,7 +214,9 @@ function platformInfo(id) {
 function rememberedPlatform() {
   try {
     const saved = localStorage.getItem("ps4ec-platform");
-    if (saved === "ps4" || saved === "ps5" || saved === ALL) return saved;
+    // "all" may be left over from the removed Both view; fall back to PS4.
+    if (saved === "ps5") return "ps5";
+    if (saved === "ps4") return "ps4";
   } catch { /* private mode */ }
   return DEFAULT_PLATFORM;
 }
@@ -279,7 +276,7 @@ async function setView(id) {
 }
 
 function viewScopeLabel() {
-  return state.platform === ALL ? "PS4 or PS5" : platformInfo(state.platform).displayName;
+  return platformInfo(state.platform).displayName;
 }
 
 /* ---------------------------------------------------------------- sources */
@@ -720,7 +717,6 @@ function resultRow(rec) {
   head.appendChild(mid);
 
   const badges = el("div", "badges");
-  if (state.platform === ALL) badges.appendChild(el("span", "badge platform", rec.platform));
   if (hasSteps(rec)) badges.appendChild(el("span", "badge", "Fix steps"));
   head.appendChild(badges);
 
@@ -820,7 +816,6 @@ function renderDetailContent(rec, container) {
   const top = el("div", "detail-top");
   const h2 = el("h2", "detail-code", rec.displayCode);
   top.appendChild(h2);
-  if (state.platform === ALL) top.appendChild(el("span", "badge platform", rec.platform));
 
   const actions = el("div", "detail-actions");
   const copyCode = el("button", "btn");
@@ -1164,9 +1159,12 @@ function readUrlState() {
   const p = new URLSearchParams(location.search);
   const explicit = p.get("platform");
   const legacy = LEGACY_PARAMS.some((k) => p.has(k));
-  state.platform = explicit === "ps4" || explicit === "ps5" || explicit === ALL
+  // Only PS4 and PS5 are valid views. "all" is a leftover from the removed
+  // Both view and resolves to the default dataset.
+  state.platform = explicit === "ps5" || explicit === "ps4"
     ? explicit
-    : legacy ? DEFAULT_PLATFORM : rememberedPlatform();
+    : explicit === "all" ? DEFAULT_PLATFORM
+      : legacy ? DEFAULT_PLATFORM : rememberedPlatform();
   state.query = p.get("q") || "";
   state.trouble = p.get("trouble") === "1";
   state.sort = p.get("sort") || "relevance";
@@ -1177,7 +1175,8 @@ function readUrlState() {
   const code = p.get("code") || "";
   state.code = code ? normCode(code) : null;
   state.codePlatform = code
-    ? (explicit === "ps4" || explicit === "ps5" ? explicit : (legacy ? DEFAULT_PLATFORM : null))
+    ? (explicit === "ps4" || explicit === "ps5" ? explicit
+      : (legacy || explicit === "all" ? DEFAULT_PLATFORM : null))
     : null;
   els.search.value = state.query;
   els.trouble.checked = state.trouble;
@@ -1196,30 +1195,16 @@ function applyStateToControls() {
 
 function updateExportLinks() {
   els.exportLinks.textContent = "";
-  const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
+  const info = platformInfo(state.platform);
   const addLink = (label, href) => {
     const a = el("a", null, label);
     a.href = href;
     a.setAttribute("download", "");
     els.exportLinks.appendChild(a);
   };
-  ids.forEach((id, index) => {
-    const info = platformInfo(id);
-    if (index) els.exportLinks.appendChild(document.createTextNode(" · "));
-    if (state.platform === ALL) {
-      addLink(`${id.toUpperCase()} JSON`, info.dataPath);
-      els.exportLinks.appendChild(document.createTextNode(" · "));
-      addLink(`${id.toUpperCase()} CSV`, info.exportPath);
-    } else {
-      addLink("JSON export", info.dataPath);
-      els.exportLinks.appendChild(document.createTextNode(" · "));
-      addLink("CSV export", info.exportPath);
-    }
-  });
-  if (state.platform === ALL) {
-    els.exportLinks.appendChild(document.createTextNode(" · "));
-    addLink("Combined CSV", MANIFEST?.combinedExportPath || "data/Error_Code.combined.csv");
-  }
+  addLink("JSON export", info.dataPath);
+  els.exportLinks.appendChild(document.createTextNode(" · "));
+  addLink("CSV export", info.exportPath);
 }
 
 function updatePlatformButtons() {
@@ -1234,12 +1219,10 @@ function updateHeaderForView() {
   const info = platformInfo(state.platform);
   const count = VIEW.meta?.counts?.records ?? 0;
   els.codeCount.textContent = formatNumber(count);
-  els.codeScope.textContent = state.platform === ALL ? "PS4 and PS5" : info.platform.toUpperCase();
+  els.codeScope.textContent = info.platform.toUpperCase();
   els.snapshotDate.textContent = VIEW.meta?.generatedOn ?? "unknown";
-  els.heroTitle.textContent = state.platform === ALL ? "PlayStation Error Codes" : `${info.displayName} Error Codes`;
-  document.title = state.platform === ALL
-    ? "PlayStation Error Code Database: PS4 and PS5 error codes"
-    : `PlayStation Error Code Database: ${info.platform.toUpperCase()} error codes`;
+  els.heroTitle.textContent = `${info.displayName} Error Codes`;
+  document.title = `PlayStation Error Code Database: ${info.platform.toUpperCase()} error codes`;
   updateExportLinks();
   updatePlatformButtons();
 }
@@ -1433,12 +1416,11 @@ async function finishBoot() {
 }
 
 async function switchPlatform(id, { pushUrl = true, remember = true } = {}) {
-  if (!VIEW.meta || id === state.platform) return;
-  const ids = id === ALL ? PLATFORM_IDS.slice() : [id];
-  const needed = ids.filter((p) => !PLATFORM_CACHE.get(p)?.loaded);
+  if (!VIEW.meta || id === state.platform || (id !== "ps4" && id !== "ps5")) return;
+  const needed = PLATFORM_CACHE.get(id)?.loaded ? [] : [id];
   if (needed.length) {
     setLoading(true);
-    showLoading(id === ALL ? "Loading both databases…" : `Loading the ${platformInfo(id).displayName} database…`);
+    showLoading(`Loading the ${platformInfo(id).displayName} database…`);
     try {
       await Promise.all(needed.map(loadPlatform));
     } catch (err) {
@@ -1466,9 +1448,8 @@ async function switchPlatform(id, { pushUrl = true, remember = true } = {}) {
 
 async function applyUrlState() {
   readUrlState();
-  const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
   try {
-    await Promise.all(ids.map(loadPlatform));
+    await loadPlatform(state.platform);
     await setView(state.platform);
   } catch (err) {
     showError(`Could not load the ${platformInfo(state.platform).displayName} database (${err.message}).`,
@@ -1497,8 +1478,7 @@ async function boot() {
       const result = await early;
       if (result && result.error) throw result.error;
     }
-    const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
-    await Promise.all(ids.map((p) => loadPlatform(p)));
+    await loadPlatform(state.platform);
     await setView(state.platform);
     await finishBoot();
   } catch (err) {
@@ -1509,9 +1489,8 @@ async function boot() {
 
 async function retryLoad() {
   showLoading("Loading database…");
-  const ids = state.platform === ALL ? PLATFORM_IDS.slice() : [state.platform];
   try {
-    await Promise.all(ids.map(loadPlatform));
+    await loadPlatform(state.platform);
     await setView(state.platform);
     await finishBoot();
   } catch (err) {

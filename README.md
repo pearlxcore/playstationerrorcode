@@ -129,7 +129,7 @@ method: `reports/perf-2026-12-11.md`.
 - Cached platform switch: max **18 ms** net (target 150 ms).
 - First PS5 load (fetch + parse + index in the worker): **250 ms** total.
 - Payload: PS4 4.9 MB raw / 138 KB gzip; PS5 11.1 MB raw / 442 KB gzip (loaded
-  only when PS5 or Both is selected).
+  only when PS5 is selected).
 
 ## Attribution & licenses
 

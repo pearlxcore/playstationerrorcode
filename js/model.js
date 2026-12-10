@@ -136,73 +136,10 @@ export function buildEntry(platformId, db) {
   return { platform: platformId, db, index, byCode };
 }
 
-function mergeVocabularies(entries, key) {
-  const out = [];
-  for (const entry of entries) {
-    for (const value of entry.db.meta?.vocabularies?.[key] || []) {
-      if (!out.includes(value)) out.push(value);
-    }
-  }
-  return out;
-}
-
-function mergeFamilies(entries) {
-  const byId = new Map();
-  for (const entry of entries) {
-    for (const fam of entry.db.meta?.vocabularies?.families || []) {
-      const seen = byId.get(fam.id);
-      if (!seen) byId.set(fam.id, { id: fam.id, labels: [fam.label] });
-      else if (!seen.labels.includes(fam.label)) seen.labels.push(fam.label);
-    }
-  }
-  return [...byId.values()].map((f) => ({ id: f.id, label: f.labels.join(" / ") }));
-}
-
-/* Merge loaded platforms into one queryable entry for the "Both" view. */
-export function buildMergedEntry(entries) {
-  const vocabularies = { families: mergeFamilies(entries) };
-  for (const key of ["types", "symptoms", "components", "methods", "risks", "techFlags",
-    "descriptionFlags", "recentFlags"]) {
-    vocabularies[key] = mergeVocabularies(entries, key);
-  }
-  const sources = [];
-  const seen = new Set();
-  for (const entry of entries) {
-    for (const s of entry.db.sources || []) {
-      if (!seen.has(s.id)) { seen.add(s.id); sources.push(s); }
-    }
-  }
-  const index = entries.flatMap((e) => e.index);
-  const byCode = new Map();
-  for (const entry of entries) for (const [key, rec] of entry.byCode) byCode.set(key, rec);
-  return {
-    platform: "all",
-    entries,
-    db: {
-      meta: {
-        generatedOn: entries.map((e) => e.db.meta?.generatedOn).filter(Boolean).sort().pop(),
-        platform: "all",
-        namespace: "software",
-        vocabularies,
-        counts: { records: entries.reduce((n, e) => n + e.db.errors.length, 0) },
-      },
-      sources,
-      errors: entries.flatMap((e) => e.db.errors),
-    },
-    index,
-    byCode,
-  };
-}
-
 export function findRecord(entry, code, platform) {
-  const norm = normCode(code);
-  if (platform) return entry.byCode.get(`${platform}|${norm}`) || null;
-  if (entry.platform !== "all") return entry.byCode.get(`${entry.platform}|${norm}`) || null;
-  for (const p of ["ps4", "ps5"]) {
-    const rec = entry.byCode.get(`${p}|${norm}`);
-    if (rec) return rec;
-  }
-  return null;
+  // A pinned code from the other platform must not resolve inside this view.
+  if (platform && platform !== entry.platform) return null;
+  return entry.byCode.get(`${entry.platform}|${normCode(code)}`) || null;
 }
 
 function searchMatches(entry, query) {

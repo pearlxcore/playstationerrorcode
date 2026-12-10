@@ -60,12 +60,6 @@ const OUT = path.join(__dirname, "..", "reports");
   await p.waitForTimeout(400);
   await p.screenshot({ path: path.join(OUT, "final-desktop-ps5-detail.png") });
 
-  await p.click('.platform-btn[data-platform="all"]');
-  await p.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() === "25,315", null, { timeout: 30000 });
-  await p.fill("#search-input", "0x80020001");
-  await p.waitForTimeout(500);
-  await p.screenshot({ path: path.join(OUT, "final-desktop-both.png") });
-
   // mobile 375, dark
   const m = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, colorScheme: "dark" });
   const mp = await m.newPage();

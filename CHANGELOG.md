@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## v3.1 (2026-12-11)
+
+### Site
+- Removed the "Both" platform tab at the owner's request: PS4 and PS5 are
+  separate views. `platform=all` links from the brief period when the view
+  existed resolve to PS4. The combined CSV remains at
+  `data/Error_Code.combined.csv` and is linked from the About page.
+- Header shows the full site name "PlayStation Error Code Database" on desktop
+  and the compact "Error Code Database" form on mobile.
+- The repository and Pages URL moved to `pearlxcore/playstationerrorcode`
+  (`https://pearlxcore.github.io/playstationerrorcode/`); canonical links,
+  GitHub links, issue links and the README were updated. The old
+  `/ps4errorcode/` Pages path returns 404.
+- CI derives the served base path from the repository name, so the browser job
+  follows the renamed repository.
+
+### Tests
+- Platform tests verify the shared hex per view (PS4 `CE-30001-4`, PS5
+  `CE-100001-2`) instead of the removed Both view, and check the About page's
+  combined CSV link.
+
 ## v3 (PS4 + PS5 platform, 2026-12)
 
 ### Data

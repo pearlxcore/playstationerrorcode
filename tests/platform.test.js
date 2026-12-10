@@ -134,24 +134,19 @@ async function switchTo(page, platform) {
   ok("cached switch issues no new database request", dataRequests.length === before, dataRequests);
   ok("cached switch is fast", switchMs < 1000, `${switchMs} ms (includes test harness overhead)`);
 
-  // 6. Both view searches across platforms
-  await switchTo(page, "all");
-  view = await page.evaluate(() => ({
-    count: document.querySelector("#code-count").textContent.trim(),
-    scope: document.querySelector("#code-scope").textContent.trim(),
-    exports: [...document.querySelectorAll("#export-links a")].map((a) => a.getAttribute("href")),
-  }));
-  ok("Both view shows the combined count", view.count === "25,315" && view.scope === "PS4 and PS5", view);
-  ok("Both view offers the combined CSV", view.exports.includes("data/Error_Code.combined.csv"), view.exports);
-
+  // 7. Shared hex values resolve per platform, never as one global ID
   r = await search(page, "0x80020001");
-  const ps4Rows = r.rows.filter((x) => x.platform === "ps4").map((x) => x.code);
-  const ps5Rows = r.rows.filter((x) => x.platform === "ps5").map((x) => x.code);
-  ok("shared hex returns both platforms", ps4Rows.includes("CE-30001-4") && ps5Rows.includes("CE-100001-2"), r.rows.slice(0, 6));
-  ok("mixed results carry platform badges", r.rows.slice(0, 6).every((x) => x.badges.includes(x.platform === "ps4" ? "PS4" : "PS5")), r.rows.slice(0, 3));
+  ok("PS4 view resolves the shared hex to its PS4 record",
+    r.rows.some((x) => x.code === "CE-30001-4" && x.platform === "ps4"), r.rows.slice(0, 4));
 
+  await switchTo(page, "ps5");
+  r = await search(page, "0x80020001");
+  ok("PS5 view resolves the shared hex to its PS5 record",
+    r.rows.some((x) => x.code === "CE-100001-2" && x.platform === "ps5"), r.rows.slice(0, 4));
+
+  await switchTo(page, "ps4");
   r = await search(page, "CE-34878-0");
-  ok("Both view finds the PS4 record only", r.rows.length === 1 && r.rows[0].platform === "ps4", r.rows);
+  ok("PS4 view finds the PS4 record", r.rows.length === 1 && r.rows[0].platform === "ps4", r.rows);
   await openFirstRow(page);
   const ps4Link = await copyLink(page);
   ok("PS4 copy link stays platform-free", /code=CE-34878-0/.test(ps4Link) && !/platform=/.test(ps4Link), ps4Link);
@@ -176,6 +171,12 @@ async function switchTo(page, platform) {
   await waitBoot(legacy);
   const legacyQuery = await legacy.evaluate(() => ({ platform: window.__state.platform, rows: document.querySelectorAll(".result-row").length }));
   ok("legacy ?q= stays on PS4", legacyQuery.platform === "ps4" && legacyQuery.rows > 0, legacyQuery);
+
+  // A link from the brief period when the Both view existed still resolves.
+  await legacy.goto(BASE + "?platform=all&q=CE-34878-0", { waitUntil: "domcontentloaded" });
+  await waitBoot(legacy);
+  const allLink = await legacy.evaluate(() => ({ platform: window.__state.platform, rows: document.querySelectorAll(".result-row").length }));
+  ok("platform=all links resolve to PS4", allLink.platform === "ps4" && allLink.rows > 0, allLink);
 
   // 8. A bare URL honours the remembered platform
   await legacy.goto(BASE, { waitUntil: "domcontentloaded" });
@@ -245,8 +246,10 @@ async function switchTo(page, platform) {
   about.on("pageerror", (e) => consoleErrors.push("about: " + e));
   await about.goto(BASE.replace(/\/$/, "") + "/about.html", { waitUntil: "domcontentloaded" });
   const aboutText = await about.evaluate(() => document.body.textContent);
+  const aboutExports = await about.evaluate(() => [...document.querySelectorAll("a[href*='Error_Code']")].map((a) => a.getAttribute("href")));
   ok("about page documents both platforms", /PS4/.test(aboutText) && /PS5/.test(aboutText) && /PS5 Software ErrorLookup/.test(aboutText));
   ok("about page documents the deobfuscation source", /deobfuscation/i.test(aboutText));
+  ok("about page offers the combined CSV export", aboutExports.includes("data/Error_Code.combined.csv"), aboutExports);
 
   ok("no console errors", consoleErrors.length === 0, consoleErrors.slice(0, 5));
   console.log(`\n${passed} passed, ${failed} failed`);

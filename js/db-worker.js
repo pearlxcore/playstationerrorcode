@@ -4,15 +4,8 @@
 import * as model from "./model.js";
 
 const platforms = new Map(); // id -> entry
-let merged = null;
 
 function viewEntry(platform) {
-  if (platform === "all") {
-    const entries = ["ps4", "ps5"].map((p) => platforms.get(p)).filter(Boolean);
-    if (!entries.length) return null;
-    if (!merged || merged.entries.length !== entries.length) merged = model.buildMergedEntry(entries);
-    return merged;
-  }
   return platforms.get(platform) || null;
 }
 
@@ -41,7 +34,6 @@ self.addEventListener("message", async (event) => {
         }
         entry = model.buildEntry(msg.platform, db);
         platforms.set(msg.platform, entry);
-        merged = null;
       }
       reply(viewInfo(entry));
       return;

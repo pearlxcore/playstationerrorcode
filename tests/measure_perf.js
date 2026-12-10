@@ -1,4 +1,4 @@
-// Payload sizes and in-page latency measurements for PS4, PS5 and Both.
+// Payload sizes and in-page latency measurements for PS4 and PS5.
 // Usage: node tests/measure_perf.js [baseUrl]
 const path = require("path");
 const fs = require("fs");
@@ -158,7 +158,7 @@ function payload(rel) {
     },
   }, null, 2));
 
-  // Platform switching: first PS5 load (network + parse), cached returns, Both.
+  // Platform switching: first PS5 load (network + parse), then cached returns.
   const switchOnce = async (id) => page.evaluate(async (platform) => {
     const btn = document.querySelector(`.platform-btn[data-platform="${platform}"]`);
     const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -188,12 +188,10 @@ function payload(rel) {
   switches.push({ step: "PS4 -> PS5 (first load)", ...(await switchOnce("ps5")) });
   switches.push({ step: "PS5 -> PS4 (cached)", ...(await switchOnce("ps4")) });
   switches.push({ step: "PS4 -> PS5 (cached)", ...(await switchOnce("ps5")) });
-  switches.push({ step: "PS5 -> Both (builds merged view)", ...(await switchOnce("all")) });
-  switches.push({ step: "Both -> PS4 (cached)", ...(await switchOnce("ps4")) });
-  switches.push({ step: "PS4 -> Both (cached)", ...(await switchOnce("all")) });
+  switches.push({ step: "PS5 -> PS4 (cached again)", ...(await switchOnce("ps4")) });
   console.log(JSON.stringify({ platformSwitch: switches }, null, 2));
 
-  const cachedSwitches = switches.filter((s) => !/first load|builds merged/.test(s.step));
+  const cachedSwitches = switches.filter((s) => !/first load/.test(s.step));
   console.log(JSON.stringify({
     cachedSwitch: {
       samples: cachedSwitches.map((s) => s.netMs),
@@ -268,7 +266,7 @@ function payload(rel) {
   const memory = await page.evaluate(() => (performance.memory
     ? { usedJSHeapMB: Math.round(performance.memory.usedJSHeapSize / 1048576), totalJSHeapMB: Math.round(performance.memory.totalJSHeapSize / 1048576) }
     : null));
-  console.log(JSON.stringify({ memoryAfterBothViews: memory }, null, 2));
+  console.log(JSON.stringify({ memoryAfterBothDatasets: memory }, null, 2));
 
   await browser.close();
 })();

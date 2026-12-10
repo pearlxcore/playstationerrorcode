@@ -56,15 +56,16 @@ Branch: `modernize-v2` @ base commit `0d6e69f`
 - [x] PS5 pipeline (`tools/prepare_ps5.py`): 21,176 records, 21,159 hex mappings, 10,944 macros, 156 official; prose-only symptoms/components, curated macro-subsystem types, official steps only (navigation excluded structurally), documented risk labels
 - [x] Data quality fixes: false-positive symptoms from identifier substrings removed; wiki notes no longer published as steps; 7 source disagreements and 11 many-to-many hex mappings preserved with per-mapping attribution and reported
 - [x] Platform architecture: `data/manifest.json`, shared model (`js/model.js`), Web Worker (`js/db-worker.js`), lazy PS5 load with in-memory cache, one request per platform
-- [x] UI: PS4/PS5/Both switcher, remembered platform, deterministic legacy links, platform badges in mixed results, platform hint for wrong-dataset codes, platform-aware exports and header
+- [x] UI: PS4/PS5 switcher, remembered platform, deterministic legacy links, platform hint for wrong-dataset codes, platform-aware exports and header
 - [x] Search/filters: alias indexing, truly cascading facet counts (search + other groups), stable option rows during interaction, one-click platform switch
 - [x] Troubleshooting: PS5 Safe Mode methods (Repair Console Storage, Clear System Software Cache, Reset PS5), documented risk semantics with negation handling
 - [x] Exports/URLs: per-platform JSON/CSV, combined CSV (25,315 rows), PS5 deep links, platform-free PS4 links
 - [x] Performance (measured): Lighthouse mobile performance 96-100 across runs (TBT 0-220 ms), accessibility/best-practices/SEO 100, CLS 0.023; search work 9-10 ms median; filters 33 ms incl. frame floor; cached switch 18 ms net; first PS5 load 250 ms; main-thread heap 10 MB
+- [x] Owner change: removed the Both tab; PS4 and PS5 are separate views. `platform=all` links resolve to PS4; the combined CSV stays on the About page
 - [x] UI/UX audit at 320/375/768/1440 px in both themes: fixed the hidden-panel regression, mobile filter sheet scrolling and pinned actions, mapping-table cards, header wrapping, 44 px touch targets, related-code ordering, source grouping, viewport-aware dropdowns, number formatting and a skip link; report in `reports/ui-audit-2026-12-11.md`
 - [x] Layout stability: CLS 0.121 -> 0 in-page (reserved count/date width, mobile meta line, filter controls built before load); removed backdrop blur
 - [x] Tests: 63 Python, 108 browser, zero console errors; CI builds, verifies and runs both suites at `/ps4errorcode/`
-- [x] Docs: README, CHANGELOG v3, About page, `reports/perf-2026-12-11.md`, updated screenshots (PS4/PS5/Both, desktop/mobile)
+- [x] Docs: README, CHANGELOG v3, About page, `reports/perf-2026-12-11.md`, updated screenshots (PS4/PS5, desktop/mobile)
 - [x] Full regression of the PS4 contract: 4,139 records and compat CSV unchanged, all PS4 browser tests pass
 - Remaining/known: PS5 is documented but mostly without consumer descriptions (169 of 21,176); 66 `WB-` codes have no documented family and stay family-less; PS4 "Rebuild Database" still uses the older conservative risk label (PS5 uses the documented "Caution"); PS4 JSON export format intentionally unchanged
 
