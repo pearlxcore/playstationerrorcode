@@ -309,6 +309,9 @@ kbd.hint {
 .help-block summary:hover { color: var(--accent); }
 
 .help-block .help-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -325,7 +328,10 @@ kbd.hint {
   color: var(--text);
 }
 
-.help-block .help-body ul { margin: 8px 0 0; padding-left: 20px; }
+.help-block .help-body > * { margin: 0; }
+.help-block .help-body > * + * { margin-top: 10px; }
+
+.help-block .help-body ul { padding-left: 20px; }
 .help-block .help-body li { margin: 4px 0; }
 
 /* ---------- filters ---------- */
