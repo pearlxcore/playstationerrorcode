@@ -1,0 +1,3 @@
+# Source snapshots are hashed and parsed as bytes; keep their line endings
+# exactly as stored so a checkout cannot change published provenance hashes.
+research/snapshots/** -text

@@ -510,11 +510,15 @@ def load_json(path: Path):
 
 
 def source_entry(base: dict, scan: Path, file_name: str):
-    """Attach hash/size of a committed snapshot to a source entry."""
+    """Attach hash/size of a committed snapshot to a source entry.
+
+    The hash is a content hash: line endings are normalised to LF so a checkout
+    with different autocrlf settings cannot change the published provenance.
+    """
     p = scan / file_name
     if not p.exists():
         return None
-    raw = p.read_bytes()
+    raw = p.read_bytes().replace(b"\r\n", b"\n")
     entry = dict(base)
     entry["file"] = file_name
     entry["bytes"] = len(raw)
