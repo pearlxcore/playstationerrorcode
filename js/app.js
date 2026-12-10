@@ -592,6 +592,7 @@ els.clearSearch.addEventListener("click", () => {
   els.search.value = "";
   state.query = "";
   els.clearSearch.hidden = true;
+  if (!expandedRow()) state.code = null; // drop a stale deep-link code
   els.search.focus();
   refresh();
 });
@@ -686,9 +687,16 @@ async function loadData(attempt = 1) {
     els.snapshotDate.textContent = DB.meta?.generatedOn ?? "unknown";
     fillFilterOptions();
     readUrlState();
+    // Deep links: ?code= filters the list to that code on load but does not
+    // auto-expand (owner preference). Back/Forward within a session still
+    // restores the expansion the user had before navigating.
+    if (state.code) {
+      const rec = BY_CODE.get(normCode(state.code));
+      state.query = rec ? rec.displayCode : state.code;
+      els.search.value = state.query;
+      els.clearSearch.hidden = false;
+    }
     refresh({ pushUrl: false });
-    // Deep links keep ?code= in the URL but do not auto-expand on load;
-    // the user opens the row themselves (Back/Forward within the session still restores expansion).
   } catch (err) {
     if (attempt < 3) {
       showError(`Could not load the error database (${err.message}).`, () => loadData(attempt + 1));

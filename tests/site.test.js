@@ -106,8 +106,10 @@ async function openDetail(page, code) {
   const afterReload = await page.evaluate(() => ({
     detailVisible: Boolean(document.querySelector(".result-row.expanded")),
     urlHasCode: location.search.includes("code=CE-34878-0"),
+    searchValue: document.querySelector("#search-input").value,
+    rowCount: document.querySelectorAll(".result-row").length,
   }));
-  ok("deep link survives reload (URL kept, no auto-expand)", afterReload.urlHasCode && !afterReload.detailVisible, afterReload);
+  ok("deep link reload: filtered to code, kept collapsed", afterReload.urlHasCode && !afterReload.detailVisible && afterReload.searchValue === "CE-34878-0" && afterReload.rowCount === 1, afterReload);
   await page.goBack();
   await page.waitForSelector("#search-input", { timeout: 15000 });
   await page.waitForTimeout(400);
@@ -221,7 +223,22 @@ async function openDetail(page, code) {
   await epage.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
   ok("retry recovers", true);
 
-  // 19. back-to-top button
+  // 19. deep link opens as a filtered list (no auto-expand)
+  const dpage = await ctx.newPage();
+  await dpage.goto(BASE + "?code=SU-41283-8", { waitUntil: "domcontentloaded" });
+  await dpage.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
+  await dpage.waitForTimeout(400);
+  const deepLink = await dpage.evaluate(() => ({
+    searchValue: document.querySelector("#search-input").value,
+    rowCount: document.querySelectorAll(".result-row").length,
+    codeShown: document.querySelector(".result-row .code")?.textContent.trim(),
+    expanded: Boolean(document.querySelector(".result-row.expanded")),
+  }));
+  ok("deep link filters list to the code", deepLink.rowCount === 1 && deepLink.codeShown === "SU-41283-8", deepLink);
+  ok("deep link stays collapsed on load", !deepLink.expanded, deepLink);
+  await dpage.close();
+
+  // 20. back-to-top button
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForTimeout(500);
   const btt = await page.evaluate(() => ({
