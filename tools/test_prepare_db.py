@@ -268,5 +268,83 @@ class TestRealCsvEndToEnd(unittest.TestCase):
         self.assertTrue(legacy_codes <= codes)
 
 
+class TestClassification(unittest.TestCase):
+    def classify(self, rec, legacy_codes=()):
+        pdb.classify_record(rec, set(legacy_codes), "2026-12-10")
+        return rec
+
+    def test_family_from_prefix(self):
+        rec = self.classify({"displayCode": "NW-31980-2", "mappings": [], "aliases": [],
+                             "troubleshooting": [], "topics": []})
+        self.assertEqual(rec["families"], ["NW"])
+        self.assertIn("Network", rec["types"])
+
+    def test_macro_subsystem_drives_type(self):
+        rec = self.classify({"displayCode": "CE-30035-1",
+                             "mappings": [{"macro": "SCE_KERNEL_ERROR_EAGAIN", "hex": None, "sourceIds": ["x"]}],
+                             "aliases": ["SCE_KERNEL_ERROR_EAGAIN"], "troubleshooting": [], "topics": []})
+        self.assertIn("System", rec["types"])
+        self.assertIn("system", rec["topics"])
+
+    def test_no_invented_classifications(self):
+        rec = self.classify({"displayCode": "CE-32834-0", "mappings": [], "aliases": [],
+                             "troubleshooting": [], "topics": []})
+        self.assertEqual(rec["types"], [])
+        self.assertEqual(rec["symptoms"], [])
+        self.assertEqual(rec["components"], [])
+        self.assertEqual(rec["methods"], [])
+        self.assertEqual(rec["risks"], [])
+
+    def test_risk_derived_from_steps_not_code(self):
+        rec = self.classify({"displayCode": "CE-34878-0", "mappings": [], "aliases": [],
+                             "consumerSummary": "Application has crashed.",
+                             "troubleshooting": [{"text": "Rebuild the database. Erases all data.", "risk": "destructive"},
+                                                 {"text": "Restart the application.", "risk": "normal"}],
+                             "topics": []})
+        self.assertEqual(rec["risks"], ["Potential data loss", "Standard"])
+        self.assertIn("Rebuild database", rec["methods"])
+        self.assertIn("Restart application", rec["methods"])
+
+    def test_components_require_documented_evidence(self):
+        rec = self.classify({"displayCode": "CE-36291-7", "mappings": [], "aliases": [],
+                             "consumerSummary": "Connect the controller with a USB cable.",
+                             "troubleshooting": [], "topics": []})
+        self.assertIn("USB", rec["components"])
+        self.assertIn("Controller and accessories", rec["components"])
+        bare = self.classify({"displayCode": "CE-30001-4", "mappings": [], "aliases": [],
+                              "consumerSummary": "Operation not permitted.", "troubleshooting": [], "topics": []})
+        self.assertNotIn("HDMI", bare["components"])
+
+    def test_availability_flags(self):
+        rec = self.classify({"displayCode": "NP-36006-5", "mappings": [], "aliases": [],
+                             "consumerSummary": "Possible trophy data corruption",
+                             "technicalSummary": "SCE_NP_ERROR_TROPHY",
+                             "troubleshooting": [{"text": "Restore licenses.", "risk": "normal"}],
+                             "topics": []})
+        self.assertEqual(sorted(rec["descriptionFlags"]),
+                         sorted(["hasDescription", "hasTechnicalExplanation", "hasTroubleshooting", "hasBothExplanations"]))
+        self.assertIn("Restore licenses", rec["methods"])
+
+    def test_dates_are_genuine_only(self):
+        legacy_rec = self.classify({"displayCode": "CE-34878-0", "mappings": [], "aliases": [],
+                                    "troubleshooting": [], "topics": []}, legacy_codes={"CE-34878-0"})
+        self.assertIsNone(legacy_rec["addedOn"])
+        self.assertIsNone(legacy_rec["updatedOn"])
+        new_rec = self.classify({"displayCode": "WC-40360-3", "mappings": [], "aliases": [],
+                                 "troubleshooting": [], "topics": []}, legacy_codes=set())
+        self.assertEqual(new_rec["addedOn"], pdb.MIGRATION_DATE)
+
+    def test_updated_on_only_on_real_change(self):
+        rec = {"displayCode": "CE-30001-4", "consumerSummary": "Operation not permitted",
+               "mappings": [], "aliases": [], "troubleshooting": [], "notes": [], "sourceIds": ["x"]}
+        before = pdb.content_fingerprint(rec)
+        after = dict(rec, consumerSummary="Operation not permitted (retested)")
+        self.assertNotEqual(before, pdb.content_fingerprint(after))
+        # derived classification does not count as content change
+        classified = dict(rec)
+        pdb.classify_record(classified, set(), "2026-12-10")
+        self.assertEqual(before, pdb.content_fingerprint(classified))
+
+
 if __name__ == "__main__":
     unittest.main()

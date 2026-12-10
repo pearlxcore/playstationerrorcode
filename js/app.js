@@ -10,8 +10,11 @@ const els = {
   codeCount: $("#code-count"),
   snapshotDate: $("#snapshot-date"),
 
-  facility: $("#filter-facility"),
-  topic: $("#filter-topic"),
+  filterPrimary: $("#filter-primary"),
+  advancedFilters: $("#advanced-filters"),
+  advancedGroups: $("#advanced-groups"),
+  moreFilters: $("#more-filters"),
+  moreCount: $("#more-count"),
   trouble: $("#filter-trouble"),
   clearFilters: $("#clear-filters"),
   activeFilters: $("#active-filters"),
@@ -28,7 +31,13 @@ const BATCH = 40;
 let DB = null;            // { meta, sources, errors }
 let INDEX = [];           // per-record search index entries
 let BY_CODE = new Map();  // normalized code -> record
-let state = { query: "", code: null, facility: "", topic: "", trouble: false, sort: "relevance" };
+let state = {
+  query: "",
+  code: null,
+  trouble: false,
+  sort: "relevance",
+  sel: {},                // filter group key -> array of selected values
+};
 let matches = [];
 let shown = 0;
 
@@ -160,6 +169,268 @@ function sourceName(id) {
   return id;
 }
 
+/* ---------------------------------------------------------------- filter model */
+
+const TOPIC_LABELS = {
+  updates: "Updates",
+  storage: "Storage",
+  network: "Network",
+  accounts: "Accounts & profiles",
+  payments: "Payments",
+  applications: "Applications",
+  system: "System & kernel",
+  "psn-services": "PSN services",
+  peripherals: "Peripherals",
+};
+
+const FLAG_LABELS = {
+  hasHex: "Has hexadecimal value",
+  hasMacro: "Has macro name",
+  multipleMappings: "Has multiple mappings",
+  multipleAliases: "Has multiple aliases",
+  hasExplanation: "Has technical explanation",
+  hasDescription: "Has description",
+  hasTechnicalExplanation: "Has technical explanation",
+  hasTroubleshooting: "Has troubleshooting instructions",
+  hasBothExplanations: "Has both consumer and technical text",
+};
+
+const RECENT_LABELS = {
+  "added-7": "Added in the last 7 days",
+  "added-30": "Added in the last 30 days",
+  "added-90": "Added in the last 90 days",
+  "updated-7": "Updated in the last 7 days",
+  "updated-30": "Updated in the last 30 days",
+  "updated-90": "Updated in the last 90 days",
+};
+
+const RECENT_DAYS = { "added-7": 7, "added-30": 30, "added-90": 90, "updated-7": 7, "updated-30": 30, "updated-90": 90 };
+
+/* Filter groups. `primary` groups sit in the main bar; the rest live in the
+   advanced panel. `field` reads a record array, `flags` reads a flag list,
+   `recent` is derived from genuine addedOn/updatedOn dates. */
+const FILTER_GROUPS = [
+  { key: "family", label: "Error Family", primary: true, field: "families", vocab: "families" },
+  { key: "type", label: "Error Type", primary: true, field: "types", vocab: "types" },
+  { key: "symptom", label: "Symptom", primary: true, field: "symptoms", vocab: "symptoms" },
+  { key: "component", label: "Component", field: "components", vocab: "components" },
+  { key: "method", label: "Troubleshooting method", field: "methods", vocab: "methods" },
+  { key: "risk", label: "Troubleshooting risk", field: "risks", vocab: "risks" },
+  { key: "tech", label: "Technical information", flags: "techFlags" },
+  { key: "description", label: "Description availability", flags: "descriptionFlags" },
+  { key: "topic", label: "Topic", field: "topics", labels: TOPIC_LABELS },
+  { key: "recent", label: "Recency", recent: true },
+];
+
+const GROUP_BY_KEY = Object.fromEntries(FILTER_GROUPS.map((g) => [g.key, g]));
+
+function groupLabel(key, value) {
+  const g = GROUP_BY_KEY[key];
+  if (!g) return value;
+  if (g.recent) return RECENT_LABELS[value] || value;
+  if (g.flags) return FLAG_LABELS[value] || value;
+  if (g.labels && g.labels[value]) return g.labels[value];
+  if (g.vocab === "families") {
+    const fam = (DB?.meta?.vocabularies?.families || []).find((f) => f.id === value);
+    if (fam) return `${fam.id} — ${fam.label}`;
+  }
+  return value;
+}
+
+/* Build the option list for a group from data that actually exists. */
+function groupOptions(key) {
+  const g = GROUP_BY_KEY[key];
+  const counts = new Map();
+  for (const rec of DB.errors) {
+    for (const v of recordTags(rec, key)) counts.set(v, (counts.get(v) || 0) + 1);
+  }
+  let values;
+  if (g.recent) values = Object.keys(RECENT_LABELS);
+  else if (g.flags) values = DB.meta?.vocabularies?.[g.flags] || Object.keys(FLAG_LABELS);
+  else if (g.vocab === "families") {
+    // Families present in the database, in vocabulary order.
+    const vocab = DB.meta?.vocabularies?.families || [];
+    values = vocab.map((f) => f.id).filter((id) => counts.has(id));
+  } else {
+    const vocab = DB.meta?.vocabularies?.[g.vocab] || [];
+    values = vocab.filter((v) => counts.has(v));
+    // Anything present in data but missing from the vocabulary is still offered.
+    for (const v of counts.keys()) if (!values.includes(v)) values.push(v);
+  }
+  return values
+    .filter((v) => counts.has(v))
+    .map((v) => ({ value: v, label: groupLabel(key, v), count: counts.get(v) }));
+}
+
+/* Per-record tags for a filter group (recent uses genuine dates only). */
+function recordTags(rec, key) {
+  const g = GROUP_BY_KEY[key];
+  if (!g) return [];
+  if (g.recent) {
+    const snapshot = DB.meta?.generatedOn;
+    const out = [];
+    for (const [flag, days] of Object.entries(RECENT_DAYS)) {
+      const stamp = flag.startsWith("added") ? rec.addedOn : rec.updatedOn;
+      if (!stamp || !snapshot) continue;
+      const age = (Date.parse(snapshot) - Date.parse(stamp)) / 86400000;
+      if (age >= 0 && age <= days) out.push(flag);
+    }
+    return out;
+  }
+  if (g.flags) return rec[g.flags] || [];
+  return rec[g.field] || [];
+}
+
+const TAG_CACHE = new WeakMap();
+
+function tagsFor(rec) {
+  let cache = TAG_CACHE.get(rec);
+  if (!cache) {
+    cache = {};
+    for (const g of FILTER_GROUPS) cache[g.key] = recordTags(rec, g.key);
+    TAG_CACHE.set(rec, cache);
+  }
+  return cache;
+}
+
+/* OR inside a group, AND across groups. `except` skips one group (used for
+   cascading counts and relax suggestions). */
+function matchesSelection(rec, except) {
+  const tags = tagsFor(rec);
+  for (const g of FILTER_GROUPS) {
+    if (g.key === except) continue;
+    const sel = state.sel[g.key];
+    if (!sel || !sel.length) continue;
+    if (!sel.some((v) => tags[g.key].includes(v))) return false;
+  }
+  return true;
+}
+
+function activeFilterCount() {
+  return FILTER_GROUPS.reduce((n, g) => n + ((state.sel[g.key] || []).length), 0) + (state.trouble ? 1 : 0);
+}
+
+function hasActiveFilters() {
+  return activeFilterCount() > 0;
+}
+
+/* ---------------------------------------------------------------- multi-select control */
+
+const openMulti = { el: null };
+const multiRegistry = {};
+
+function closeMulti(restoreFocus) {
+  if (!openMulti.el) return;
+  const { toggle, panel } = openMulti.el;
+  panel.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
+  openMulti.el = null;
+  if (restoreFocus) toggle.focus();
+}
+
+function buildMultiSelect(group) {
+  const wrap = el("div", "multi");
+  wrap.dataset.group = group.key;
+
+  const toggle = el("button", "multi-toggle");
+  toggle.type = "button";
+  toggle.setAttribute("aria-haspopup", "true");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.id = `multi-toggle-${group.key}`;
+
+  const label = el("span", "multi-label", group.label);
+  const value = el("span", "multi-value", "All");
+  const caret = el("span", "multi-caret");
+  caret.setAttribute("aria-hidden", "true");
+  caret.textContent = "▾";
+  toggle.append(label, value, caret);
+
+  const panel = el("div", "multi-panel");
+  panel.id = `multi-panel-${group.key}`;
+  panel.hidden = true;
+  panel.setAttribute("role", "group");
+  panel.setAttribute("aria-label", `${group.label} options`);
+
+  const list = el("div", "multi-options");
+  panel.appendChild(list);
+
+  const actions = el("div", "multi-actions");
+  const clear = el("button", "multi-clear");
+  clear.type = "button";
+  clear.textContent = "Clear selection";
+  clear.addEventListener("click", () => {
+    state.sel[group.key] = [];
+    syncCheckboxState();
+    refresh();
+  });
+  actions.appendChild(clear);
+  const done = el("button", "multi-done");
+  done.type = "button";
+  done.textContent = "Done";
+  done.addEventListener("click", () => closeMulti(true));
+  actions.appendChild(done);
+  panel.appendChild(actions);
+
+  const entry = { wrap, toggle, panel, list, value, group };
+  multiRegistry[group.key] = entry;
+
+  toggle.addEventListener("click", () => {
+    const isOpen = openMulti.el === entry;
+    closeMulti(false);
+    if (isOpen) return;
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    openMulti.el = entry;
+    renderOptions(entry);
+  });
+
+  wrap.append(toggle, panel);
+  return wrap;
+}
+
+function renderOptions(entry) {
+  const { group, list, value } = entry;
+  list.textContent = "";
+  const options = groupOptions(group.key);
+  const sel = state.sel[group.key] || [];
+  for (const opt of options) {
+    const row = el("label", "multi-option");
+    const box = el("input");
+    box.type = "checkbox";
+    box.value = opt.value;
+    box.checked = sel.includes(opt.value);
+    box.id = `opt-${group.key}-${opt.value}`;
+    const name = el("span", "opt-label", opt.label);
+    const count = el("span", "opt-count", String(opt.count));
+    row.append(box, name, count);
+    box.addEventListener("change", () => {
+      const cur = new Set(state.sel[group.key] || []);
+      if (box.checked) cur.add(opt.value);
+      else cur.delete(opt.value);
+      state.sel[group.key] = [...cur];
+      refresh();
+      renderOptions(entry); // refresh sibling counts (cascading)
+    });
+    list.appendChild(row);
+  }
+  if (!options.length) list.appendChild(el("p", "multi-empty", "No entries carry this filter yet."));
+  const n = sel.length;
+  value.textContent = n === 0 ? "All" : n === 1 ? `1 selected` : `${n} selected`;
+  value.classList.toggle("has-value", n > 0);
+}
+
+function syncCheckboxState() {
+  for (const key of Object.keys(multiRegistry)) {
+    const entry = multiRegistry[key];
+    if (openMulti.el === entry) renderOptions(entry);
+    else {
+      const n = (state.sel[key] || []).length;
+      entry.value.textContent = n === 0 ? "All" : n === 1 ? "1 selected" : `${n} selected`;
+      entry.value.classList.toggle("has-value", n > 0);
+    }
+  }
+}
+
 /* ---------------------------------------------------------------- index */
 
 function buildIndex() {
@@ -220,8 +491,7 @@ function runSearch() {
 
 function applyFilters() {
   let list = matches;
-  if (state.facility) list = list.filter((r) => r.facility === state.facility);
-  if (state.topic) list = list.filter((r) => (r.topics || []).includes(state.topic));
+  if (hasActiveFilters()) list = list.filter((r) => matchesSelection(r, null));
   if (state.trouble) list = list.filter((r) => (r.troubleshooting || []).length > 0);
   if (state.sort === "code") list = [...list].sort((a, b) => a.displayCode.localeCompare(b.displayCode));
   else if (state.sort === "facility") list = [...list].sort((a, b) => a.facility.localeCompare(b.facility) || a.displayCode.localeCompare(b.displayCode));
@@ -238,6 +508,7 @@ function renderResults(list) {
     card.appendChild(el("p", null, state.query
       ? `No codes match “${state.query}”${hasActiveFilters() ? " with the current filters" : ""}.`
       : "No codes match the current filters."));
+    appendRelaxSuggestions(card);
     els.results.appendChild(card);
     els.resultCount.textContent = "0 results";
     els.loadMore.hidden = true;
@@ -399,6 +670,7 @@ function renderDetailContent(rec, container) {
 
   if (rec.consumerSummary) container.appendChild(el("p", "detail-summary", rec.consumerSummary));
   container.appendChild(el("p", "detail-facility", rec.facility || "Facility unknown"));
+  appendClassification(rec, container);
 
   if ((rec.aliases || []).length || (rec.mappings || []).length) {
     const sec = el("section", "detail-section");
@@ -514,6 +786,33 @@ function renderDetailContent(rec, container) {
   container.appendChild(issue);
 }
 
+/* Show the recorded classifications (evidence-based, may be sparse). */
+function appendClassification(rec, container) {
+  const sections = [
+    ["Family", (rec.families || []).map((f) => groupLabel("family", f))],
+    ["Type", rec.types || []],
+    ["Symptom", rec.symptoms || []],
+    ["Component", rec.components || []],
+    ["Method", rec.methods || []],
+    ["Risk", rec.risks || []],
+  ];
+  const rows = sections.filter(([, values]) => values.length);
+  if (!rows.length) return;
+  const sec = el("section", "detail-section");
+  sec.appendChild(el("h3", null, "Classification"));
+  const dl = el("dl", "classification");
+  for (const [label, values] of rows) {
+    dl.appendChild(el("dt", null, label));
+    const dd = el("dd");
+    for (const v of values) dd.appendChild(el("span", "tag", v));
+    dl.appendChild(dd);
+  }
+  sec.appendChild(dl);
+  sec.appendChild(el("p", "detail-facility",
+    "Recorded from the code family, macro names, documented text and troubleshooting steps. Not a diagnosis."));
+  container.appendChild(sec);
+}
+
 function findRelated(rec) {
   const prefix = rec.displayCode.split("-", 1)[0];
   const same = INDEX.filter((ix) => ix.rec !== rec && ix.norm.startsWith(prefix));
@@ -523,20 +822,81 @@ function findRelated(rec) {
   return [...same, ...others].slice(0, 8).map((ix) => ix.rec);
 }
 
-function hasActiveFilters() {
-  return Boolean(state.facility || state.topic || state.trouble);
-}
-
+/* Removable active-filter chips. */
 function renderActiveFilters() {
   els.activeFilters.textContent = "";
-  const add = (label) => {
+  const chip = (label, onRemove) => {
     const pill = el("span", "pill");
     pill.appendChild(document.createTextNode(label));
+    if (onRemove) {
+      const btn = el("button", "pill-remove");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `Remove filter: ${label}`);
+      btn.textContent = "✕";
+      btn.addEventListener("click", onRemove);
+      pill.appendChild(btn);
+    }
     els.activeFilters.appendChild(pill);
   };
-  if (state.facility) add(`Facility: ${state.facility}`);
-  if (state.topic) add(`Topic: ${state.topic}`);
-  if (state.trouble) add("Has troubleshooting");
+  for (const g of FILTER_GROUPS) {
+    for (const value of state.sel[g.key] || []) {
+      chip(`${g.label}: ${groupLabel(g.key, value)}`, () => {
+        state.sel[g.key] = (state.sel[g.key] || []).filter((v) => v !== value);
+        syncCheckboxState();
+        refresh();
+      });
+    }
+  }
+  if (state.trouble) {
+    chip("Has fix steps", () => {
+      state.trouble = false;
+      els.trouble.checked = false;
+      refresh();
+    });
+  }
+  els.moreCount.textContent = String(activeFilterCount());
+  els.moreCount.hidden = activeFilterCount() === 0;
+}
+
+/* Suggestions for relaxing restrictive filters when nothing matches. */
+function appendRelaxSuggestions(card) {
+  const active = FILTER_GROUPS
+    .map((g) => ({ g, values: state.sel[g.key] || [] }))
+    .filter((x) => x.values.length);
+  if (state.trouble) active.push({ g: { key: "trouble", label: "Has fix steps" }, values: ["1"] });
+  if (!active.length) return;
+  const suggestions = [];
+  for (const a of active) {
+    const saved = a.g.key === "trouble" ? state.trouble : state.sel[a.g.key];
+    if (a.g.key === "trouble") state.trouble = false;
+    else state.sel[a.g.key] = [];
+    const count = matches.filter((r) => matchesSelection(r, null) && (!state.trouble || (r.troubleshooting || []).length)).length;
+    if (a.g.key === "trouble") state.trouble = saved;
+    else state.sel[a.g.key] = saved;
+    if (count > 0) suggestions.push({ label: a.g.label, count });
+  }
+  suggestions.sort((x, y) => y.count - x.count);
+  if (!suggestions.length) return;
+  const wrap = el("div", "relax");
+  wrap.appendChild(el("p", "relax-title", "Try relaxing a filter:"));
+  for (const s of suggestions.slice(0, 3)) {
+    const btn = el("button", "relax-btn");
+    btn.type = "button";
+    btn.textContent = `Clear ${s.label} (${s.count} results)`;
+    btn.addEventListener("click", () => {
+      if (s.label === "Has fix steps") {
+        state.trouble = false;
+        els.trouble.checked = false;
+      } else {
+        const g = FILTER_GROUPS.find((x) => x.label === s.label);
+        if (g) state.sel[g.key] = [];
+      }
+      syncCheckboxState();
+      refresh();
+    });
+    wrap.appendChild(btn);
+  }
+  card.appendChild(wrap);
 }
 
 function refresh({ pushUrl = true } = {}) {
@@ -553,8 +913,10 @@ function urlWithState() {
   const params = new URLSearchParams();
   if (state.query) params.set("q", state.query);
   if (state.code) params.set("code", state.code);
-  if (state.facility) params.set("facility", state.facility);
-  if (state.topic) params.set("topic", state.topic);
+  for (const g of FILTER_GROUPS) {
+    const sel = state.sel[g.key] || [];
+    if (sel.length) params.set(g.key, sel.join(","));
+  }
   if (state.trouble) params.set("trouble", "1");
   if (state.sort !== "relevance") params.set("sort", state.sort);
   const qs = params.toString();
@@ -569,13 +931,14 @@ function readUrlState() {
   const p = new URLSearchParams(location.search);
   state.query = p.get("q") || "";
   state.code = p.get("code") || "";
-  state.facility = p.get("facility") || "";
-  state.topic = p.get("topic") || "";
   state.trouble = p.get("trouble") === "1";
   state.sort = p.get("sort") || "relevance";
+  for (const g of FILTER_GROUPS) {
+    const raw = p.get(g.key);
+    state.sel[g.key] = raw ? raw.split(",").filter(Boolean) : [];
+  }
+  // Obsolete parameters from earlier shared links are ignored silently.
   els.search.value = state.query;
-  els.facility.value = state.facility;
-  els.topic.value = state.topic;
   els.trouble.checked = state.trouble;
   els.sort.value = state.sort;
   els.clearSearch.hidden = !state.query;
@@ -602,14 +965,21 @@ els.clearSearch.addEventListener("click", () => {
   refresh();
 });
 
-els.facility.addEventListener("change", () => { state.facility = els.facility.value; refresh(); });
-els.topic.addEventListener("change", () => { state.topic = els.topic.value; refresh(); });
 els.trouble.addEventListener("change", () => { state.trouble = els.trouble.checked; refresh(); });
 els.sort.addEventListener("change", () => { state.sort = els.sort.value; refresh(); });
 
+els.moreFilters.addEventListener("click", () => {
+  const open = els.advancedFilters.hidden;
+  els.advancedFilters.hidden = !open;
+  els.moreFilters.setAttribute("aria-expanded", String(open));
+  els.moreFilters.classList.toggle("is-open", open);
+});
+
 els.clearFilters.addEventListener("click", () => {
-  state.facility = ""; state.topic = ""; state.trouble = false;
-  els.facility.value = ""; els.topic.value = ""; els.trouble.checked = false;
+  for (const g of FILTER_GROUPS) state.sel[g.key] = [];
+  state.trouble = false;
+  els.trouble.checked = false;
+  syncCheckboxState();
   refresh();
 });
 
@@ -617,12 +987,13 @@ els.loadMore.addEventListener("click", () => renderBatch(applyFilters()));
 
 document.addEventListener("keydown", (e) => {
   const typing = /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable;
-  if (e.key === "/" && !typing) {
+  if (e.key === "/" && !typing && !openMulti.el) {
     e.preventDefault();
     els.search.focus();
     els.search.select();
   } else if (e.key === "Escape") {
-    if (collapseAll()) { /* collapsed an expanded row */ }
+    if (openMulti.el) closeMulti(true);
+    else if (collapseAll()) { /* collapsed an expanded row */ }
     else if (els.search.value) {
       els.search.value = "";
       state.query = "";
@@ -632,8 +1003,14 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// Click outside a multi-select closes it.
+document.addEventListener("pointerdown", (e) => {
+  if (openMulti.el && !openMulti.el.wrap.contains(e.target)) closeMulti(false);
+});
+
 window.addEventListener("popstate", () => {
   readUrlState();
+  syncCheckboxState();
   refresh({ pushUrl: false });
   if (state.code) expandByCode(state.code);
 });
@@ -657,11 +1034,19 @@ backToTop.addEventListener("click", () => {
 
 /* ---------------------------------------------------------------- boot */
 
+/* Build the filter UI once the database is loaded. */
 function fillFilterOptions() {
-  const facilities = [...new Set(DB.errors.map((r) => r.facility))].sort();
-  for (const f of facilities) els.facility.appendChild(new Option(f, f));
-  const topics = [...new Set(DB.errors.flatMap((r) => r.topics || []))].sort();
-  for (const t of topics) els.topic.appendChild(new Option(t, t));
+  els.filterPrimary.textContent = "";
+  els.advancedGroups.textContent = "";
+  for (const g of FILTER_GROUPS) {
+    const control = buildMultiSelect(g);
+    if (g.primary) els.filterPrimary.appendChild(control);
+    else {
+      const block = el("div", "advanced-group");
+      block.appendChild(control);
+      els.advancedGroups.appendChild(block);
+    }
+  }
 }
 
 function showError(message, retry) {

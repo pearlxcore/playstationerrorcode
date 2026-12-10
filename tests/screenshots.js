@@ -27,7 +27,17 @@ const OUT = path.join(__dirname, "..", "reports");
   await p.waitForTimeout(400);
   await p.screenshot({ path: path.join(OUT, "final-desktop-detail.png"), fullPage: false });
 
-  // light theme detail
+  // desktop: filter UI with the advanced panel open and an active selection
+  await p.evaluate(() => document.querySelector(".result-row.expanded .detail-actions .btn")?.click());
+  await p.click("#more-filters");
+  await p.check('#multi-toggle-family ~ .multi-panel input[value="CE"]', { force: true }).catch(async () => {
+    await p.click("#multi-toggle-family");
+    await p.check('#multi-panel-family input[value="CE"]');
+  });
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: path.join(OUT, "final-desktop-filters.png") });
+
+  // desktop: light theme detail
   await p.click("#theme-toggle");
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(OUT, "final-desktop-detail-light.png") });
@@ -47,6 +57,15 @@ const OUT = path.join(__dirname, "..", "reports");
   await mp.waitForSelector(".result-row.expanded");
   await mp.waitForTimeout(400);
   await mp.screenshot({ path: path.join(OUT, "final-mobile-detail.png") });
+
+  // mobile: advanced filters drawer sheet
+  await mp.goto(BASE, { waitUntil: "networkidle" });
+  await mp.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "");
+  await mp.click("#more-filters");
+  await mp.waitForTimeout(300);
+  await mp.click("#multi-toggle-component");
+  await mp.waitForTimeout(400);
+  await mp.screenshot({ path: path.join(OUT, "final-mobile-filters.png") });
 
   // 768 tablet check
   const t = await browser.newContext({ viewport: { width: 768, height: 1024 } });

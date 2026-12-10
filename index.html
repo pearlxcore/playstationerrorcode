@@ -87,12 +87,7 @@
 
     <section aria-label="Filters">
       <div class="filters" id="filters">
-        <label>Facility
-          <select id="filter-facility"><option value="">All</option></select>
-        </label>
-        <label>Topic
-          <select id="filter-topic"><option value="">All</option></select>
-        </label>
+        <div class="filter-primary" id="filter-primary"><!-- multi-select controls injected --></div>
         <label>
           Troubleshooting
           <span class="check-control">
@@ -100,8 +95,21 @@
             <span>Has fix steps</span>
           </span>
         </label>
-        <button id="clear-filters" type="button">Clear filters</button>
+        <button id="more-filters" class="more-filters" type="button" aria-expanded="false" aria-controls="advanced-filters">
+          More filters
+          <span class="more-count" id="more-count" hidden></span>
+        </button>
+        <button id="clear-filters" type="button">Clear all filters</button>
       </div>
+
+      <div class="advanced-filters" id="advanced-filters" hidden>
+        <div class="advanced-head">
+          <h2>Advanced filters</h2>
+          <p>Options combine with OR inside a group and AND across groups. Counts reflect the other active filters.</p>
+        </div>
+        <div class="advanced-grid" id="advanced-groups"><!-- groups injected --></div>
+      </div>
+
       <div class="active-filters" id="active-filters" aria-live="polite"></div>
     </section>
 

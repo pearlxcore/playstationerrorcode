@@ -10,3 +10,7 @@ research/snapshots/*.html
 # intermediate audit runs
 reports/fresh-audit/
 research/snapshots/_probe-*.html
+
+# build scratch: copy of the previous database used for genuine updatedOn dates
+data/errors.previous.json
+tools/__pycache__/

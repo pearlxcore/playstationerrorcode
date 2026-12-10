@@ -55,6 +55,136 @@ TOPIC_RULES = [  # (keyword regex on consumer summary/name, topic)
     (r"download|upload|application|game|app|install", "applications"),
 ]
 
+# ---------------------------------------------------------------- classification
+#
+# Deterministic, evidence-driven classification. Every rule keys off data that
+# actually exists in a record (code prefix, macro names, recorded prose,
+# troubleshooting steps). Unsupported associations stay empty rather than being
+# forced into a catch-all value.
+
+MIGRATION_DATE = "2026-12-10"  # date the merge-added codes entered this database
+
+FAMILY_LABELS = {
+    "CE": "System & application",
+    "CD": "Content download",
+    "E": "Web API (hex)",
+    "NP": "Network / PSN services",
+    "NW": "Network stack",
+    "SU": "System software update",
+    "WC": "Wallet & commerce",
+    "WS": "Web services (PSN)",
+    "WV": "Web video / media",
+}
+
+TYPE_VOCAB = ["Hardware", "Software", "Network", "System", "Application",
+              "Storage", "Security", "Service", "Other"]
+
+SYMPTOM_VOCAB = ["Application crash", "Console freezing", "System update failure",
+                 "Download failure", "Installation failure", "Connection failure",
+                 "Startup failure", "Corrupted data", "Storage not detected",
+                 "Disc reading failure", "Authentication failure", "Payment failure",
+                 "License and activation issues", "Controller and accessory issues",
+                 "Audio and video issues"]
+
+COMPONENT_VOCAB = ["Internal HDD", "External storage", "Blu-ray drive", "USB",
+                   "Bluetooth", "Wi-Fi", "Ethernet", "HDMI", "Memory", "CPU", "GPU",
+                   "System software", "Controller and accessories"]
+
+METHOD_VOCAB = ["Restart application", "Restart console", "Power cycle",
+                "Check network connection", "Change network settings",
+                "Application update", "System software update", "Safe Mode",
+                "Restore licenses", "Reinstall application", "Rebuild database",
+                "Initialize PS4", "Reinstall system software", "Hardware inspection"]
+
+RISK_VOCAB = ["Standard", "Caution", "Potential data loss"]
+RISK_BY_STEP = {"normal": "Standard", "caution": "Caution", "destructive": "Potential data loss"}
+
+TECH_FLAG_VOCAB = ["hasHex", "hasMacro", "multipleMappings", "multipleAliases", "hasExplanation"]
+
+DESCRIPTION_VOCAB = ["hasDescription", "hasTechnicalExplanation", "hasTroubleshooting", "hasBothExplanations"]
+
+RECENT_VOCAB = ["added-7", "added-30", "added-90", "updated-7", "updated-30", "updated-90"]
+
+# Macro subsystem -> error type evidence (macro names are documented identifiers).
+TYPE_MACRO_HINTS = {
+    "KERNEL": ["System"], "SBL": ["System"], "LNC": ["System"],
+    "NET": ["Network"], "HTTP": ["Network"], "HTTPS": ["Network"],
+    "HTTP2": ["Network"], "RUDP": ["Network"],
+    "NP": ["Network", "Service"], "WEBVIEW": ["Application"],
+    "LOGIN": ["Security"], "CAMERA": ["Hardware"], "IME": ["Application"],
+    "APP": ["Application"],
+}
+
+# Recorded prose -> error type evidence.
+TYPE_TEXT_RULES = [
+    (r"storage|hard disk|hdd|usb (drive|storage)|external storage|blu-ray|optical", "Storage"),
+    (r"sign ?in|sign-in|login|password|account|license|activation|session expired", "Security"),
+    (r"payment|purchase|wallet|voucher|credit card|checkout", "Service"),
+    (r"crash|crashed|force close|quit|terminated|application error", "Application"),
+    (r"network|internet|connection|wi-fi|wireless|lan|server|psn", "Network"),
+    (r"system software|firmware|\bPUP\b|update the system|rebuild database|initialize", "Software"),
+    (r"hardware (error|issue|fault|failure|inspection|check)|service cent|repair (shop|centre)|hardware failure", "Hardware"),
+]
+
+SYMPTOM_RULES = [
+    (r"crash|crashed|force close|application error|terminated unexpectedly", "Application crash"),
+    (r"freez|frozen|hang|locked up|unresponsive|stuck", "Console freezing"),
+    (r"system software update|software update|\bPUP\b|update failed|update the system", "System update failure"),
+    (r"download (failed|paused|stalled|error)|download stopped|paused download", "Download failure"),
+    (r"install(ation)? (failed|error|stopped)|install failed|cannot install|can't install", "Installation failure"),
+    (r"connection (lost|failed|error)|internet connection|offline|no connection|signal lost", "Connection failure"),
+    (r"startup|boot|power (on|button)|won't turn on|will not turn on|no picture at power", "Startup failure"),
+    (r"corrupt|damaged data|invalid data|bad data|save data (damaged|corrupt)", "Corrupted data"),
+    (r"storage (not detected|not recognised|missing)|hard disk (not|missing)|external storage not", "Storage not detected"),
+    (r"disc|blu-ray|optical drive|read (error|failure)|disk read", "Disc reading failure"),
+    (r"sign ?in|sign-in|login|authentication|session expired|password|token", "Authentication failure"),
+    (r"payment|purchase|wallet|credit card|transaction failed", "Payment failure"),
+    (r"license|activation|activate|primary ps4|restore licenses", "License and activation issues"),
+    (r"controller|accessory|pairing|headset|usb device|peripheral", "Controller and accessory issues"),
+    (r"audio|sound|video|hdmi|display|resolution|no picture", "Audio and video issues"),
+]
+
+COMPONENT_RULES = [
+    (r"internal (hard )?disk|internal storage|\bhdd\b|internal hard disk", "Internal HDD"),
+    (r"external storage|usb (drive|storage)|extended storage|usb device.*storage", "External storage"),
+    (r"blu-ray|optical drive|disc drive|lens", "Blu-ray drive"),
+    (r"\busb\b", "USB"),
+    (r"bluetooth|pair(ing|ed)? controller|wireless controller", "Bluetooth"),
+    (r"wi-?fi|wireless network|ssid", "Wi-Fi"),
+    (r"ethernet|wired connection|lan cable| Wired", "Ethernet"),
+    (r"\bhdmi\b", "HDMI"),
+    (r"\bmemory\b|\bram\b", "Memory"),
+    (r"\bcpu\b", "CPU"),
+    (r"\bgpu\b|graphics", "GPU"),
+    (r"system software|firmware|\bPUP\b", "System software"),
+    (r"controller|accessory|headset|camera|peripheral|duaal|dualshock", "Controller and accessories"),
+]
+
+METHOD_RULES = [
+    (r"(close|restart|quit|reopen) the (application|game|app)", "Restart application"),
+    (r"restart the (ps4|console|system)|restart your (console|ps4)|power (off|cycle) and (on )?restart", "Restart console"),
+    (r"power cycle|turn (the )?(console|ps4) off.*unplug|hold the power (button|for)|unplug.*for .*minutes", "Power cycle"),
+    (r"test (your |the )?(internet )?connection|check the (internet )?connection|connection test", "Check network connection"),
+    (r"\bdns\b|proxy|ip (settings|address)|set up (an?|your)? ?(internet )?connection|manual setup|custom setup", "Change network settings"),
+    (r"(update|up-to-date) the (application|game|app)|application update", "Application update"),
+    (r"system software (update|is up to date|version)|update the system software|software update", "System software update"),
+    (r"safe mode", "Safe Mode"),
+    (r"restore licenses|restore your licenses", "Restore licenses"),
+    (r"reinstall the (application|game|app)|re-?install (the )?(application|game)", "Reinstall application"),
+    (r"rebuild (the )?database", "Rebuild database"),
+    (r"initiali[sz]e (the )?(ps4|console|system)", "Initialize PS4"),
+    (r"reinstall(ation)? of (the )?system software|reinstall the system software|system software reinstallation", "Reinstall system software"),
+    (r"hardware (issue|inspection|check)|service cent|repair (shop|centre)|contact (support|sony)|professional", "Hardware inspection"),
+]
+
+TOPIC_MACRO_HINTS = {
+    "KERNEL": ["system"], "SBL": ["system"], "LNC": ["system"],
+    "NET": ["network"], "HTTP": ["network"], "HTTPS": ["network"],
+    "HTTP2": ["network"], "RUDP": ["network"],
+    "NP": ["psn-services"], "WEBVIEW": ["applications"],
+    "LOGIN": ["accounts"], "CAMERA": ["peripherals"], "IME": ["applications"],
+}
+
 
 def normalize_code(code: str) -> str:
     c = code.strip().upper()
@@ -188,12 +318,156 @@ def scan_wiki(path: Path):
 
 # ---------------------------------------------------------------- merge
 
+def content_fingerprint(rec):
+    """Fingerprint of the *source* content of a record (not its derived
+    classification), so updatedOn only fires on genuine data changes."""
+    core = {
+        "displayCode": rec.get("displayCode"),
+        "aliases": sorted(rec.get("aliases") or []),
+        "mappings": sorted(
+            (m.get("macro") or "", m.get("hex") or "") for m in rec.get("mappings") or []
+        ),
+        "consumerSummary": rec.get("consumerSummary"),
+        "technicalSummary": rec.get("technicalSummary"),
+        "troubleshooting": [(s.get("text"), s.get("risk")) for s in rec.get("troubleshooting") or []],
+        "notes": sorted(rec.get("notes") or []),
+        "sourceIds": sorted(rec.get("sourceIds") or []),
+    }
+    return hashlib.sha256(json.dumps(core, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def classify_topic(text: str) -> str:
     t = normalize_key(text)
     for pattern, topic in TOPIC_RULES:
-        if re.search(pattern, t):
+        if re.search(pattern, t, re.I):
             return topic
-    return "other"
+    return ""
+
+
+def add_topic(rec, text):
+    topic = classify_topic(text)
+    if topic and topic not in rec["topics"]:
+        rec["topics"].append(topic)
+
+
+def macro_subsystem(macro: str):
+    """'SCE_KERNEL_ERROR_X' -> 'KERNEL' (documented subsystem identifier)."""
+    if not macro:
+        return None
+    parts = macro.split("_")
+    if parts[0] == "SCE" and len(parts) > 1:
+        return parts[1]
+    return parts[0] if parts else None
+
+
+def evidence_text(rec) -> str:
+    """Normalised, searchable evidence pool for a record."""
+    parts = [rec.get("consumerSummary") or "", rec.get("technicalSummary") or ""]
+    parts += [m.get("macro") or "" for m in rec.get("mappings") or []]
+    parts += [s.get("text") or "" for s in rec.get("troubleshooting") or []]
+    return normalize_key(" ".join(p for p in parts if p))
+
+
+def match_rule(rules, text):
+    """All labels whose regex matches the evidence text (OR within a group)."""
+    return sorted({label for pattern, label in rules if re.search(pattern, text, re.I)})
+
+
+def add_topic(rec, text):
+    topic = classify_topic(text)
+    if topic and topic not in rec["topics"]:
+        rec["topics"].append(topic)
+
+
+def classify_types(rec, prefix, macros, text):
+    types = set()
+    for m in macros:
+        for label in TYPE_MACRO_HINTS.get(macro_subsystem(m) or "", []):
+            types.add(label)
+    for pattern, label in TYPE_TEXT_RULES:
+        if re.search(pattern, text, re.I):
+            types.add(label)
+    # Prefix-level semantics are documented by the source family naming.
+    for label in PREFIX_TYPE_DEFAULTS.get(prefix, []):
+        types.add(label)
+    return sorted(types)
+
+
+PREFIX_TYPE_DEFAULTS = {
+    "CD": ["Application"],
+    "E": ["Service"],
+    "NP": ["Network", "Service"],
+    "NW": ["Network"],
+    "SU": ["Software"],
+    "WC": ["Service"],
+    "WS": ["Service"],
+    "WV": ["Service"],
+}
+
+
+def classify_record(rec, legacy_codes, today):
+    """Attach deterministic classifications. Never invents an association:
+    every value must be supported by prefix, macro name, recorded prose or a
+    troubleshooting step. Unsupported groups stay empty."""
+    code = rec["displayCode"]
+    norm = normalize_code(code)
+    prefix = norm.split("-", 1)[0]
+    macros = [m["macro"] for m in rec.get("mappings") or [] if m.get("macro")]
+    text = evidence_text(rec)
+    step_text = normalize_key(" ".join(s.get("text") or "" for s in rec.get("troubleshooting") or []))
+
+    families = [prefix] if prefix in FAMILY_LABELS else []
+    rec["families"] = families
+    rec["types"] = classify_types(rec, prefix, macros, text)
+    rec["symptoms"] = match_rule(SYMPTOM_RULES, text)
+    # Components are only claimed where documentation names the hardware or the
+    # software stack explicitly.
+    rec["components"] = match_rule(COMPONENT_RULES, text)
+    rec["methods"] = match_rule(METHOD_RULES, step_text)
+
+    risks = []
+    for s in rec.get("troubleshooting") or []:
+        label = RISK_BY_STEP.get(s.get("risk") or "normal")
+        if label and label not in risks:
+            risks.append(label)
+    rec["risks"] = sorted(risks)
+
+    mappings = rec.get("mappings") or []
+    aliases = rec.get("aliases") or []
+    rec["techFlags"] = [
+        "hasHex" if any(m.get("hex") for m in mappings) else None,
+        "hasMacro" if mappings and any(m.get("macro") for m in mappings) else None,
+        "multipleMappings" if len(mappings) > 1 else None,
+        "multipleAliases" if len(aliases) > 1 else None,
+        "hasExplanation" if rec.get("technicalSummary") else None,
+    ]
+    rec["techFlags"] = [f for f in rec["techFlags"] if f]
+
+    has_desc = bool(rec.get("consumerSummary"))
+    has_tech = bool(rec.get("technicalSummary"))
+    has_steps = bool(rec.get("troubleshooting"))
+    rec["descriptionFlags"] = [f for f in (
+        "hasDescription" if has_desc else None,
+        "hasTechnicalExplanation" if has_tech else None,
+        "hasTroubleshooting" if has_steps else None,
+        "hasBothExplanations" if has_desc and has_tech else None,
+    ) if f]
+
+    # Genuine dates only: legacy rows pre-date this database and carry none;
+    # merge-added codes carry the migration date they actually entered on.
+    rec["addedOn"] = None if norm in legacy_codes else MIGRATION_DATE
+    rec["updatedOn"] = None
+
+    # Topics: text rules plus documented macro subsystems; empty when unevidenced.
+    topics = set()
+    for pattern, topic in TOPIC_RULES:
+        if re.search(pattern, text):
+            topics.add(topic)
+    for m in macros:
+        for topic in TOPIC_MACRO_HINTS.get(macro_subsystem(m) or "", []):
+            topics.add(topic)
+    rec["topics"] = sorted(topics)
+    return rec
 
 
 def infer_facility(code: str) -> str:
@@ -259,7 +533,7 @@ def build_canonical(legacy_records, seed, official_by_region, wiki_by_file, offi
             e["notes"].append("Recovered from malformed CSV tail (truncated record); "
                               "content supplied from verified seed/official source.")
         e["status"] = e["status"] or "legacy-unverified"
-        e["topics"] = sorted(set(e["topics"] + [classify_topic(rec["remark"] or rec["name"] or "")]))
+        add_topic(e, rec["remark"] or rec["name"] or "")
 
     # 2. verified seed
     for s in seed:
@@ -278,7 +552,7 @@ def build_canonical(legacy_records, seed, official_by_region, wiki_by_file, offi
         else:
             e["status"] = e["status"] if e["status"] == "official" else "community-documented"
         e["lastVerified"] = s.get("checked")
-        e["topics"] = sorted(set(e["topics"] + [classify_topic(s.get("summary") or "")]))
+        add_topic(e, s.get("summary") or "")
 
     # 3. official index snapshots
     for region, codes in sorted(official_by_region.items()):
@@ -290,7 +564,7 @@ def build_canonical(legacy_records, seed, official_by_region, wiki_by_file, offi
                 e["consumerSummary"] = summary
             if e["status"] != "official":
                 e["status"] = "official"
-            e["topics"] = sorted(set(e["topics"] + [classify_topic(summary or "")]))
+            add_topic(e, summary or "")
 
     # 3b. official detail pages (troubleshooting with risk levels)
     for code, det in sorted((official_details or {}).items()):
@@ -321,7 +595,7 @@ def build_canonical(legacy_records, seed, official_by_region, wiki_by_file, offi
                     "https://www.playstation.com/en-my/support/hardware/safe-mode-playstation/")
             if note not in e["notes"]:
                 e["notes"].append(note)
-        e["topics"] = sorted(set(e["topics"] + [classify_topic(det.get("summary") or "")]))
+        add_topic(e, det.get("summary") or "")
 
     # 4. wiki snapshots
     for fname, by_code in sorted(wiki_by_file.items()):
@@ -340,8 +614,6 @@ def build_canonical(legacy_records, seed, official_by_region, wiki_by_file, offi
     out = []
     for c in order:
         e = errors[c]
-        if not e["topics"]:
-            e["topics"] = [classify_topic(e["consumerSummary"] or e["technicalSummary"] or "")]
         e["displayCode"] = e["displayCode"] or c
         e["sourceIds"].sort()
         e["mappings"] = merge_mappings(e["mappings"])
@@ -494,6 +766,9 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--scan-dir", default=None)
     ap.add_argument("--seed", default=str(Path(__file__).resolve().parent.parent.parent / "PS4_Verified_Error_Code_Seed.json"))
+    ap.add_argument("--previous", default=None,
+                    help="previously published errors.json, used to derive genuine updatedOn dates")
+    ap.add_argument("--today", default=None, help="override the build date (YYYY-MM-DD)")
     args = ap.parse_args()
 
     csv_path = Path(args.csv_path)
@@ -550,6 +825,20 @@ def main() -> int:
 
     canonical = build_canonical(legacy, seed, official_by_region, wiki_by_file, official_details)
 
+    # Classification pass (deterministic, evidence-driven).
+    legacy_codes = {normalize_code(r["code"]) for r in legacy}
+    today = args.today or date.today().isoformat()
+    previous_content = {}
+    if args.previous and Path(args.previous).exists():
+        prev = json.loads(Path(args.previous).read_text(encoding="utf-8"))
+        for rec in prev.get("errors", []):
+            previous_content[normalize_code(rec["displayCode"])] = content_fingerprint(rec)
+    for rec in canonical:
+        classify_record(rec, legacy_codes, today)
+        norm = normalize_code(rec["displayCode"])
+        if norm in previous_content and previous_content[norm] != content_fingerprint(rec):
+            rec["updatedOn"] = today
+
     # outputs
     manifest_path = scan / "manifest.json" if scan else None
     sources = []
@@ -571,19 +860,32 @@ def main() -> int:
                     "note": "Original repository CSV (psdevwiki-derived)."})
     if seed:
         sources.append({"id": "verified-seed", "type": "verified-seed",
-                        "url": None, "retrieved": date.today().isoformat(),
+                        "url": None, "retrieved": today,
                         "note": "Research-pack verified seed (30 codes)."})
 
     data = {
         "meta": {
             "generatedBy": "tools/prepare_db.py",
-            "generatedOn": date.today().isoformat(),
+            "generatedOn": today,
             "legacySha256": diags["sha256"],
+            "vocabularies": {
+                "families": [{"id": p, "label": label} for p, label in sorted(FAMILY_LABELS.items())],
+                "types": TYPE_VOCAB,
+                "symptoms": SYMPTOM_VOCAB,
+                "components": COMPONENT_VOCAB,
+                "methods": METHOD_VOCAB,
+                "risks": RISK_VOCAB,
+                "techFlags": TECH_FLAG_VOCAB,
+                "descriptionFlags": DESCRIPTION_VOCAB,
+                "recentFlags": RECENT_VOCAB,
+            },
             "counts": {
                 "records": len(canonical),
                 "official": sum(1 for e in canonical if e["status"] == "official"),
                 "communityDocumented": sum(1 for e in canonical if e["status"] == "community-documented"),
                 "legacyUnverified": sum(1 for e in canonical if e["status"] == "legacy-unverified"),
+                "classified": sum(1 for e in canonical if e["types"] or e["symptoms"] or e["components"]),
+                "dated": sum(1 for e in canonical if e["addedOn"]),
             },
         },
         "sources": sources,
@@ -613,9 +915,17 @@ def main() -> int:
                   "newCodes": sorted(after_codes - before_codes),
                   "statusCounts": dict(sorted(Counter(e["status"] or "unknown" for e in canonical).items())),
                   "byFacility": dict(sorted(Counter(e["facility"] for e in canonical).items())),
-                  "byTopic": dict(sorted(Counter(t for e in canonical for t in e["topics"]).items())),
                   "withTroubleshooting": sum(1 for e in canonical if e["troubleshooting"]),
-                  "officialCoverage": data["meta"]["counts"]["official"]},
+                  "officialCoverage": data["meta"]["counts"]["official"],
+                  "classifiedRecords": data["meta"]["counts"]["classified"],
+                  "byFamily": dict(sorted(Counter(f for e in canonical for f in e["families"]).items())),
+                  "byType": dict(sorted(Counter(t for e in canonical for t in e["types"]).items())),
+                  "bySymptom": dict(sorted(Counter(s for e in canonical for s in e["symptoms"]).items())),
+                  "byComponent": dict(sorted(Counter(c for e in canonical for c in e["components"]).items())),
+                  "byMethod": dict(sorted(Counter(m for e in canonical for m in e["methods"]).items())),
+                  "byRisk": dict(sorted(Counter(r for e in canonical for r in e["risks"]).items())),
+                  "byTopic": dict(sorted(Counter(t for e in canonical for t in e["topics"]).items())),
+                  "uncategorised": sum(1 for e in canonical if not e["topics"])},
         "repairs": diags["repairs"],
         "quarantined": diags["quarantined"],
         "conflicts": [

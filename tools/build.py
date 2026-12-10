@@ -35,8 +35,15 @@ def main() -> int:
         shutil.copy2(live_csv, original)
         print("archived pristine legacy CSV ->", original)
 
+    # Keep a copy of the previously published database so genuine updatedOn
+    # dates can be derived (never fabricated).
+    previous = data_dir / "errors.previous.json"
+    if (data_dir / "errors.json").exists():
+        shutil.copy2(data_dir / "errors.json", previous)
+
     cmd = [sys.executable, str(ROOT / "tools" / "prepare_db.py"), str(original),
-           "--out", str(data_dir), "--scan-dir", str(ROOT / "research" / "snapshots")]
+           "--out", str(data_dir), "--scan-dir", str(ROOT / "research" / "snapshots"),
+           "--previous", str(previous)]
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:
         print(result.stdout)

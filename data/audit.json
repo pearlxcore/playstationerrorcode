@@ -2567,17 +2567,88 @@
       "Web service (PSN)": 111,
       "Web video / media": 102
     },
-    "byTopic": {
-      "accounts": 39,
-      "applications": 58,
-      "network": 148,
-      "other": 3987,
-      "payments": 43,
-      "storage": 32,
-      "updates": 38
-    },
     "withTroubleshooting": 74,
-    "officialCoverage": 243
+    "officialCoverage": 243,
+    "classifiedRecords": 1013,
+    "byFamily": {
+      "CD": 1,
+      "CE": 3476,
+      "E": 48,
+      "NP": 75,
+      "NW": 232,
+      "SU": 50,
+      "WC": 44,
+      "WS": 111,
+      "WV": 102
+    },
+    "byType": {
+      "Application": 48,
+      "Hardware": 3,
+      "Network": 480,
+      "Security": 51,
+      "Service": 381,
+      "Software": 151,
+      "Storage": 24,
+      "System": 96
+    },
+    "bySymptom": {
+      "Application crash": 4,
+      "Audio and video issues": 14,
+      "Authentication failure": 25,
+      "Connection failure": 34,
+      "Console freezing": 5,
+      "Controller and accessory issues": 3,
+      "Corrupted data": 19,
+      "Disc reading failure": 19,
+      "Download failure": 1,
+      "Installation failure": 1,
+      "License and activation issues": 8,
+      "Payment failure": 25,
+      "Startup failure": 1,
+      "System update failure": 13
+    },
+    "byComponent": {
+      "Blu-ray drive": 4,
+      "Bluetooth": 6,
+      "CPU": 4,
+      "Controller and accessories": 8,
+      "Ethernet": 9,
+      "External storage": 7,
+      "GPU": 2,
+      "Internal HDD": 7,
+      "Memory": 77,
+      "System software": 39,
+      "USB": 12,
+      "Wi-Fi": 11
+    },
+    "byMethod": {
+      "Change network settings": 9,
+      "Check network connection": 23,
+      "Initialize PS4": 3,
+      "Rebuild database": 2,
+      "Reinstall application": 2,
+      "Restart console": 6,
+      "Restore licenses": 2,
+      "Safe Mode": 3,
+      "System software update": 1
+    },
+    "byRisk": {
+      "Caution": 5,
+      "Potential data loss": 11,
+      "Standard": 74
+    },
+    "byTopic": {
+      "accounts": 67,
+      "applications": 118,
+      "network": 429,
+      "payments": 52,
+      "peripherals": 1,
+      "psn-services": 76,
+      "storage": 32,
+      "system": 96,
+      "updates": 54
+    },
+    "uncategorised": 3448
   },
   "repairs": [
     {

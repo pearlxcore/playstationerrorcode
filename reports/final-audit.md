@@ -92,3 +92,22 @@ Facilities: System/application 3,476 · Network stack 232 · Web service 111 · 
 - Legacy remedies with destructive steps are archived in the record trace, presented only where an official page confirms them.
 - WiKi GFDL 1.2 redistribution: identifiers are factual data; prose summarised; attribution retained (About page + CHANGELOG).
 - Deployment awaits owner approval (branch not pushed).
+
+## 7. v2.1 addendum - advanced filtering & classification
+
+| Area | Before | After |
+|---|---|---|
+| Confidence | Dropdown filter + Official/Community/Legacy badges + confidence copy | Removed from the public UI entirely; internal `status` kept for maintenance only |
+| Sources | Raw internal ids (`legacy-csv`, `official-en-au`) | Human names: PlayStation Support (region), PS4 Developer Wiki, Community Database |
+| Filters | Facility + Topic single-select dropdowns | Error Family / Error Type / Symptom + Has fix steps in the main bar; Component, Method, Risk, Technical information, Description availability, Topic, Recency in an expandable advanced panel (mobile: fixed bottom sheet) |
+| Selection | One value per filter | Multi-select with live cascading counts, OR inside a group, AND across groups |
+| Active filters | Non-interactive pills | Removable chips + Clear all filters + relax suggestions on empty results |
+| URLs | `q`, `code`, `facility`, `topic`, `status`, `trouble`, `sort` | `q`, `code`, per-group params, `trouble`, `sort`; obsolete `facility`/`status` ignored silently; Back/Forward restore state |
+| Classification | Topic only, 3,987 entries in a catch-all | Evidence-driven families/types/symptoms/components/methods/risks/flags; 1,013 records classified, 691 categorised topics; unsupported associations left empty |
+| Dates | None | `addedOn` only for codes that genuinely entered on 2026-12-10 (legacy rows undated); `updatedOn` fires only on real content changes |
+
+Verification (v2.1): unit **29/29**, browser **63/63**, zero console errors,
+filter latency measured at median 33.3 ms / max 33.7 ms including a ~31 ms
+animation-frame floor (net work under 3 ms, target 100 ms), payload 4.8 MB raw /
+137 KB gzip, compat CSV byte-identical (`7586f388…`), new screenshots
+`final-desktop-filters.png` and `final-mobile-filters.png`.

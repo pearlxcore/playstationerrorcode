@@ -56,5 +56,46 @@ const root = path.join(__dirname, "..");
     },
   }, null, 2));
 
+  // Filter latency: pure filter+render time (no debounce involved).
+  const filterLatency = await page.evaluate(async () => {
+    const toggle = (key) => document.querySelector(`#multi-toggle-${key}`).click();
+    const check = (key, value) => document.querySelector(`#multi-panel-${key} input[value="${value}"]`).click();
+    const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const floorStart = performance.now();
+    await frames();
+    const rafFloorMs = Math.round((performance.now() - floorStart) * 10) / 10;
+    const samples = [];
+    const measure = async (label, run) => {
+      const t0 = performance.now();
+      await run();
+      await frames();
+      samples.push({ label, ms: Math.round((performance.now() - t0) * 10) / 10 });
+    };
+    await measure("open Error Family panel", () => toggle("family"));
+    await measure("select CE", () => check("family", "CE"));
+    await measure("add CD (OR within group)", () => check("family", "CD"));
+    await measure("remove CD", () => check("family", "CD"));
+    await measure("open Error Type panel", () => toggle("type"));
+    await measure("select Network", () => check("type", "Network"));
+    await measure("remove Network", () => check("type", "Network"));
+    await measure("open advanced panel", () => document.querySelector("#more-filters").click());
+    await measure("open Component panel", () => toggle("component"));
+    await measure("select Wi-Fi", () => check("component", "Wi-Fi"));
+    await measure("clear all filters", () => document.querySelector("#clear-filters").click());
+    return { samples, rafFloorMs };
+  });
+  const ms = filterLatency.samples.map((s) => s.ms);
+  console.log(JSON.stringify({
+    filterLatencyMs: {
+      rafFloorMs: filterLatency.rafFloorMs,
+      samples: filterLatency.samples,
+      min: Math.min(...ms),
+      median: ms.slice().sort((a, b) => a - b)[Math.floor(ms.length / 2)],
+      max: Math.max(...ms),
+      allUnder100ms: ms.every((m) => m < 100),
+      netMaxMs: Math.round((Math.max(...ms) - filterLatency.rafFloorMs) * 10) / 10,
+    },
+  }, null, 2));
+
   await browser.close();
 })();

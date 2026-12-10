@@ -182,18 +182,126 @@ async function openDetail(page, code) {
   const cleared = await page.evaluate(() => document.querySelector("#search-input").value);
   ok("Escape clears query", cleared === "", cleared);
 
-  // 11. filters
-  const facilityValue = await page.evaluate(() =>
-    [...document.querySelectorAll("#filter-facility option")].map((o) => o.value)
-      .find((v) => v.startsWith("System / application")));
-  await page.selectOption("#filter-facility", facilityValue);
+  // 11. advanced filters: multi-select, counts, chips, URL, relax suggestions
+  await page.click("#multi-toggle-family");
+  await page.waitForSelector("#multi-panel-family .multi-option", { timeout: 5000 });
+  const famOptions = await page.evaluate(() =>
+    [...document.querySelectorAll("#multi-panel-family .multi-option")].map((o) => o.textContent));
+  ok("family options list every prefix", famOptions.length === 9 && famOptions.some((t) => t.startsWith("CE")), famOptions.length);
+  await page.check('#multi-panel-family input[value="CE"]');
   await page.waitForTimeout(300);
-  const facilityCount = await page.evaluate(() => document.querySelector("#result-count").textContent);
-  ok("facility filter narrows results", /\d+/.test(facilityCount) && !facilityCount.includes("Loading"), facilityCount);
-  const pills = await page.evaluate(() => document.querySelectorAll("#active-filters .pill").length);
-  ok("active filter pill shown", pills >= 1, pills);
+  const ceState = await page.evaluate(() => ({
+    result: document.querySelector("#result-count").textContent,
+    url: location.search,
+    pills: [...document.querySelectorAll(".pill")].map((p) => p.textContent.trim()),
+  }));
+  ok("family filter narrows results", ceState.result.startsWith("3476"), ceState.result);
+  ok("family filter writes URL", ceState.url.includes("family=CE"), ceState.url);
+  ok("active filter chip shown", ceState.pills.length === 1, ceState.pills);
+
+  // cascading counts: type options reflect the CE selection
+  await page.click("#multi-toggle-type");
+  const typeCounts = await page.evaluate(() =>
+    [...document.querySelectorAll("#multi-panel-type .multi-option")].map((o) => parseInt(o.querySelector(".opt-count").textContent, 10)));
+  ok("cascading option counts", typeCounts.length > 0 && typeCounts.every((c) => c > 0 && c <= 3476), typeCounts);
+
+  // OR within a group: adding CD widens the selection
+  await page.click("#multi-toggle-family");
+  await page.check('#multi-panel-family input[value="CD"]');
+  await page.waitForTimeout(300);
+  const orState = await page.evaluate(() => ({
+    result: parseInt(document.querySelector("#result-count").textContent, 10),
+    url: location.search,
+  }));
+  ok("OR within a group widens results", orState.result === 3477 && decodeURIComponent(orState.url).includes("family=CE,CD"), orState);
+
+  // AND across groups: adding a type narrows them
+  await page.click("#multi-toggle-type");
+  await page.check('#multi-panel-type input[value="Network"]');
+  await page.waitForTimeout(300);
+  const andState = await page.evaluate(() => ({
+    result: parseInt(document.querySelector("#result-count").textContent, 10),
+    url: location.search,
+  }));
+  ok("AND across groups narrows results", andState.result > 0 && andState.result < 3477 && andState.url.includes("type=Network"), andState);
+
+  // back to a single family selection, then remove a chip
+  await page.click("#multi-toggle-family");
+  await page.uncheck('#multi-panel-family input[value="CD"]');
+  await page.waitForTimeout(300);
+  await page.keyboard.press("Escape"); // close the panel so chips are clickable
+  await page.waitForTimeout(200);
+  await page.click(".pill .pill-remove");
+  await page.waitForTimeout(300);
+  const afterRemove = await page.evaluate(() => ({
+    result: parseInt(document.querySelector("#result-count").textContent, 10),
+    url: location.search,
+    pills: [...document.querySelectorAll(".pill")].map((p) => p.textContent.trim()),
+  }));
+  ok("chip removes its filter", afterRemove.result === 480 && afterRemove.pills.length === 1 && afterRemove.pills[0].startsWith("Error Type"), afterRemove);
+
+  await page.click(".pill .pill-remove");
+  await page.waitForTimeout(300);
+
+  // clear all filters
   await page.click("#clear-filters");
   await page.waitForTimeout(300);
+  const clearedFilters = await page.evaluate(() => ({
+    result: document.querySelector("#result-count").textContent,
+    url: location.search,
+  }));
+  ok("clear all resets filters", clearedFilters.result.startsWith("4139") && !clearedFilters.url.includes("family"), clearedFilters);
+
+  // shared filter URL loads state
+  await page.goto(BASE + "?family=CE,NW&type=Network&trouble=1&sort=code", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#result-count").textContent.trim() !== "" && !document.querySelector("#result-count").textContent.includes("Loading"), { timeout: 15000 });
+  await page.waitForTimeout(400);
+  const shared = await page.evaluate(() => ({
+    pills: [...document.querySelectorAll(".pill")].map((p) => p.textContent.trim()),
+    trouble: document.querySelector("#filter-trouble").checked,
+    sort: document.querySelector("#sort-select").value,
+  }));
+  ok("shared filter URL restores state", shared.pills.length === 4 && shared.trouble && shared.sort === "code", shared);
+
+  // obsolete parameters are ignored
+  await page.goto(BASE + "?facility=Network%20stack&status=official", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
+  await page.waitForTimeout(400);
+  const obsoleteFilters = await page.evaluate(() => ({
+    result: document.querySelector("#result-count").textContent,
+    pills: document.querySelectorAll(".pill").length,
+  }));
+  ok("obsolete params ignored, page loads", obsoleteFilters.result.startsWith("4139") && obsoleteFilters.pills === 0, obsoleteFilters);
+
+  // empty-result relax suggestions
+  await page.goto(BASE + "?symptom=Disc+reading+failure&component=Bluetooth&trouble=1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#result-count").textContent.trim() !== "" && !document.querySelector("#result-count").textContent.includes("Loading"), { timeout: 15000 });
+  await page.waitForTimeout(400);
+  const relax = await page.evaluate(() => ({
+    result: document.querySelector("#result-count").textContent,
+    suggestions: [...document.querySelectorAll(".relax-btn")].map((b) => b.textContent.trim()),
+  }));
+  ok("empty state suggests relaxing filters", relax.result.startsWith("0") && relax.suggestions.length > 0, relax);
+  if (relax.suggestions.length) {
+    await page.click(".relax-btn");
+    await page.waitForTimeout(400);
+    const relaxed = await page.evaluate(() => ({
+      result: document.querySelector("#result-count").textContent,
+      pills: [...document.querySelectorAll(".pill")].map((p) => p.textContent.trim()),
+    }));
+    ok("relax suggestion widens results", !relaxed.result.startsWith("0"), relaxed);
+  }
+
+  // keyboard: Escape closes an open filter panel
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
+  await page.waitForTimeout(400);
+  await page.click("#multi-toggle-symptom");
+  await page.waitForSelector("#multi-panel-symptom .multi-option", { timeout: 5000 });
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  const panelClosed = await page.evaluate(() => document.querySelector("#multi-panel-symptom").hidden);
+  ok("Escape closes an open filter panel", panelClosed === true, panelClosed);
 
   // 12. theme toggle + persistence
   const t0 = await page.evaluate(() => document.documentElement.dataset.theme);

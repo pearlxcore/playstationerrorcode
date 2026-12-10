@@ -47,3 +47,15 @@ Branch: `modernize-v2` @ base commit `0d6e69f`
 - [x] Legacy stack archived (`archive/legacy-site/`, `archive/Error_Code.original.csv`)
 - [x] Commit on `modernize-v2`; **not pushed / not published**
 - Remaining/known: 13 legacy-unverified codes kept + labelled; region gaps documented; field LCP/CLS/INP not measured (lab only)
+
+## Phase 6 - Advanced filtering & classification  ✅ (pending owner approval to push)
+- [x] Confidence classification removed from the public UI (no badges, filter, copy or styling); sources shown as human names
+- [x] About page copy replaced with owner-provided text
+- [x] Pipeline classification pass: families, types, symptoms, components, methods, risks, technical/description flags, genuine dates, improved topics
+- [x] 1,013 records carry evidence-based classifications; 691 categorised topics (3,987 catch-all entries eliminated)
+- [x] Multi-select filters with cascading counts, OR-in-group / AND-across-groups, removable chips, Clear all, relax suggestions, shareable URLs, Back/Forward, keyboard + click-outside dismissal, mobile drawer sheet
+- [x] Unit tests **29/29**; browser tests **63/63**; zero console errors
+- [x] Measured filter latency: 12 scenarios, median 33.3 ms / max 33.7 ms incl. ~31 ms rAF floor (net < 3 ms), all under the 100 ms target
+- [x] Payload 4.8 MB raw / 137 KB gzip; compat CSV byte-identical (`7586f388…`)
+- [x] Screenshots incl. new `final-desktop-filters.png` and `final-mobile-filters.png`
+- Remaining/known: recency filters report only codes with real dates (legacy rows undated by design); section 5 of the owner brief arrived truncated, existing visual identity kept

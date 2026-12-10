@@ -53,3 +53,61 @@
 - GitHub Actions CI: unit tests + deterministic build + browser tests.
 - Baseline audit of the old site preserved in `reports/` (screenshots, row
   counts, SHA-256 `DCDA240C…`).
+
+## v2.1 (advanced filtering + database classification, 2026-12)
+
+### Data (pipeline-level classification, no invented associations)
+- `tools/prepare_db.py` gained a deterministic classification pass run inside
+  the build: `families`, `types`, `symptoms`, `components`, `methods`, `risks`,
+  `techFlags`, `descriptionFlags`, `addedOn`, `updatedOn`, plus improved
+  `topics` (macro-subsystem aware). Every value must be supported by the code
+  prefix, a macro name, recorded prose or a troubleshooting step; unsupported
+  groups stay empty instead of falling into "Other".
+- Coverage of the current database: 1,013 of 4,139 records carry at least one
+  type/symptom/component classification; topics are categorised for 691 records
+  (previously 3,987 were dumped into a catch-all).
+- Risk filters derive from the recorded steps of each entry (Standard / Caution /
+  Potential data loss), never from the code itself; per-step risk levels are kept.
+- Genuine dates only: legacy rows carry no `addedOn`; the 2,541 codes that
+  entered during this project's merge carry the real migration date
+  (`2026-12-10`). `updatedOn` fires only when a build detects a real change in
+  source content (`tools/build.py` keeps `data/errors.previous.json` for that
+  comparison), so nothing is retro-marked as new.
+- `meta.vocabularies` publishes the controlled vocabularies the UI renders; the
+  audit artifact now reports family/type/symptom/component/method/risk counts.
+- `Error_Code.csv` output is byte-identical to the previous build
+  (SHA-256 `7586f388…`): classification never touches the compat CSV.
+
+### Site
+- Confidence classification removed from the public UI: no status filter, no
+  Official/Community/Legacy badges, no "Legacy"/"Confidence" copy. Sources are
+  shown as human names (PlayStation Support, PS4 Developer Wiki, Community
+  Database). About page copy replaced with owner text.
+- New filter system: Error Family, Error Type, Symptom and Has fix steps in the
+  main bar; Component, Troubleshooting method, Troubleshooting risk, Technical
+  information, Description availability, Topic and Recency inside an expandable
+  advanced panel (a fixed bottom sheet on mobile).
+- Multi-select checkbox panels with live, cascading option counts; OR inside a
+  group, AND across groups; removable active-filter chips; Clear all filters;
+  empty-result suggestions that name the filter to relax and the results it
+  would return; shareable URL parameters per group; Back/Forward restore state;
+  Escape closes an open panel; click-outside closes it.
+- Obsolete `?facility=`/`?status=` parameters from older shared links are
+  ignored without errors.
+- Expanded details show a read-only Classification block (family, type,
+  symptom, component, method, risk) with a note that it is not a diagnosis.
+
+### Performance (measured, not assumed)
+- `tests/measure_perf.js` now measures filter interactions on the full
+  database: 12 scenarios, median 33.3 ms and max 33.7 ms including a ~31 ms
+  animation-frame floor, i.e. **net filter work under 3 ms**; every scenario is
+  under the 100 ms target. Payload 4.8 MB raw / 137 KB gzip.
+
+### Tests
+- `tools/test_prepare_db.py`: 29 unit tests (8 new classification cases: family
+  from prefix, macro-driven type, no invented classifications, step-derived
+  risk, evidence-gated components, availability flags, genuine dates,
+  fingerprint excluding derived fields).
+- `tests/site.test.js`: 63 browser tests (new: family options, OR/AND logic,
+  cascading counts, chip removal, clear all, shared filter URL, obsolete
+  params, relax suggestions, Escape closes a panel).
