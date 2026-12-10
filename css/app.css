@@ -572,6 +572,8 @@ kbd.hint {
 
 .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
+.badges:empty { display: none; }
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -583,10 +585,6 @@ kbd.hint {
   color: var(--text-dim);
   white-space: nowrap;
 }
-
-.badge.official { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
-.badge.community { color: var(--accent-strong); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-.badge.legacy { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); }
 
 #load-more {
   margin: 16px auto 0;

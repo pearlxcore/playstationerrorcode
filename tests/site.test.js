@@ -110,6 +110,40 @@ async function openDetail(page, code) {
     rowCount: document.querySelectorAll(".result-row").length,
   }));
   ok("deep link reload: filtered to code, kept collapsed", afterReload.urlHasCode && !afterReload.detailVisible && afterReload.searchValue === "CE-34878-0" && afterReload.rowCount === 1, afterReload);
+
+  // 9a. no confidence classification anywhere on the page
+  const conf = await page.evaluate(() => ({
+    statusFilter: Boolean(document.querySelector("#filter-status")),
+    badges: [...document.querySelectorAll(".badge")].map((b) => b.textContent.trim()),
+    bodyText: document.body.textContent,
+  }));
+  ok("no confidence filter control", !conf.statusFilter, conf.statusFilter);
+  ok("no confidence badges", conf.badges.every((t) => !/Official|Community|Legacy/i.test(t)), conf.badges);
+  ok("no 'Legacy' or 'Confidence' copy", !/Legacy|Confidence/.test(conf.bodyText));
+
+  // 9a2. shared URL with obsolete status param still loads
+  await page.goto(BASE + "?status=official&q=CE-34878-0", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#result-count").textContent.trim() !== "", { timeout: 15000 });
+  await page.waitForTimeout(300);
+  const obsolete = await page.evaluate(() => ({
+    rows: [...document.querySelectorAll(".result-row .code")].map((n) => n.textContent.trim()),
+    statusSelect: Boolean(document.querySelector("#filter-status")),
+  }));
+  ok("obsolete ?status= loads without errors", obsolete.rows.includes("CE-34878-0") && !obsolete.statusSelect, obsolete);
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count").textContent.trim() !== "", { timeout: 15000 });
+  await page.waitForTimeout(300);
+
+  // 9b. legacy code shows human source name
+  await search(page, "CE-32834-0");
+  const leg = await openDetail(page, "CE-32834-0");
+  ok("legacy code shows 'Community Database'", /Community Database/.test(leg.text), leg.text.slice(0, 200));
+
+  // 9c. back returns to collapsed list
+  await search(page, "CE-34878-0");
+  await openDetail(page, "CE-34878-0");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
   await page.goBack();
   await page.waitForSelector("#search-input", { timeout: 15000 });
   await page.waitForTimeout(400);

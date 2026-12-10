@@ -12,7 +12,6 @@ const els = {
 
   facility: $("#filter-facility"),
   topic: $("#filter-topic"),
-  status: $("#filter-status"),
   trouble: $("#filter-trouble"),
   clearFilters: $("#clear-filters"),
   activeFilters: $("#active-filters"),
@@ -29,7 +28,7 @@ const BATCH = 40;
 let DB = null;            // { meta, sources, errors }
 let INDEX = [];           // per-record search index entries
 let BY_CODE = new Map();  // normalized code -> record
-let state = { query: "", code: null, facility: "", topic: "", status: "", trouble: false, sort: "relevance" };
+let state = { query: "", code: null, facility: "", topic: "", trouble: false, sort: "relevance" };
 let matches = [];
 let shown = 0;
 
@@ -142,6 +141,25 @@ function sourceUrl(id) {
   return null;
 }
 
+/* Human-readable source names for the public interface. Internal ids stay in
+   the database for provenance; only display names differ. */
+const SOURCE_NAME_FALLBACK = {
+  "legacy-csv": "Community Database",
+  "verified-seed": "Verified community seed",
+  "wiki-Error_Codes": "PS4 Developer Wiki",
+  "wiki-Error_Codes-oldid-296511": "PS4 Developer Wiki (earlier revision)",
+  "wiki-Category-Errorcodes": "PS4 Developer Wiki",
+};
+
+function sourceName(id) {
+  if (SOURCE_NAME_FALLBACK[id]) return SOURCE_NAME_FALLBACK[id];
+  const detail = /^official-detail-([a-z0-9-]+)$/.exec(id);
+  if (detail) return "PlayStation Support";
+  const region = /^official-([a-z]{2}-[a-z]{2})$/.exec(id);
+  if (region) return `PlayStation Support (${region[1].toUpperCase()})`;
+  return id;
+}
+
 /* ---------------------------------------------------------------- index */
 
 function buildIndex() {
@@ -204,7 +222,6 @@ function applyFilters() {
   let list = matches;
   if (state.facility) list = list.filter((r) => r.facility === state.facility);
   if (state.topic) list = list.filter((r) => (r.topics || []).includes(state.topic));
-  if (state.status) list = list.filter((r) => r.status === state.status);
   if (state.trouble) list = list.filter((r) => (r.troubleshooting || []).length > 0);
   if (state.sort === "code") list = [...list].sort((a, b) => a.displayCode.localeCompare(b.displayCode));
   else if (state.sort === "facility") list = [...list].sort((a, b) => a.facility.localeCompare(b.facility) || a.displayCode.localeCompare(b.displayCode));
@@ -212,12 +229,6 @@ function applyFilters() {
 }
 
 /* ---------------------------------------------------------------- rendering */
-
-const STATUS_BADGE = {
-  official: ["official", "Official"],
-  "community-documented": ["community", "Community"],
-  "legacy-unverified": ["legacy", "Legacy"],
-};
 
 function renderResults(list) {
   els.results.textContent = "";
@@ -272,8 +283,6 @@ function resultRow(rec) {
   head.appendChild(mid);
 
   const badges = el("div", "badges");
-  const st = STATUS_BADGE[rec.status] || ["legacy", rec.status || "unknown"];
-  badges.appendChild(el("span", `badge ${st[0]}`, st[1]));
   if ((rec.troubleshooting || []).length) badges.appendChild(el("span", "badge", "Fix steps"));
   head.appendChild(badges);
 
@@ -366,9 +375,6 @@ function renderDetailContent(rec, container) {
   const h2 = el("h2", "detail-code", rec.displayCode);
   top.appendChild(h2);
 
-  const st = STATUS_BADGE[rec.status] || ["legacy", rec.status || "unknown"];
-  top.appendChild(el("span", `badge ${st[0]}`, st[1]));
-
   const actions = el("div", "detail-actions");
   const copyCode = el("button", "btn");
   copyCode.type = "button";
@@ -424,7 +430,10 @@ function renderDetailContent(rec, container) {
         hexTd.appendChild(hexBtn);
       } else hexTd.textContent = "no hex";
       tr.appendChild(hexTd);
-      tr.appendChild(el("td", null, (m.sourceIds || []).join(", ")));
+      const srcTd = el("td");
+      const names = (m.sourceIds || []).map(sourceName);
+      srcTd.textContent = names.join(", ");
+      tr.appendChild(srcTd);
       tbody.appendChild(tr);
     }
     table.appendChild(tbody);
@@ -466,12 +475,12 @@ function renderDetailContent(rec, container) {
       const li = el("li");
       const url = sourceUrl(sid);
       if (url) {
-        const a = el("a", null, sid);
+        const a = el("a", null, sourceName(sid));
         a.href = url;
         a.rel = "noopener";
         li.appendChild(a);
       } else {
-        li.appendChild(el("span", null, sid));
+        li.appendChild(el("span", null, sourceName(sid)));
       }
       const s = sourceById(sid);
       if (s.fetched || s.retrieved) li.appendChild(el("span", "type", `retrieved ${s.fetched || s.retrieved}`));
@@ -515,7 +524,7 @@ function findRelated(rec) {
 }
 
 function hasActiveFilters() {
-  return Boolean(state.facility || state.topic || state.status || state.trouble);
+  return Boolean(state.facility || state.topic || state.trouble);
 }
 
 function renderActiveFilters() {
@@ -527,7 +536,6 @@ function renderActiveFilters() {
   };
   if (state.facility) add(`Facility: ${state.facility}`);
   if (state.topic) add(`Topic: ${state.topic}`);
-  if (state.status) add(`Confidence: ${state.status}`);
   if (state.trouble) add("Has troubleshooting");
 }
 
@@ -547,7 +555,6 @@ function urlWithState() {
   if (state.code) params.set("code", state.code);
   if (state.facility) params.set("facility", state.facility);
   if (state.topic) params.set("topic", state.topic);
-  if (state.status) params.set("status", state.status);
   if (state.trouble) params.set("trouble", "1");
   if (state.sort !== "relevance") params.set("sort", state.sort);
   const qs = params.toString();
@@ -564,13 +571,11 @@ function readUrlState() {
   state.code = p.get("code") || "";
   state.facility = p.get("facility") || "";
   state.topic = p.get("topic") || "";
-  state.status = p.get("status") || "";
   state.trouble = p.get("trouble") === "1";
   state.sort = p.get("sort") || "relevance";
   els.search.value = state.query;
   els.facility.value = state.facility;
   els.topic.value = state.topic;
-  els.status.value = state.status;
   els.trouble.checked = state.trouble;
   els.sort.value = state.sort;
   els.clearSearch.hidden = !state.query;
@@ -599,13 +604,12 @@ els.clearSearch.addEventListener("click", () => {
 
 els.facility.addEventListener("change", () => { state.facility = els.facility.value; refresh(); });
 els.topic.addEventListener("change", () => { state.topic = els.topic.value; refresh(); });
-els.status.addEventListener("change", () => { state.status = els.status.value; refresh(); });
 els.trouble.addEventListener("change", () => { state.trouble = els.trouble.checked; refresh(); });
 els.sort.addEventListener("change", () => { state.sort = els.sort.value; refresh(); });
 
 els.clearFilters.addEventListener("click", () => {
-  state.facility = ""; state.topic = ""; state.status = ""; state.trouble = false;
-  els.facility.value = ""; els.topic.value = ""; els.status.value = ""; els.trouble.checked = false;
+  state.facility = ""; state.topic = ""; state.trouble = false;
+  els.facility.value = ""; els.topic.value = ""; els.trouble.checked = false;
   refresh();
 });
 
