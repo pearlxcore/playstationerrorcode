@@ -21,7 +21,8 @@
   "deobf_unique_hex": 21159,
   "pcguide_codes": 47,
   "gamingintel_codes": 34,
-  "hex_conflicts": 18,
+  "hex_conflicts": 7,
+  "hex_many_to_many": 11,
   "hex_mapped_to_multiple_codes": 21,
   "records": 21176,
   "unique_hex_mappings": 21159,
@@ -89,6 +90,41 @@
     ]
    }
   },
+  {
+   "hex": "0x82E01001",
+   "codes": {
+    "WS-116328-1": [
+     "wiki-ps5-error-codes"
+    ],
+    "WS-116338-2": [
+     "wiki-ps5-deobfuscation-9-60"
+    ]
+   }
+  },
+  {
+   "hex": "0x82E10199",
+   "codes": {
+    "WS-116420-4": [
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "WS-116420-5": [
+     "wiki-ps5-error-codes"
+    ]
+   }
+  },
+  {
+   "hex": "0x82F001F4",
+   "codes": {
+    "WS-116518-2": [
+     "wiki-ps5-deobfuscation-9-60"
+    ],
+    "WS-116518-5": [
+     "wiki-ps5-error-codes"
+    ]
+   }
+  }
+ ],
+ "manyToManyHexes": [
   {
    "hex": "0x81760D02",
    "codes": {
@@ -227,39 +263,6 @@
     ],
     "CE-121106-1": [
      "wiki-ps5-deobfuscation-9-60"
-    ]
-   }
-  },
-  {
-   "hex": "0x82E01001",
-   "codes": {
-    "WS-116328-1": [
-     "wiki-ps5-error-codes"
-    ],
-    "WS-116338-2": [
-     "wiki-ps5-deobfuscation-9-60"
-    ]
-   }
-  },
-  {
-   "hex": "0x82E10199",
-   "codes": {
-    "WS-116420-4": [
-     "wiki-ps5-deobfuscation-9-60"
-    ],
-    "WS-116420-5": [
-     "wiki-ps5-error-codes"
-    ]
-   }
-  },
-  {
-   "hex": "0x82F001F4",
-   "codes": {
-    "WS-116518-2": [
-     "wiki-ps5-deobfuscation-9-60"
-    ],
-    "WS-116518-5": [
-     "wiki-ps5-error-codes"
     ]
    }
   }

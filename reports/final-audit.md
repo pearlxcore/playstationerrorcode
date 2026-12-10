@@ -140,7 +140,7 @@ the PS4 dataset, and make the platform layer measurable.
 | Source entries (URL, status, date, hash) | 168 |
 | CSV source lines vs unique codes | 12,237 lines, 12,192 unique codes in the CSV (44 duplicate rows), 21,176 records after the deobfuscation table |
 | Quarantined rows | 1 (the `CE-10028-1` five-digit typo in a community guide) |
-| Source conflicts | 10 hex pairings where the wiki table disagrees with the deobfuscation table, preserved with per-mapping attribution |
+| Source conflicts | 7 genuine disagreements (one source pairs the hex with a different display code than another) plus 11 many-to-many hex mappings documented by the same sources; both preserved with per-mapping attribution |
 | Cross-platform hex collisions | 3,915 hex values appear in both datasets |
 
 ### Defects found and fixed in this phase
@@ -168,8 +168,9 @@ the PS4 dataset, and make the platform layer measurable.
 - Build: validation 0 losses, byte-identical second build, compat CSV unchanged.
 - `tools/verify_outputs.py`: counts, spot codes, identities, source references,
   exports and step hygiene all pass.
-- Performance: Lighthouse mobile 100/100/100/100, TBT 0 ms, CLS 0.023; search
-  work 9-10 ms median; cached platform switch 18 ms net. Details in
+- Performance: Lighthouse mobile performance 96-100 across runs (TBT 0-220 ms),
+  accessibility/best-practices/SEO 100, CLS 0.023; search work 9-10 ms median;
+  cached platform switch 18 ms net. Details in
   `reports/perf-2026-12-11.md`.
 - Screenshots: `final-desktop-ps5.png`, `final-desktop-ps5-detail.png`,
   `final-desktop-both.png`, `final-mobile-ps5.png` plus the refreshed PS4 set.

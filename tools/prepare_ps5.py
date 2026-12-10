@@ -833,25 +833,32 @@ def build_ps5(scan: Path, today: str, previous=None):
             quarantined.append({"source": sid, "code": code, "reason": "malformed display code"})
         stats[key] = len(valid)
 
-    # conflicts: one hex documented against two display codes that are not the
-    # same code in two notations (E2-xxxxxxxx vs its obfuscated form).
+    # Many-to-many hex mappings are expected ("hex is a hint, never a key").
+    # Split them into consistent many-to-many pairs and genuine disagreements,
+    # where no single source attests both display codes.
     by_hex = defaultdict(lambda: defaultdict(set))
     for code, e in errors.items():
         for m in e["mappings"]:
             if m.get("hex"):
                 by_hex[m["hex"].lower()][code].update(m["sourceIds"])
     conflicts = []
+    many_to_many = []
     for hexv, codes in sorted(by_hex.items()):
         if len(codes) < 2:
             continue
         hex_format = {c for c in codes if re.match(r"^E\d-[0-9A-F]{8}$", c) and c.replace("-", "")[2:] == hexv[2:].upper()}
-        remaining = set(codes) - hex_format
-        if len(remaining) > 1:
-            conflicts.append({
-                "hex": "0x" + hexv[2:].upper(),
-                "codes": {c: sorted(codes[c]) for c in sorted(remaining)},
-            })
+        remaining = {c: codes[c] for c in codes if c not in hex_format}
+        if len(remaining) < 2:
+            continue
+        entry = {"hex": "0x" + hexv[2:].upper(),
+                 "codes": {c: sorted(remaining[c]) for c in sorted(remaining)}}
+        common = set.intersection(*(set(v) for v in remaining.values()))
+        if common:
+            many_to_many.append(entry)
+        else:
+            conflicts.append(entry)
     stats["hex_conflicts"] = len(conflicts)
+    stats["hex_many_to_many"] = len(many_to_many)
     stats["hex_mapped_to_multiple_codes"] = sum(1 for v in by_hex.values() if len(v) > 1)
 
     # genuine updatedOn from the previous database
@@ -883,7 +890,7 @@ def build_ps5(scan: Path, today: str, previous=None):
     stats["total_steps"] = sum(len(e["troubleshooting"]) for e in out)
     stats["records_classified"] = sum(1 for e in out if e["types"] or e["symptoms"] or e["components"])
     stats["records_with_family"] = sum(1 for e in out if e["families"])
-    return out, dict(stats), quarantined, conflicts
+    return out, dict(stats), quarantined, conflicts, many_to_many
 
 
 # --------------------------------------------------------------- output
@@ -958,7 +965,7 @@ def main() -> int:
 
     fetch_manifest = load_json(scan / "ps5-fetch-manifest.json")
     captured = load_json(scan / "ps5-captured-sources.json")
-    records, stats, quarantined, conflicts = build_ps5(scan, today, previous)
+    records, stats, quarantined, conflicts, many_to_many = build_ps5(scan, today, previous)
     sources = build_sources(scan, fetch_manifest, captured, today)
 
     out.mkdir(parents=True, exist_ok=True)
@@ -1005,6 +1012,7 @@ def main() -> int:
         "stats": stats,
         "quarantined": quarantined,
         "mappingConflicts": conflicts,
+        "manyToManyHexes": many_to_many,
         "recordProvenance": {e["displayCode"]: e["sourceIds"] for e in records},
     }
     (out / "provenance.json").write_text(
@@ -1017,14 +1025,15 @@ def main() -> int:
         "quarantinedCount": len(quarantined),
         "sampleQuarantined": quarantined[:20],
         "mappingConflicts": conflicts,
+        "manyToManyHexes": many_to_many,
         "sourceCount": len(sources),
     }
     (out / "audit.json").write_text(
         json.dumps(audit, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     print(json.dumps(stats, indent=2, sort_keys=True))
-    print("quarantined:", len(quarantined), "| mapping conflicts:", len(conflicts),
-          "| sources:", len(sources))
+    print("quarantined:", len(quarantined), "| source disagreements:", len(conflicts),
+          "| many-to-many hexes:", len(many_to_many), "| sources:", len(sources))
     print("ps5 build OK ->", out)
     return 0
 

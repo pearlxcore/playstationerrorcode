@@ -35,8 +35,10 @@
     "this option does not erase data" are never destructive.
 - PS5 retrieval metadata: every source id resolves to an entry with URL,
   retrieval date, HTTP status, byte count and SHA-256 (168 sources). Source
-  conflicts (10 hex pairings that disagree with the deobfuscation table) are
-  preserved with per-mapping attribution and listed in `audit.json`.
+  preserved with per-mapping attribution. Seven pairings are genuine source
+  disagreements (one source pairs the hex with a different display code than
+  another); eleven are many-to-many mappings that the same sources document.
+  Both groups are listed separately in `audit.json`.
 - PS5 output is serialized compactly with empty values omitted: 11.1 MB raw /
   442 KB gzip instead of 18 MB, with no information loss.
 - New exports: `data/ps5/Error_Code.csv` and `data/Error_Code.combined.csv`
@@ -82,10 +84,10 @@
   (`js/db-worker.js`) with shared model code (`js/model.js`). The main thread
   never parses the multi-megabyte JSON, so the page stays interactive while the
   database loads.
-- Lighthouse mobile (gzip server, simulated throttling): Performance **100**,
-  Accessibility **100**, Best Practices **100**, SEO **100**, TBT **0 ms**,
-  CLS **0.023**, LCP 1.4 s. Before the worker: Performance 69-70 with 1.9-2.1 s
-  TBT.
+- Lighthouse mobile (gzip server, simulated throttling): Performance
+  **96-100** across runs (TBT 0-220 ms), Accessibility **100**, Best Practices
+  **100**, SEO **100**, CLS **0.023**, LCP 1.4-1.7 s. Before the worker:
+  Performance 69-70 with 1.9-2.1 s TBT.
 - In-page measurements: search work after the 100 ms debounce median 9 ms (PS4)
   and 10 ms (PS5); filters median 33 ms including the ~30 ms frame floor; cached
   platform switch max 18 ms net; first PS5 load 250 ms; main-thread JS heap

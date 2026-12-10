@@ -125,8 +125,12 @@ async function openDetail(page, code) {
 
   // 9a2. shared URL with obsolete status param still loads
   await page.goto(BASE + "?status=official&q=CE-34878-0", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelector("#result-count").textContent.trim() !== "", { timeout: 15000 });
-  await page.waitForTimeout(300);
+  // "Loading database..." is non-empty, so wait for a rendered result instead.
+  await page.waitForFunction(() => {
+    const t = document.querySelector("#result-count").textContent;
+    return t.trim() !== "" && !t.includes("Loading");
+  }, null, { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelectorAll(".result-row").length > 0, null, { timeout: 15000 });
   const obsolete = await page.evaluate(() => ({
     rows: [...document.querySelectorAll(".result-row .code")].map((n) => n.textContent.trim()),
     statusSelect: Boolean(document.querySelector("#filter-status")),
@@ -148,7 +152,8 @@ async function openDetail(page, code) {
   await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
   await page.goBack();
   await page.waitForSelector("#search-input", { timeout: 15000 });
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => document.querySelectorAll(".result-row").length > 0, null, { timeout: 15000 });
+  await page.waitForTimeout(200);
   const backState = await page.evaluate(() => ({
     expanded: Boolean(document.querySelector(".result-row.expanded")),
     urlHasCode: location.search.includes("code="),
@@ -295,8 +300,7 @@ async function openDetail(page, code) {
 
   // obsolete parameters are ignored
   await page.goto(BASE + "?facility=Network%20stack&status=official", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelector("#code-count")?.textContent.trim() !== "", { timeout: 15000 });
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => document.querySelector("#result-count").textContent.trim().startsWith("4139"), null, { timeout: 15000 });
   const obsoleteFilters = await page.evaluate(() => ({
     result: document.querySelector("#result-count").textContent,
     pills: document.querySelectorAll(".pill").length,
