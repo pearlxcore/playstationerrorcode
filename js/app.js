@@ -1239,7 +1239,7 @@ function updateHeaderForView() {
   els.heroTitle.textContent = state.platform === ALL ? "PlayStation Error Codes" : `${info.displayName} Error Codes`;
   document.title = state.platform === ALL
     ? "PlayStation Error Code Database: PS4 and PS5 error codes"
-    : `${info.displayName} Error Codes: PlayStation Error Code Database`;
+    : `PlayStation Error Code Database: ${info.platform.toUpperCase()} error codes`;
   updateExportLinks();
   updatePlatformButtons();
 }

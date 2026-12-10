@@ -84,7 +84,7 @@ async function switchTo(page, platform) {
   ok("default view is PS4", view.count === "4,139" && view.scope === "PS4" && view.h1 === "PlayStation 4 Error Codes", view);
   ok("default view marks PS4 pressed", view.pressed.length === 1 && view.pressed[0] === "ps4", view.pressed);
   ok("default exports point at PS4 files", view.exports.includes("data/errors.json") && view.exports.includes("data/ps5/Error_Code.csv") === false, view.exports);
-  ok("default document title names the platform", /PlayStation 4 Error Codes/.test(view.title), view.title);
+  ok("default document title names the platform", /PlayStation Error Code Database: PS4 error codes/.test(view.title), view.title);
 
   // 2. PS5 loads on demand and renders its own records
   await switchTo(page, "ps5");
